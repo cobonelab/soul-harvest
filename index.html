@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.19</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}main{max-width:1000px;margin:auto;padding:10px}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){main{padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.20</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}main{max-width:1000px;margin:auto;padding:10px}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){main{padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
 #city-overview summary{cursor:pointer;color:#eed8a4;touch-action:manipulation}
 #city-overview p{margin:8px 0 0;color:#ece5cf;font-size:12px}
 #city-map{margin-top:8px}
@@ -27,7 +27,7 @@ border:1px solid #e9eee9cc;border-radius:50%;background:#b7e9d699}
 #stamina-meter::-moz-progress-bar{background:#b7e9d6}
 #stamina-meter.low::-webkit-progress-value{background:#f7aa80}
 #stamina-meter.low::-moz-progress-bar{background:#f7aa80}
-</style><main><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.19</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
+</style><main><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.20</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
 <div id="stamina-hud" hidden><label for="stamina-meter">スタミナ</label>
 <progress id="stamina-meter" max="100" value="100"></progress>
 <span id="stamina-value" aria-hidden="true"></span><span id="stamina-combo"></span></div><details id="city-overview"><summary>旧渋谷・全体マップ</summary>
@@ -143,11 +143,17 @@ for(const block of cityBlocks){
 let boost=0; const titleHTML=$('#overlay').innerHTML; let countdown=0,goTime=0;let shakeTime=0,shakePower=0;let density=1,initial=620,slash=null;let mode='title',p,souls,items,fx,flowers,t,score,count,swings,best,art,lv,blade,sup,cd,gcd,spawn,flash,msg,mt,cam,last=performance.now();const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);function zone(x,y){return stage?0:(x>=1200?1:0)+(y>=800?2:0)}function add(z){let a=zones[z],x=a.x+30+Math.random()*(a.w-60),y=a.y+30+Math.random()*(a.h-60);if(z===1)y=a.y+80+Math.floor(Math.random()*5)*140+(Math.random()-.5)*22;if(z===2){x=a.x+150+Math.floor(Math.random()*5)*210+(Math.random()-.5)*95;y=a.y+130+Math.floor(Math.random()*3)*250+(Math.random()-.5)*95}let r=Math.random(),gold=r>.96,flee=!gold&&r<(z===2?.80:z===0?.48:z===1?.38:.18),hp=!flee&&r<(z===3?.65:.12)?3:1;if(flee){let best=-1,bx=x,by=y;for(let k=0;k<14;k++){let xx=a.x+35+Math.random()*(a.w-70),yy=a.y+35+Math.random()*(a.h-70);if(walls.some(b=>xx>b.x-12&&xx<b.x+b.w+12&&yy>b.y-12&&yy<b.y+b.h+12))continue;let gap=Infinity;for(let q of souls)if(q.flee)gap=Math.min(gap,Math.hypot(xx-q.x,yy-q.y));if(gap>best){best=gap;bx=xx;by=yy}}x=bx;y=by}for(let b of walls)if(x>b.x-10&&x<b.x+b.w+10&&y>b.y-10&&y<b.y+b.h+10)y=b.y-15;souls.push({x,y,hp,max:hp,gold,flee,phase:Math.random()*7,pull:0,vx:0,vy:0,panic:0})}let action=null,usage=[0,0,0],gains=[0,0,0];const timings=[[.25,.15,.25],[.18,.12,.25],[.4,.35,.65]];
 
 
+const CITY_ATTACK_REACH_MULTIPLIER=1.5;
+const CITY_GROUP_COVERAGE=.8;
+const CITY_FAN_HALF_ANGLE=arts[0].a*Math.PI/360*CITY_GROUP_COVERAGE;
+const CITY_FAN_RADIUS=arts[0].r*CITY_ATTACK_REACH_MULTIPLIER*CITY_GROUP_COVERAGE;
+const CITY_FAN_ORIGIN_OFFSET=125;
+const CITY_LINE_LENGTH=arts[1].r*CITY_ATTACK_REACH_MULTIPLIER*CITY_GROUP_COVERAGE;
 const CITY_GROUP_MAX=10;
 const CITY_GROUP_STEP=104;
-const CITY_GROUP_SPACING=500;
+const CITY_GROUP_SPACING=475;
 const CITY_GROUP_EDGE=150;
-const CITY_GROUP_VIEW_MARGIN=155;
+const CITY_GROUP_VIEW_MARGIN=CITY_LINE_LENGTH/2+40;
 let citySoulSlots;
 const activeSoulGroups=new Map();
 const spentSoulGroups=new Set();
@@ -168,7 +174,9 @@ function makeCitySoulSlots(){
       const angles=horizontalFirst?[0,Math.PI/2]:[Math.PI/2,0];
       let slot;
       for(const shape of ['fan','line']){
-        const forward=shape==='fan'?80:114,side=shape==='fan'?108:32;
+        // Leave room for the whole formation and an unobstructed approach at either end.
+        const forward=shape==='fan'?CITY_FAN_ORIGIN_OFFSET+20:CITY_LINE_LENGTH/2+80;
+        const side=shape==='fan'?160:35;
         for(const angle of angles){
           const across=angle===0;
           if(!fits(x,y,across?forward:side,across?side:forward))continue;
@@ -185,7 +193,7 @@ function makeCitySoulSlots(){
     [slots[i],slots[j]]=[slots[j],slots[i]];
   }
   // One immediately visible group at the crossing, oriented for the opening slash.
-  return [{x:CROSSING_CENTER.x+72,y:CROSSING_CENTER.y,shape:'fan',angle:0},...slots];
+  return [{x:CROSSING_CENTER.x+CITY_FAN_ORIGIN_OFFSET,y:CROSSING_CENTER.y,shape:'fan',angle:0},...slots];
 }
 
 function spawnCitySoulGroup(slot){
@@ -195,15 +203,17 @@ function spawnCitySoulGroup(slot){
   const group={slot,members:new Set()};
   activeSoulGroups.set(slot,group);
   for(let i=0;i<count;i++){
+    const position=i/(count-1)-.5;
+    const line=slot.shape==='line';
     let forward,side;
-    if(slot.shape==='fan'){
-      const angle=(i/(count-1)-.5)*1.45+(Math.random()-.5)*.14;
-      const radius=84+(Math.random()-.5)*36;
-      forward=Math.cos(angle)*radius-72;
-      side=Math.sin(angle)*radius;
+    if(line){
+      forward=position*CITY_LINE_LENGTH+(Math.random()-.5)*8;
+      side=(Math.random()-.5)*5;
     }else{
-      forward=(i/(count-1)-.5)*150+(Math.random()-.5)*12;
-      side=(Math.random()-.5)*18;
+      const angle=position*2*CITY_FAN_HALF_ANGLE+(Math.random()-.5)*.05;
+      const radius=CITY_FAN_RADIUS+(Math.random()-.5)*14;
+      forward=Math.cos(angle)*radius-CITY_FAN_ORIGIN_OFFSET;
+      side=Math.sin(angle)*radius;
     }
     const homeX=slot.x+forward*cos-side*sin;
     const homeY=slot.y+forward*sin+side*cos;
@@ -211,7 +221,7 @@ function spawnCitySoulGroup(slot){
       x:homeX,y:homeY,hp:1,max:1,gold:false,flee:false,phase:Math.random()*7,
       pull:0,vx:0,vy:0,panic:0,group,
       drift:{homeX,homeY,cos,sin,groupPhase,phase:Math.random()*Math.PI*2,
-        lateral:slot.shape==='line'?6:12}
+        line}
     };
     souls.push(soul);
     group.members.add(soul);
@@ -257,9 +267,9 @@ function recycleCitySoulGroups(){
 }
 
 function driftBasicSoul(soul,dt){
-  const {homeX,homeY,cos,sin,groupPhase,phase,lateral}=soul.drift;
-  const forward=Math.sin(t*.58+groupPhase)*13+Math.sin(t*.87+phase)*9;
-  const side=Math.sin(t*.43+groupPhase)*lateral+Math.sin(t*.73+phase)*7;
+  const {homeX,homeY,cos,sin,groupPhase,phase,line}=soul.drift;
+  const forward=(Math.sin(t*.58+groupPhase)*13+Math.sin(t*.87+phase)*9)*(line?.65:1);
+  const side=(Math.sin(t*.43+groupPhase)*12+Math.sin(t*.73+phase)*7)*(line?.3:1);
   const dx=homeX+forward*cos-side*sin-soul.x;
   const dy=homeY+forward*sin+side*cos-soul.y;
   const maxStep=24*dt;
@@ -306,7 +316,7 @@ function reset(){stamina=STAMINA_MAX;staminaStreak=0;staminaHud.hidden=stage!==3
   $('#soul-hint').textContent=stage===3
     ?'基本魂は1群れ最大10体。攻撃した群れが画面外に出ると、別の場所に新しい群れが現れます。移動と技でスタミナを消費。一振り10点以上で小回復、3連続で中回復。'
     :'紫：強固（3 HIT）／ 水色：逃げる魂。魂は再出現しません。壁や端に追い込もう。';
-  ui()}function say(s){msg=s;mt=2}function range(){return arts[art].r*(stage===3?2:1)*(1+.13*(lv-1))}let harvestAudio;
+  ui()}function say(s){msg=s;mt=2}function range(){return arts[art].r*(stage===3?CITY_ATTACK_REACH_MULTIPLIER:1)*(1+.13*(lv-1))}let harvestAudio;
 function prepareHarvestAudio(){
   const AudioContextClass=globalThis.AudioContext||globalThis.webkitAudioContext;
   if(!AudioContextClass)return;
