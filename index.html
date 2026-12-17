@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.20</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}main{max-width:1000px;margin:auto;padding:10px}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){main{padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.21</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}main{max-width:1000px;margin:auto;padding:10px}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){main{padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
 #city-overview summary{cursor:pointer;color:#eed8a4;touch-action:manipulation}
 #city-overview p{margin:8px 0 0;color:#ece5cf;font-size:12px}
 #city-map{margin-top:8px}
@@ -27,7 +27,8 @@ border:1px solid #e9eee9cc;border-radius:50%;background:#b7e9d699}
 #stamina-meter::-moz-progress-bar{background:#b7e9d6}
 #stamina-meter.low::-webkit-progress-value{background:#f7aa80}
 #stamina-meter.low::-moz-progress-bar{background:#f7aa80}
-</style><main><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.20</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
+#notice.harvest-bonus{color:#fff3a0;font-size:clamp(15px,3.5vw,25px);text-shadow:0 2px 3px #302136,0 0 10px #c87edd}
+</style><main><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.21</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
 <div id="stamina-hud" hidden><label for="stamina-meter">スタミナ</label>
 <progress id="stamina-meter" max="100" value="100"></progress>
 <span id="stamina-value" aria-hidden="true"></span><span id="stamina-combo"></span></div><details id="city-overview"><summary>旧渋谷・全体マップ</summary>
@@ -157,6 +158,10 @@ const CITY_GROUP_VIEW_MARGIN=CITY_LINE_LENGTH/2+40;
 let citySoulSlots;
 const activeSoulGroups=new Map();
 const spentSoulGroups=new Set();
+const harvestEchoes=[];
+const CITY_GROUP_CLEARANCE={
+  fan:[145,160],line:[242,35],split:[105,150],edges:[158,172],cross:[242,126]
+};
 
 function makeCitySoulSlots(){
   const width=BASE_W*CITY_SCALE,height=BASE_H*CITY_SCALE;
@@ -167,19 +172,21 @@ function makeCitySoulSlots(){
       !walls.some(b=>x+w>b.x&&x-w<b.x+b.w&&y+h>b.y&&y-h<b.y+b.h);
   };
   const slots=[];
+  const widePatterns=['fan','split','fan','edges','cross','fan'];
   for(let row=CITY_GROUP_EDGE;row<height-CITY_GROUP_EDGE;row+=CITY_GROUP_STEP){
     for(let col=CITY_GROUP_EDGE;col<width-CITY_GROUP_EDGE;col+=CITY_GROUP_STEP){
       const x=col+(random()-.5)*76,y=row+(random()-.5)*76;
       const horizontalFirst=random()<.5;
-      const angles=horizontalFirst?[0,Math.PI/2]:[Math.PI/2,0];
+      const axes=horizontalFirst?[0,Math.PI/2]:[Math.PI/2,0];
+      const pattern=widePatterns[Math.floor(random()*widePatterns.length)];
+      const diagonal=random()<.5?Math.PI/7:-Math.PI/7;
       let slot;
-      for(const shape of ['fan','line']){
-        // Leave room for the whole formation and an unobstructed approach at either end.
-        const forward=shape==='fan'?CITY_FAN_ORIGIN_OFFSET+20:CITY_LINE_LENGTH/2+80;
-        const side=shape==='fan'?160:35;
+      for(const shape of new Set([pattern,'fan','line'])){
+        const [forward,side]=CITY_GROUP_CLEARANCE[shape];
+        const angles=shape==='line'?[diagonal,Math.PI/2+diagonal,...axes]:axes;
         for(const angle of angles){
-          const across=angle===0;
-          if(!fits(x,y,across?forward:side,across?side:forward))continue;
+          const cos=Math.abs(Math.cos(angle)),sin=Math.abs(Math.sin(angle));
+          if(!fits(x,y,forward*cos+side*sin,forward*sin+side*cos))continue;
           slot={x,y,shape,angle:angle+(random()<.5?0:Math.PI)};
           break;
         }
@@ -197,32 +204,41 @@ function makeCitySoulSlots(){
 }
 
 function spawnCitySoulGroup(slot){
-  const count=Math.min(CITY_GROUP_MAX,Math.round((slot.shape==='fan'?10:8)*density));
+  const count=Math.min(CITY_GROUP_MAX,Math.round(CITY_GROUP_MAX*density));
   const groupPhase=Math.random()*Math.PI*2;
   const cos=Math.cos(slot.angle),sin=Math.sin(slot.angle);
   const group={slot,members:new Set()};
   activeSoulGroups.set(slot,group);
+  const {shape}=slot;
+  const rowSize=Math.ceil(count/2);
   for(let i=0;i<count;i++){
     const position=i/(count-1)-.5;
-    const line=slot.shape==='line';
+    const lane=i<rowSize?-1:1;
+    const laneIndex=i<rowSize?i:i-rowSize;
+    const laneCount=i<rowSize?rowSize:count-rowSize;
+    const lanePosition=laneIndex/(laneCount-1)-.5;
     let forward,side;
-    if(line){
-      forward=position*CITY_LINE_LENGTH+(Math.random()-.5)*8;
+    if(shape==='split'){
+      forward=lanePosition*108+(Math.random()-.5)*12;
+      side=lane*(93+(Math.random()-.5)*24);
+    }else if(shape==='line'||shape==='cross'){
+      forward=(shape==='line'?position:lanePosition)*CITY_LINE_LENGTH+(Math.random()-.5)*8;
       side=(Math.random()-.5)*5;
     }else{
-      const angle=position*2*CITY_FAN_HALF_ANGLE+(Math.random()-.5)*.05;
+      const outer=shape==='edges'&&(i===0||i===count-1);
+      const angle=outer?Math.sign(position)*Math.PI*.333:
+        (shape==='edges'?(i-1)/(count-3)-.5:position)*2*CITY_FAN_HALF_ANGLE+(Math.random()-.5)*.05;
       const radius=CITY_FAN_RADIUS+(Math.random()-.5)*14;
       forward=Math.cos(angle)*radius-CITY_FAN_ORIGIN_OFFSET;
       side=Math.sin(angle)*radius;
     }
-    const homeX=slot.x+forward*cos-side*sin;
-    const homeY=slot.y+forward*sin+side*cos;
+    const drift={forward,side,cos,sin,groupPhase,lane,phase:Math.random()*Math.PI*2};
     const soul={
-      x:homeX,y:homeY,hp:1,max:1,gold:false,flee:false,phase:Math.random()*7,
-      pull:0,vx:0,vy:0,panic:0,group,
-      drift:{homeX,homeY,cos,sin,groupPhase,phase:Math.random()*Math.PI*2,
-        line}
+      x:slot.x,y:slot.y,hp:1,max:1,gold:false,flee:false,phase:Math.random()*7,
+      pull:0,vx:0,vy:0,panic:0,group,drift
     };
+    const positionOnMap=citySoulPosition(soul);
+    soul.x=positionOnMap.x;soul.y=positionOnMap.y;
     souls.push(soul);
     group.members.add(soul);
   }
@@ -266,16 +282,26 @@ function recycleCitySoulGroups(){
   }
 }
 
+function citySoulPosition(soul){
+  const {slot}=soul.group;
+  const {forward,side,cos,sin,groupPhase,phase,lane}=soul.drift;
+  const narrow=slot.shape==='line'||slot.shape==='cross';
+  const driftScale=narrow?.3:slot.shape==='edges'?.55:1;
+  const x=forward+(Math.sin(t*.58+groupPhase)*13+Math.sin(t*.87+phase)*9)*(narrow?.65:driftScale);
+  let y=side+(Math.sin(t*.43+groupPhase)*12+Math.sin(t*.73+phase)*7)*driftScale;
+  if(slot.shape==='cross'){
+    const spread=Math.cos(t*.78+groupPhase);
+    y+=lane*(33+31*spread-forward*(.11+.09*spread));
+  }
+  return {x:slot.x+x*cos-y*sin,y:slot.y+x*sin+y*cos};
+}
+
 function driftBasicSoul(soul,dt){
-  const {homeX,homeY,cos,sin,groupPhase,phase,line}=soul.drift;
-  const forward=(Math.sin(t*.58+groupPhase)*13+Math.sin(t*.87+phase)*9)*(line?.65:1);
-  const side=(Math.sin(t*.43+groupPhase)*12+Math.sin(t*.73+phase)*7)*(line?.3:1);
-  const dx=homeX+forward*cos-side*sin-soul.x;
-  const dy=homeY+forward*sin+side*cos-soul.y;
-  const maxStep=24*dt;
+  const target=citySoulPosition(soul);
+  const dx=target.x-soul.x,dy=target.y-soul.y;
   const distance=Math.hypot(dx,dy);
   if(distance>0){
-    const step=Math.min(1,maxStep/distance);
+    const step=Math.min(1,24*dt/distance);
     move(soul,dx*step,dy*step,9);
   }
 }
@@ -312,7 +338,7 @@ function updateStaminaHud(){
   if(staminaCombo.textContent!==combo)staminaCombo.textContent=combo;
 }
 
-function reset(){stamina=STAMINA_MAX;staminaStreak=0;staminaHud.hidden=stage!==3;WW=stage===3?CITY_MAP_W*CITY_SCALE:BASE_W;HH=stage===3?CITY_MAP_H*CITY_SCALE:BASE_H;shakeTime=shakePower=0;action=null;usage=[0,0,0];gains=[0,0,0];p={x:600,y:400,a:0};cam={x:600,y:400};souls=[];items=[];fx=[];flowers=[];t=score=count=swings=best=art=cd=gcd=spawn=flash=mt=0;lv=blade=sup=1;msg='';for(let z=0;!stage&&z<4;z++)for(let i=0;i<Math.round(totals[z]*density);i++)add(z);if(stage===1||stage===2){souls=[];walls.splice(0,walls.length);zones.splice(0,zones.length,{x:0,y:0,w:2400,h:1600,n:stage===1?'試練01：三つの鎌術':'試練02：追い込み',col:'#30463d'});p={x:1200,y:800,a:0};cam={x:1200,y:800};const put=(x,y,flee=false)=>souls.push({x,y,hp:1,max:1,gold:false,flee,phase:0,pull:0,vx:0,vy:0,panic:0});if(stage===1){for(let i=0;i<7;i++)put(850+Math.cos((i-3)*.25)*115,800+Math.sin((i-3)*.25)*115);for(let i=0;i<7;i++)put(1200+150+i*17,800+(i%2)*8);for(let i=0;i<12;i++)put(1200+Math.cos(i*Math.PI/6)*85,1100+Math.sin(i*Math.PI/6)*85);}else{walls.push({x:1440,y:560,w:24,h:420},{x:1210,y:560,w:230,h:24},{x:1210,y:956,w:230,h:24});for(let i=0;i<12;i++)put(1050+(i%4)*95,650+Math.floor(i/4)*100,true);p.x=920;}}if(stage===3){walls.splice(0,walls.length,...cityBlocks,...cityRails,...cityWaterWalls,plazaStatue);zones.splice(0,zones.length,{x:0,y:0,w:WW,h:HH,n:'旧渋谷封鎖区域',col:'#454b50'});p={...CROSSING_CENTER,a:0};cam={x:p.x,y:p.y};addBasicSoulGroups();}boost=0;initial=souls.length;keys.clear();
+function reset(){harvestEchoes.length=0;stamina=STAMINA_MAX;staminaStreak=0;staminaHud.hidden=stage!==3;WW=stage===3?CITY_MAP_W*CITY_SCALE:BASE_W;HH=stage===3?CITY_MAP_H*CITY_SCALE:BASE_H;shakeTime=shakePower=0;action=null;usage=[0,0,0];gains=[0,0,0];p={x:600,y:400,a:0};cam={x:600,y:400};souls=[];items=[];fx=[];flowers=[];t=score=count=swings=best=art=cd=gcd=spawn=flash=mt=0;lv=blade=sup=1;msg='';for(let z=0;!stage&&z<4;z++)for(let i=0;i<Math.round(totals[z]*density);i++)add(z);if(stage===1||stage===2){souls=[];walls.splice(0,walls.length);zones.splice(0,zones.length,{x:0,y:0,w:2400,h:1600,n:stage===1?'試練01：三つの鎌術':'試練02：追い込み',col:'#30463d'});p={x:1200,y:800,a:0};cam={x:1200,y:800};const put=(x,y,flee=false)=>souls.push({x,y,hp:1,max:1,gold:false,flee,phase:0,pull:0,vx:0,vy:0,panic:0});if(stage===1){for(let i=0;i<7;i++)put(850+Math.cos((i-3)*.25)*115,800+Math.sin((i-3)*.25)*115);for(let i=0;i<7;i++)put(1200+150+i*17,800+(i%2)*8);for(let i=0;i<12;i++)put(1200+Math.cos(i*Math.PI/6)*85,1100+Math.sin(i*Math.PI/6)*85);}else{walls.push({x:1440,y:560,w:24,h:420},{x:1210,y:560,w:230,h:24},{x:1210,y:956,w:230,h:24});for(let i=0;i<12;i++)put(1050+(i%4)*95,650+Math.floor(i/4)*100,true);p.x=920;}}if(stage===3){walls.splice(0,walls.length,...cityBlocks,...cityRails,...cityWaterWalls,plazaStatue);zones.splice(0,zones.length,{x:0,y:0,w:WW,h:HH,n:'旧渋谷封鎖区域',col:'#454b50'});p={...CROSSING_CENTER,a:0};cam={x:p.x,y:p.y};addBasicSoulGroups();}boost=0;initial=souls.length;keys.clear();
   $('#soul-hint').textContent=stage===3
     ?'基本魂は1群れ最大10体。攻撃した群れが画面外に出ると、別の場所に新しい群れが現れます。移動と技でスタミナを消費。一振り10点以上で小回復、3連続で中回復。'
     :'紫：強固（3 HIT）／ 水色：逃げる魂。魂は再出現しません。壁や端に追い込もう。';
@@ -329,7 +355,7 @@ function prepareHarvestAudio(){
 }
 function playHarvestSound(tier){
   if(harvestAudio?.state!=='running')return;
-  const notes=tier===3?[392,523,659]:tier===2?[349,523]:[349];
+  const notes=tier===4?[392,523,659,784,1047]:tier===3?[392,523,659]:tier===2?[349,523]:[349];
   const now=harvestAudio.currentTime;
   notes.forEach((frequency,index)=>{
     const tone=harvestAudio.createOscillator();
@@ -339,24 +365,64 @@ function playHarvestSound(tier){
     tone.frequency.setValueAtTime(frequency,start);
     tone.frequency.exponentialRampToValueAtTime(frequency*1.1,start+.12);
     level.gain.setValueAtTime(.001,start);
-    level.gain.exponentialRampToValueAtTime(tier===3?.095:.065,start+.012);
+    level.gain.exponentialRampToValueAtTime(tier>=3?.095:.065,start+.012);
     level.gain.exponentialRampToValueAtTime(.001,start+.19);
     tone.connect(level);level.connect(harvestAudio.destination);
     tone.start(start);tone.stop(start+.2);
   });
 }
-function strike(){if(mode!=='play'||action)return;prepareHarvestAudio();let [w,h,r]=timings[art];w*=Math.max(.45,1-.075*(lv-1));action={age:0,w,h,r,hit:false,a:p.a,art,released:false};cd=w+h+r;}function impact(){flash=.19;slash={x:p.x,y:p.y,a:p.a,art,r:range()};let n=0,base=0,r=range(),a=arts[art].a;let hitCount=0;const harvest=[];souls=souls.filter(s=>{let d=dist(s,p),ang=Math.atan2(s.y-p.y,s.x-p.x)-p.a;ang=Math.atan2(Math.sin(ang),Math.cos(ang));if(d<=r&&(a===360||Math.abs(ang)<=a*Math.PI/360)&&(stage!==3||clearLine(p,s))){hitCount++;if(s.group)spentSoulGroups.add(s.group);s.hp-=blade;if(s.hp<=0){n++;base+=s.gold?60:s.max===3?30:10;flowers.push({x:s.x,y:s.y,expiresAt:stage===3?t+12:Infinity});s.group?.members.delete(s);harvest.push(s);return false}}return true});
-  const tier=n>=6?3:n>=3?2:n>0?1:0;
+function strike(){if(mode!=='play'||action)return;prepareHarvestAudio();let [w,h,r]=timings[art];w*=Math.max(.45,1-.075*(lv-1));action={age:0,w,h,r,hit:false,a:p.a,art,released:false};cd=w+h+r;}function attackAngle(soul){
+  const offset=Math.atan2(soul.y-p.y,soul.x-p.x)-p.a;
+  return Math.atan2(Math.sin(offset),Math.cos(offset));
+}
+
+function attackHits(soul,reach){
+  if(dist(soul,p)>reach)return false;
+  const angle=arts[art].a;
+  return (angle===360||Math.abs(attackAngle(soul))<=angle*Math.PI/360)&&
+    (stage!==3||clearLine(p,soul));
+}
+
+function harvestOrder(soul){
+  if(art===1)return dist(soul,p);
+  const angle=attackAngle(soul);
+  return art===2?(angle+2*Math.PI+1.5)%(2*Math.PI):angle;
+}
+
+function impact(){
+  flash=.19;
+  const reach=range();
+  slash={x:p.x,y:p.y,a:p.a,art,r:reach};
+  let base=0,hitCount=0;
+  const harvest=[];
+  souls=souls.filter(soul=>{
+    if(!attackHits(soul,reach))return true;
+    hitCount++;
+    if(soul.group)spentSoulGroups.add(soul.group);
+    soul.hp-=blade;
+    if(soul.hp>0)return true;
+    base+=soul.gold?60:soul.max===3?30:10;
+    soul.group?.members.delete(soul);
+    harvest.push(soul);
+    return false;
+  });
+  const n=harvest.length;
+  const tier=stage===3&&n>=10?4:n>=6?3:n>=3?2:n>0?1:0;
   slash.tier=tier;
   action.harvest=n;
   if(tier){
     playHarvestSound(tier);
-    const particleColor=tier===3?'#ffe094':tier===2?'#c9fff1':'#dcffe5';
-    for(const soul of harvest){
+    if(stage===3)harvest.sort((a,b)=>harvestOrder(a)-harvestOrder(b));
+    const particleColor=tier>=3?'#ffe094':tier===2?'#c9fff1':'#dcffe5';
+    for(const [index,soul] of harvest.entries()){
+      const delay=stage===3?Math.min(.12,index*.016):0;
+      const startsAt=t+delay;
+      flowers.push({x:soul.x,y:soul.y,startsAt,expiresAt:stage===3?startsAt+12:Infinity});
+      if(delay)harvestEchoes.push({soul,until:startsAt});
       for(let i=0;i<tier+2;i++){
         const speed=120+35*tier;
         fx.push({x:soul.x,y:soul.y,vx:(Math.random()-.5)*speed,
-          vy:(Math.random()-.5)*speed,t:.36+tier*.06,color:particleColor,size:2+tier*.55});
+          vy:(Math.random()-.5)*speed,t:.36+tier*.06,startsAt,color:particleColor,size:2+tier*.55});
       }
     }
   }
@@ -418,7 +484,9 @@ function ui(){updateStaminaHud();let s=stage===3?Math.floor(t):Math.max(0,Math.c
       button.classList.add('ready-flash');
     }
   }
-  wasCooling=cooling;$('#notice').textContent=action?(!action.hit?'構え… 離して斬撃':(action.age<action.w+action.h?(action.harvest?action.harvest+' SOULS!':'斬撃！'):action.art===2?'ピヨピヨ…':'振り終わり')+(action.staminaNotice?'　'+action.staminaNotice:'')):(mt>0?msg:stage===1?'3種類を各1回使い、全魂を回収':stage===2?'逃走魂を追い込み、一振りで全回収':'');document.querySelector('[data-key=KeyE]').textContent=gcd>0?'招集 '+Math.ceil(gcd)+'s':'招集 / E'}function circle(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}function sector(col,stroke){let a=arts[art].a*Math.PI/360;g.beginPath();if(art===2)g.arc(p.x,p.y,range(),0,Math.PI*2);else{g.moveTo(p.x,p.y);g.arc(p.x,p.y,range(),p.a-a,p.a+a);g.closePath()}g.fillStyle=col;g.fill();g.strokeStyle=stroke;g.stroke()}const cityReaper = new Image();
+  wasCooling=cooling;
+  $('#notice').classList.toggle('harvest-bonus',stage===3&&mt>1.35&&action?.harvest>=10);
+  $('#notice').textContent=action?(!action.hit?'構え… 離して斬撃':((action.age<action.w+action.h||(stage===3&&action.harvest>=10&&mt>1.35))?(action.harvest?action.harvest+' SOULS!':'斬撃！'):action.art===2?'ピヨピヨ…':'振り終わり')+(action.staminaNotice?'　'+action.staminaNotice:'')):(mt>0?msg:stage===1?'3種類を各1回使い、全魂を回収':stage===2?'逃走魂を追い込み、一振りで全回収':'');document.querySelector('[data-key=KeyE]').textContent=gcd>0?'招集 '+Math.ceil(gcd)+'s':'招集 / E'}function circle(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}function sector(col,stroke){let a=arts[art].a*Math.PI/360;g.beginPath();if(art===2)g.arc(p.x,p.y,range(),0,Math.PI*2);else{g.moveTo(p.x,p.y);g.arc(p.x,p.y,range(),p.a-a,p.a+a);g.closePath()}g.fillStyle=col;g.fill();g.strokeStyle=stroke;g.stroke()}const cityReaper = new Image();
 cityReaper.src='data:image/webp;base64,UklGRpICAABXRUJQVlA4TIUCAAAvKMAKENfAIACAJHQ3/H/AAT64wgPddYN1JMlKnrvgfxoA+SfjkIJrMYwk2dSzzf9/aj//KiRgzH9IN8Zcop77myj+DRt/ShM5nJTs0NSK1AbPpV9iKCIwQXQpGM9AwmgAvf+jwtl5Q127GNbDsp2ufdcvG4ME2baDtnnIUJcPUkgKMQ77X6lAoTu4L6L/E3DcqEv/b8jLaQj4D5BL7cX2ZwjuIrtcLvXnx12UFirb4g5yaT/7Er+jwOzgCir7n27IBJTGxQ7AX/oFMQNkLpZ/nkOAl6KW/hF1H0CVv/icdV686Iqox368yItn0e38EVAaCGAa+y5O8/xVQjuvHaqpNIx1rzgvTJ3eL7zXgvnKMCIuCui9v2BbMRbkiQsbIK7E/vPX24pJ3gWlxfZFIXVvAWndLHgJoo2zAtq/K7a18g1RF5gavArWCjWNBExksX+/BNv63vhr3dCPfZSYimCvVsTKJphCRzP9CETFa1vPLQh0/BJ6GCOrfr/SZgtIoePXwNgTjwq6Td+dmGaOGztBl8Yg6zLFrKMRSI/DZgxAnYJCVSZCxzUstqnjUoxR6kkc14yLXYCYAOZSx2OMManTgC6YFrsAUc8lM4cgufMA6rhKS5knFn/MAdnFKA1Y2EMv1k2ckAGSAwoZSGIAMfC09fa+XWAbCHKVRP/0IP74WbFuF6eMUwECAU/31mDbSfDa1dLF8uHcAieCQcBx3aWPwhRj8KgGbSuqB56CozEteTbQP3T6WjdrOH26KS05xGHqAbTz0lA/bdM0w+GTNFR1g5o4TjHDaZs4GnEjDKBuqPunLThuBxjqp3V6Gz2drlOPO/0HkGtSz/vH9/3YnJlT3w7gmwEA';
 function drawReaper(){
   circle(p.x,p.y+10,17,'#152128');
@@ -442,7 +510,7 @@ function drawReaper(){
 const CITY_DASH_TOP_SPEED = 840;
 const CITY_SOUL_DRAW_SCALE = 1.25;
 
-function drawSoul(soul, size){
+function drawSoul(soul, size, targeted=false){
   const {x, gold, max, flee, hp, phase}=soul;
   const y=soul.y+Math.sin(t*4+phase)*2;
   g.fillStyle=gold?'#f5d17d':max===3?'#c0a0e8':flee?'#85c9f5':'#b7e9d6';
@@ -452,6 +520,9 @@ function drawSoul(soul, size){
   g.lineTo(x,y+4*size);
   g.lineTo(x-7*size,y+8*size);
   g.closePath();g.fill();
+  if(targeted){
+    g.save();g.strokeStyle='#fff4b0';g.lineWidth=2.5;g.stroke();g.restore();
+  }
   circle(x-2.5*size,y-3*size,1.3*size,'#34434b');
   circle(x+2.5*size,y-3*size,1.3*size,'#34434b');
   if(flee){
@@ -950,16 +1021,18 @@ const cityOverview=$('#city-overview');
 const cityMap=$('#city-map');
 const cityMapContext=cityMap.getContext('2d');
 function draw(){
-g.fillStyle='#17262b';g.fillRect(0,0,W,H);g.save();let k=shakeTime/.14,phase=Math.floor((.14-shakeTime)*55),sx=shakeTime>0?shakePower*k*(phase%2===0?1:-1):0,sy=shakeTime>0?shakePower*k*.45*(phase%3===0?-1:1):0;g.translate(W/2+sx,H/2+sy);g.scale(zoom(),zoom());g.translate(-cam.x,-cam.y);if(stage===3)drawCityGround();else for(let z of zones){g.fillStyle=z.col;g.fillRect(z.x,z.y,z.w,z.h);g.strokeStyle='#82928a';g.strokeRect(z.x,z.y,z.w,z.h);g.fillStyle='#b7c5b655';g.font='bold 32px system-ui';g.fillText(z.n,z.x+35,z.y+55);for(let i=0;i<180;i++){let x=z.x+((i*173+29)%z.w),y=z.y+((i*97+41)%z.h);g.fillStyle='#b0c3a51c';if(z===3)g.fillRect(x,y,9,15);else if(z===1)g.fillRect(x,y,22,2);else g.fillRect(x,y,3,8)}}for(let f of flowers)if(Math.abs(f.x-cam.x)<W/(2*zoom())+4&&Math.abs(f.y-cam.y)<H/(2*zoom())+4)circle(f.x,f.y,3,'#a5b981');if(stage!==3)for(const b of walls){
+g.fillStyle='#17262b';g.fillRect(0,0,W,H);g.save();let k=shakeTime/.14,phase=Math.floor((.14-shakeTime)*55),sx=shakeTime>0?shakePower*k*(phase%2===0?1:-1):0,sy=shakeTime>0?shakePower*k*.45*(phase%3===0?-1:1):0;g.translate(W/2+sx,H/2+sy);g.scale(zoom(),zoom());g.translate(-cam.x,-cam.y);if(stage===3)drawCityGround();else for(let z of zones){g.fillStyle=z.col;g.fillRect(z.x,z.y,z.w,z.h);g.strokeStyle='#82928a';g.strokeRect(z.x,z.y,z.w,z.h);g.fillStyle='#b7c5b655';g.font='bold 32px system-ui';g.fillText(z.n,z.x+35,z.y+55);for(let i=0;i<180;i++){let x=z.x+((i*173+29)%z.w),y=z.y+((i*97+41)%z.h);g.fillStyle='#b0c3a51c';if(z===3)g.fillRect(x,y,9,15);else if(z===1)g.fillRect(x,y,22,2);else g.fillRect(x,y,3,8)}}for(let f of flowers)if(t>=f.startsAt&&Math.abs(f.x-cam.x)<W/(2*zoom())+4&&Math.abs(f.y-cam.y)<H/(2*zoom())+4)circle(f.x,f.y,3,'#a5b981');if(stage!==3)for(const b of walls){
   g.fillStyle='#68766b';g.fillRect(b.x,b.y,b.w,b.h);
   g.strokeStyle='#a6b5a0';g.strokeRect(b.x,b.y,b.w,b.h);
 }const soulDrawScale=stage===3?CITY_SOUL_DRAW_SCALE:1;
+const targetReach=stage===3&&action&&!action.hit?range():0;
 for(const soul of souls){
   if(Math.abs(soul.x-cam.x)>W/(2*zoom())+20||Math.abs(soul.y-cam.y)>H/(2*zoom())+20)continue;
-  drawSoul(soul,soulDrawScale);
+  drawSoul(soul,soulDrawScale,targetReach>0&&soul.hp<=blade&&attackHits(soul,targetReach));
 }
+for(const echo of harvestEchoes)drawSoul(echo.soul,soulDrawScale);
 for(let i of items){g.fillStyle='#ffe7a0';g.save();g.translate(i.x,i.y);g.rotate(Math.PI/4);g.fillRect(-6,-6,12,12);g.restore()}if(action&&!action.hit){g.lineWidth=2;sector('#b6f5d222','#c9f6dfaa');g.lineWidth=1}if(stage===3&&boost>.08){for(let i=1;i<7;i++){let d=18+i*12;circle(p.x-Math.cos(p.a)*d,p.y-Math.sin(p.a)*d,Math.max(2,10-i),`rgba(100,220,255,${boost*(1-i/7)*.7})`)}}drawReaper();g.save();g.translate(p.x,p.y);let pose=0,reach=0;if(action){let q=action,u=q.age;if(!q.hit){pose=-(q.art===1?.35:1.5)*u/q.w;reach=q.art===1?-12*u/q.w:0}else if(u<q.w+q.h){let k=(u-q.w)/q.h;pose=q.art===2?-1.5+Math.PI*2*k:q.art===1?-.35: -1.5+3*k;reach=q.art===1?45*Math.sin(k*Math.PI):0}else{pose=q.art===2?0:q.art===1?0:1.5*Math.max(0,1-(u-q.w-q.h)/q.r)}}const swingAngle=action?.hit && action.age<action.w+action.h ? action.a : p.a;
-g.rotate(swingAngle+pose);g.translate(reach,0);g.strokeStyle='#c7ad87';g.lineWidth=5;g.beginPath();g.moveTo(4,16);g.lineTo(32,-20);g.stroke();g.fillStyle='#e3f7ed';g.beginPath();g.moveTo(32,-20);g.quadraticCurveTo(65,-30,62,-3);g.quadraticCurveTo(48,-19,28,-11);g.fill();g.restore();if(action&&action.hit&&action.art===2&&action.age>=action.w+action.h){for(let i=0;i<3;i++){let a=t*8+i*2.094;g.fillStyle='#ffe38a';g.font='18px system-ui';g.fillText('✦',p.x+Math.cos(a)*23-7,p.y-35+Math.sin(a)*7)}}circle(p.x-28,p.y+23+Math.sin(t*5)*5,10,'#c1a3e6');if(flash>0&&slash){let q=slash,a=arts[q.art].a*Math.PI/360;g.beginPath();if(q.art===2)g.arc(q.x,q.y,q.r,0,Math.PI*2);else{g.moveTo(q.x,q.y);g.arc(q.x,q.y,q.r,q.a-a,q.a+a);g.closePath()}g.globalAlpha=flash/.19;g.fillStyle=q.tier>=3?'#ffe09449':'#c9ffe83b';g.fill();g.strokeStyle=q.tier>=3?'#fff1bc':'#e0fff1';g.lineWidth=7+(q.tier||0);g.stroke();g.lineWidth=1;g.globalAlpha=1}for(const f of fx)circle(f.x,f.y,f.size,f.color);g.restore();if(stage===3){let len=5*UNITS_PER_M*zoom();g.strokeStyle='#e5e5dc';g.lineWidth=2;g.beginPath();g.moveTo(12,24);g.lineTo(12,30);g.lineTo(12+len,30);g.lineTo(12+len,24);g.stroke();g.fillStyle='#e5e5dc';g.font='12px system-ui';g.fillText('5 m（仮縮尺）',12,19)}g.fillStyle='#14232bdc';g.fillRect(10,H-36,190,26);g.fillStyle='#dce8d8';g.font='14px system-ui';const area=stage===3?cityAreas.find(({x,y,w,h})=>
+g.rotate(swingAngle+pose);g.translate(reach,0);g.strokeStyle='#c7ad87';g.lineWidth=5;g.beginPath();g.moveTo(4,16);g.lineTo(32,-20);g.stroke();g.fillStyle='#e3f7ed';g.beginPath();g.moveTo(32,-20);g.quadraticCurveTo(65,-30,62,-3);g.quadraticCurveTo(48,-19,28,-11);g.fill();g.restore();if(action&&action.hit&&action.art===2&&action.age>=action.w+action.h){for(let i=0;i<3;i++){let a=t*8+i*2.094;g.fillStyle='#ffe38a';g.font='18px system-ui';g.fillText('✦',p.x+Math.cos(a)*23-7,p.y-35+Math.sin(a)*7)}}circle(p.x-28,p.y+23+Math.sin(t*5)*5,10,'#c1a3e6');if(flash>0&&slash){let q=slash,a=arts[q.art].a*Math.PI/360;g.beginPath();if(q.art===2)g.arc(q.x,q.y,q.r,0,Math.PI*2);else{g.moveTo(q.x,q.y);g.arc(q.x,q.y,q.r,q.a-a,q.a+a);g.closePath()}g.globalAlpha=flash/.19;g.fillStyle=q.tier>=3?'#ffe09449':'#c9ffe83b';g.fill();g.strokeStyle=q.tier>=3?'#fff1bc':'#e0fff1';g.lineWidth=7+(q.tier||0);g.stroke();g.lineWidth=1;g.globalAlpha=1}for(const f of fx)if(t>=f.startsAt)circle(f.x,f.y,f.size,f.color);g.restore();if(stage===3){let len=5*UNITS_PER_M*zoom();g.strokeStyle='#e5e5dc';g.lineWidth=2;g.beginPath();g.moveTo(12,24);g.lineTo(12,30);g.lineTo(12+len,30);g.lineTo(12+len,24);g.stroke();g.fillStyle='#e5e5dc';g.font='12px system-ui';g.fillText('5 m（仮縮尺）',12,19)}g.fillStyle='#14232bdc';g.fillRect(10,H-36,190,26);g.fillStyle='#dce8d8';g.font='14px system-ui';const area=stage===3?cityAreas.find(({x,y,w,h})=>
   p.x>=x*CITY_SCALE&&p.x<(x+w)*CITY_SCALE&&p.y>=y*CITY_SCALE&&p.y<(y+h)*CITY_SCALE
 ):null;
 g.fillText(area?.name??zones[zone(p.x,p.y)].n,20,H-18);let mx=W-112,my=12;g.fillStyle='#15212cdd';g.fillRect(mx,my,100,67);if(stage===3){g.save();g.translate(mx,my);paintCityMap(g,100,67,false);g.restore();if(cityOverview.open)paintCityMap(cityMapContext,cityMap.width,cityMap.height,true)}else{for(const z of zones){g.fillStyle=z.col;g.fillRect(mx+z.x/WW*100,my+z.y/HH*67,z.w/WW*100,z.h/HH*67)}circle(mx+p.x/WW*100,my+p.y/HH*67,3,'#fff0a0')}}
@@ -999,6 +1072,10 @@ if(moving){
   if(stage===3&&(p.x!==beforeX||p.y!==beforeY))stamina=Math.max(0,stamina-STAMINA_MOVE_PER_SECOND*dt);
 }
 cam.x+=(clamp(p.x,W/2/zoom(),WW-W/2/zoom())-cam.x)*Math.min(1,dt*12);cam.y+=(clamp(p.y,H/2/zoom(),HH-H/2/zoom())-cam.y)*Math.min(1,dt*12);if(action){action.age+=dt;if(!action.hit){action.age=Math.min(action.age,action.w);if(action.released&&action.age>=action.w){action.hit=true;action.a=p.a;swings++;impact()}}if(action.age>=action.w+action.h+action.r)action=null}const steering=herd(dt);for(let s of souls)if(s.pull>0){s.vx=s.vy=s.panic=0;s.pull-=dt;let d=dist(s,p);if(d>14){let v=Math.min(d-14,dt*(260+sup*40));move(s,(p.x-s.x)/d*v,(p.y-s.y)/d*v,9)}}else if(s.flee){let v=steering.get(s);s.vx=v.x;s.vy=v.y;s.panic=v.panic;move(s,s.vx*dt,s.vy*dt,9)}else if(s.drift){driftBasicSoul(s,dt)}
-if(stage===3){recycleCitySoulGroups();flowers=flowers.filter(flower=>flower.expiresAt>t)}
-items=items.filter(i=>{if(dist(i,p)<38){sup++;say('相棒 LEVEL '+sup+'!');return false}return true});for(let f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.t-=dt}fx=fx.filter(f=>f.t>0);if(stage===3?stamina<=0:(stage===1||stage===2)?(souls.length===0||swings>=(stage===1?3:1))&&!action:t>=180||souls.length===0)end();ui()}draw();if(mode==='countdown'||(mode==='play'&&goTime>0)){g.save();g.textAlign='center';g.textBaseline='middle';g.font='bold 100px system-ui';g.lineWidth=8;g.strokeStyle='#14232b';g.fillStyle='#ffe5a3';let label=mode==='countdown'?String(Math.ceil(countdown)):'START!';g.strokeText(label,W/2,H/2);g.fillText(label,W/2,H/2);g.restore()}requestAnimationFrame(loop)}reset();requestAnimationFrame(loop);
+if(stage===3){
+  recycleCitySoulGroups();
+  flowers=flowers.filter(flower=>flower.expiresAt>t);
+  while(harvestEchoes.length&&harvestEchoes[0].until<=t)harvestEchoes.shift();
+}
+items=items.filter(i=>{if(dist(i,p)<38){sup++;say('相棒 LEVEL '+sup+'!');return false}return true});for(let f of fx){const elapsed=Math.min(dt,Math.max(0,t-f.startsAt));f.x+=f.vx*elapsed;f.y+=f.vy*elapsed;f.t-=elapsed}fx=fx.filter(f=>f.t>0);if(stage===3?stamina<=0:(stage===1||stage===2)?(souls.length===0||swings>=(stage===1?3:1))&&!action:t>=180||souls.length===0)end();ui()}draw();if(mode==='countdown'||(mode==='play'&&goTime>0)){g.save();g.textAlign='center';g.textBaseline='middle';g.font='bold 100px system-ui';g.lineWidth=8;g.strokeStyle='#14232b';g.fillStyle='#ffe5a3';let label=mode==='countdown'?String(Math.ceil(countdown)):'START!';g.strokeText(label,W/2,H/2);g.fillText(label,W/2,H/2);g.restore()}requestAnimationFrame(loop)}reset();requestAnimationFrame(loop);
 </script></html>
