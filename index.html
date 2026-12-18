@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.28</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.29</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
 #city-overview summary{cursor:pointer;color:#eed8a4;touch-action:manipulation}
 #city-overview p{margin:8px 0 0;color:#ece5cf;font-size:12px}
 #city-map{margin-top:8px}
@@ -129,12 +129,13 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
 #opening-ui button{pointer-events:auto;padding:.32em .65em;background:#251e31;border-color:#a9a0b7;font:inherit}
 #opening-title{position:absolute;top:3%;right:2%}
 #opening-dialogue,#opening-door{position:absolute;bottom:4%;left:4%;right:4%;padding:.5em .8em;
-  background:#101017ee;border:1px solid #998aaf;border-radius:4px;pointer-events:auto}
-#opening-portrait{position:absolute;bottom:12%;left:6%;width:17%;height:55%;background:#40364d;
-  clip-path:polygon(37% 0,64% 0,78% 15%,76% 30%,100% 48%,94% 100%,4% 100%,0 48%,25% 30%,24% 16%)}
-#opening-portrait.is-player{left:auto;right:6%;background:transparent;
-  clip-path:none;background-image:var(--opening-player-art);background-repeat:no-repeat;background-position:center top;background-size:auto 178%}
-#opening-dialogue strong{color:#d7c6f2}
+  background:#666;border:1px solid #aaa;border-radius:4px;pointer-events:auto}
+#opening-portrait{position:absolute;bottom:12%;left:6%;width:18%;height:49%;
+  background:var(--opening-npc-art) center bottom / contain no-repeat;image-rendering:pixelated;
+  filter:grayscale(1) brightness(.72)}
+#opening-portrait.is-player{left:auto;right:6%;background:var(--opening-player-art) center top / auto 178% no-repeat;
+  image-rendering:auto;filter:none}
+#opening-dialogue strong{color:#fff}
 #opening-dialogue p{margin:.24em 0 .5em}
 #opening-next{display:block;margin-left:auto}
 #opening-door button{margin:.15em}
@@ -171,10 +172,10 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.28</small>
+  <small id="title-version">Ver.0.7.29</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.28</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.29</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
 <div id="stamina-hud" hidden><label for="stamina-meter">スタミナ</label>
 <progress id="stamina-meter" max="100" value="100"></progress>
 <span id="stamina-value" aria-hidden="true"></span><span id="stamina-combo"></span></div><details id="city-overview"><summary>旧渋谷・全体マップ</summary>
@@ -1339,6 +1340,7 @@ const openingPractice=$('#opening-practice'),openingAction=$('#opening-action');
 const openingWalk=$('#opening-walk'),openingDrive=$('#opening-drive'),openingDoor=$('#opening-door');
 const openingInteract=$('#opening-interact');
 openingUI.style.setProperty('--opening-player-art','url("'+$('.title-hero img').src+'")');
+openingUI.style.setProperty('--opening-npc-art','url("'+cityReaper.src+'")');
 const OPENING_DOOR_X=748;
 const openingLines=[
   ['？？？','パチパチパチ'],
@@ -1376,7 +1378,7 @@ function startOpening(){
   openingUI.hidden=false;$('#overlay').style.display='none';
   keys.clear();clearTouchMove();cancelAim();padAim=-1;
   t=0;
-  opening={page:'fade',age:0,step:0,line:-1,heroX:450,zoom:1,souls:[],held:false,touch:0,facing:1};
+  opening={page:'fade',age:0,step:0,line:-1,roomLight:0,heroX:450,zoom:1,souls:[],held:false,touch:0,facing:1};
   setOpeningPage('fade');
   mode='prologue';
   window.scrollTo(0,0);
@@ -1491,6 +1493,7 @@ function openingPad(buttons,axes,press){
 function openingFrame(dt){
   const state=opening;
   state.age+=dt;t+=dt;
+  if(state.line>=2)state.roomLight=reduceTitleMotion.matches?1:Math.min(1,state.roomLight+dt/.7);
   if(state.page==='fade'&&state.age>=1.25)openingSpeak('？？？','これよりテストを開始する');
   if(state.gathered)state.gatherAge+=dt;
   if(state.page==='practice'){
@@ -1516,7 +1519,7 @@ function openingFrame(dt){
 function drawOpeningReaper(x,y,facing,dark=false){
   if(!cityReaper.complete||!cityReaper.naturalWidth)return;
   g.save();g.translate(x,y);g.scale(facing,1);g.imageSmoothingEnabled=false;
-  if(dark)g.filter='grayscale(1) brightness(.44)';
+  if(dark)g.filter='grayscale(1) brightness(.72)';
   const width=cityReaper.naturalWidth*1.35,height=cityReaper.naturalHeight*1.35;
   g.drawImage(cityReaper,-width/2,-height/2,width,height);
   g.restore();
@@ -1532,11 +1535,14 @@ function drawOpening(dt){
   g.fillStyle='#000';g.fillRect(0,0,W,H);
   g.save();g.translate(W/2,H/2);g.scale(state.zoom,state.zoom);g.translate(-W/2,-H/2);
   if(hall){
-    g.fillStyle='#26222f';g.fillRect(0,250,W,H-250);
-    g.fillStyle='#585064';g.fillRect(0,263,W,3);
-    g.fillStyle='#312a42';g.fillRect(704,116,88,134);
-    g.strokeStyle='#9484ac';g.lineWidth=4;g.strokeRect(704,116,88,134);
-    g.fillStyle='#ead5aa';g.fillRect(768,195,6,6);
+    // Bring up the slide's white wall (#efefef) and light-gray floor (#d9d9d9) behind the characters.
+    const light=state.roomLight*state.roomLight*(3-2*state.roomLight);
+    g.globalAlpha=light;
+    g.fillStyle='#efefef';g.fillRect(0,0,W,250);
+    g.fillStyle='#d9d9d9';g.fillRect(0,250,W,H-250);
+    g.fillStyle='#666';g.fillRect(704,116,88,134);
+    g.fillStyle='#efefef';g.fillRect(768,195,6,6);
+    g.globalAlpha=1;
     drawOpeningReaper(210,250,1,true);
   }
   for(const [i,soul] of (drill?state.souls:[]).entries()){
