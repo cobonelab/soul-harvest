@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.27</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.28</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
 #city-overview summary{cursor:pointer;color:#eed8a4;touch-action:manipulation}
 #city-overview p{margin:8px 0 0;color:#ece5cf;font-size:12px}
 #city-map{margin-top:8px}
@@ -122,6 +122,29 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   #title-screen.is-intro #game-title,#title-screen.is-intro *{animation:none}
 }
+#gameplay.in-prologue>:not(.field){display:none}
+#gameplay.in-prologue .field{container-type:inline-size}
+#opening-ui{position:absolute;inset:0;pointer-events:none;color:#f3edf5;font-size:clamp(11px,2.2cqw,18px)}
+#opening-ui [hidden]{display:none}
+#opening-ui button{pointer-events:auto;padding:.32em .65em;background:#251e31;border-color:#a9a0b7;font:inherit}
+#opening-title{position:absolute;top:3%;right:2%}
+#opening-dialogue,#opening-door{position:absolute;bottom:4%;left:4%;right:4%;padding:.5em .8em;
+  background:#101017ee;border:1px solid #998aaf;border-radius:4px;pointer-events:auto}
+#opening-portrait{position:absolute;bottom:12%;left:6%;width:17%;height:55%;background:#40364d;
+  clip-path:polygon(37% 0,64% 0,78% 15%,76% 30%,100% 48%,94% 100%,4% 100%,0 48%,25% 30%,24% 16%)}
+#opening-portrait.is-player{left:auto;right:6%;background:transparent;
+  clip-path:none;background-image:var(--opening-player-art);background-repeat:no-repeat;background-position:center top;background-size:auto 178%}
+#opening-dialogue strong{color:#d7c6f2}
+#opening-dialogue p{margin:.24em 0 .5em}
+#opening-next{display:block;margin-left:auto}
+#opening-door button{margin:.15em}
+#opening-door button:disabled{opacity:.5}
+#opening-practice,#opening-walk{position:absolute;bottom:4%;left:0;right:0;text-align:center}
+#opening-prompt{margin:0 0 .28em;color:#fff2ac;font-weight:bold}
+#opening-drive{position:absolute;bottom:3%;left:2%;right:2%;display:flex;justify-content:space-between;align-items:end}
+#opening-drive button{min-width:2.7em;min-height:2em;touch-action:none}
+#title-menu .title-route{font-size:.62em;letter-spacing:.035em;white-space:nowrap}
+#title-options .start-selected-map{margin-left:.4em}
 </style><section id="title-screen" aria-label="SOUL HARVEST タイトル"><div class="title-frame">
   <div class="title-plane title-plane--upper" aria-hidden="true"></div>
   <div class="title-plane title-plane--lower" aria-hidden="true"></div>
@@ -133,7 +156,8 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
   <div class="title-studio" aria-hidden="true">cobone.Lab</div>
   <h1 id="game-title" aria-label="SOUL Harvest"><span class="title-word-main">SOUL</span><span class="title-word-sub">Harvest</span></h1>
   <nav id="title-menu" aria-label="タイトルメニュー">
-    <button id="start" aria-label="PLAY" class="is-selected"><span data-word="PLAY">PLAY</span></button>
+    <button id="start-opening" aria-label="ニューゲーム" class="is-selected title-route"><span data-word="ニューゲーム">ニューゲーム</span></button>
+    <button id="start" aria-label="渋谷の試作" class="title-route"><span data-word="渋谷の試作">渋谷の試作</span></button>
     <button id="show-options" aria-label="OPTION"><span data-word="OPTION">OPTION</span></button>
     <button id="show-credit" aria-label="CREDIT"><span data-word="CREDIT">CREDIT</span></button>
   </nav>
@@ -141,21 +165,37 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
     <h2 id="options-heading">OPTION</h2>
     <label>魂の密度 <select id="density"><option value="0.65">少なめ</option><option value="1" selected>標準</option><option value="1.4">多め</option></select></label>
     <label>マップ <select id="stage"><option value="3" selected>旧渋谷・自由探索</option><option value="1">試練01：三つの鎌術</option><option value="2">試練02：追い込み</option><option value="0">試作フィールド01</option></select></label>
-    <button id="options-back">戻る</button>
+    <button id="options-back">戻る</button><button id="start-selected-map" class="start-selected-map">選んだマップで開始</button>
   </section>
   <section id="title-credit" aria-labelledby="credit-heading" hidden>
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.27</small>
+  <small id="title-version">Ver.0.7.28</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.27</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.28</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
 <div id="stamina-hud" hidden><label for="stamina-meter">スタミナ</label>
 <progress id="stamina-meter" max="100" value="100"></progress>
 <span id="stamina-value" aria-hidden="true"></span><span id="stamina-combo"></span></div><details id="city-overview"><summary>旧渋谷・全体マップ</summary>
 <canvas id="city-map" width="900" height="627" role="img" aria-label="スクランブル交差点から宮下公園、東口、桜丘町、渋谷川までの旧渋谷全体マップ"></canvas>
-<p>黄色い丸は現在地</p></details><div class="field"><canvas id="c" width="900" height="500"></canvas><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><div id="overlay" style="display:none"></div></div><div class="controls"><div class="pad"><span></span><button data-key="ArrowUp">▲</button><span></span><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div class="actions"><button data-art="0">1 通常斬り 120°</button><button data-art="1">2 遠月突き 30°</button><button data-art="2">3 大回転 360°</button><button data-key="KeyE">招集 / E</button></div></div><p class="hint touch-hint">指を少しずらすと歩き、大きくずらすとダッシュ。技は下のボタンで操作。</p><div class="hint" id="padstatus">ゲームパッド：未接続（接続後にボタンを押してください）</div><div class="hint">パッド：左スティックの倒し具合で速度調整 / 十字キー 移動、A / × 通常、X / □ 遠月、B / ○ 大回転、Y / △ 招集、START 停止・再開<br>WASD / 矢印：移動・向き　1〜3：押して構え、離して斬撃　E：招集　Esc：停止<br>成長停止中。全技・相棒の性能は固定。<span id="soul-hint">紫：強固（3 HIT）／ 水色：逃げる魂。魂は再出現しません。壁や端に追い込もう。</span></div></main><script>
+<p>黄色い丸は現在地</p></details><div class="field"><canvas id="c" width="900" height="500"></canvas><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
+  <button id="opening-title">タイトルへ</button>
+  <div id="opening-portrait" aria-hidden="true" hidden></div>
+  <div id="opening-dialogue" hidden>
+    <div aria-live="polite"><strong id="opening-speaker"></strong><p id="opening-line"></p></div>
+    <button id="opening-next">次へ</button>
+  </div>
+  <div id="opening-practice" hidden><p id="opening-prompt" aria-live="polite"></p><button id="opening-action"></button></div>
+  <div id="opening-walk" hidden>右の扉の前で決定</div>
+  <div id="opening-drive" hidden>
+    <div><button data-opening-move="-1" aria-label="左へ移動">◀</button> <button data-opening-move="1" aria-label="右へ移動">▶</button></div>
+    <button id="opening-interact" hidden>扉を開く</button>
+  </div>
+  <div id="opening-door" hidden>
+    <button id="opening-mission">任務に行く</button><button disabled>下界に戻る</button><button id="opening-back">閉じる</button>
+  </div>
+</section><div id="overlay" style="display:none"></div></div><div class="controls"><div class="pad"><span></span><button data-key="ArrowUp">▲</button><span></span><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div class="actions"><button data-art="0">1 通常斬り 120°</button><button data-art="1">2 遠月突き 30°</button><button data-art="2">3 大回転 360°</button><button data-key="KeyE">招集 / E</button></div></div><p class="hint touch-hint">指を少しずらすと歩き、大きくずらすとダッシュ。技は下のボタンで操作。</p><div class="hint" id="padstatus">ゲームパッド：未接続（接続後にボタンを押してください）</div><div class="hint">パッド：左スティックの倒し具合で速度調整 / 十字キー 移動、A / × 通常、X / □ 遠月、B / ○ 大回転、Y / △ 招集、START 停止・再開<br>WASD / 矢印：移動・向き　1〜3：押して構え、離して斬撃　E：招集　Esc：停止<br>成長停止中。全技・相棒の性能は固定。<span id="soul-hint">紫：強固（3 HIT）／ 水色：逃げる魂。魂は再出現しません。壁や端に追い込もう。</span></div></main><script>
 const c=document.querySelector('#c'),g=c.getContext('2d'),W=c.width,H=c.height,BASE_W=2400,BASE_H=1600,$=s=>document.querySelector(s),keys=new Set(),arts=[{a:120,r:135},{a:30,r:270},{a:360,r:100}],zones=[{x:0,y:0,w:1200,h:800,n:'迷いの草原',col:'#30463d'},{x:1200,y:0,w:1200,h:800,n:'月影の回廊',col:'#354451'},{x:0,y:800,w:1200,h:800,n:'魂花の庭',col:'#3f4b3b'},{x:1200,y:800,w:1200,h:800,n:'忘却の墓地',col:'#403b50'}];let WW=BASE_W,HH=BASE_H;const originalZones=zones.slice(); const totals=[150,110,220,140],walls=[{x:380,y:1030,w:300,h:24},{x:680,y:1030,w:24,h:270},{x:1750,y:390,w:24,h:260}];const originalWalls=walls.slice(); let stage=3; const cityBlocks=[
   // North of Center-gai, with narrow passages between storefronts.
   [0,0,340,255,'shop'],[420,0,330,240,'shop'],[835,0,410,235,'shop'],
@@ -591,7 +631,8 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden)clearTouchMove();
 });
 
-function input(k){if(k==='KeyE')gather();if(/^Digit[123]$/.test(k))select(+k.slice(-1)-1)}window.addEventListener('keydown',e=>{if(mode==='title'){titleKeyDown(e);return}if(['Space','Digit1','Digit2','Digit3','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Escape'&&!e.repeat)pause();if(mode==='play'){keys.add(e.code);if(!e.repeat)input(e.code)}});window.addEventListener('keyup',e=>{keys.delete(e.code);if(/^Digit[123]$/.test(e.code))release(+e.code.slice(-1)-1)});window.addEventListener('blur',()=>{keys.clear();clearTouchMove();cancelAim();if(mode==='play'&&document.hidden)pause()});document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();if(b.setPointerCapture)try{b.setPointerCapture(e.pointerId)}catch(_){};if(mode==='play'){keys.add(b.dataset.key);input(b.dataset.key)}};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.key)});document.querySelectorAll('[data-art]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}select(+b.dataset.art)};b.onpointerup=e=>{e.preventDefault();release(+b.dataset.art)};b.onpointercancel=()=>{if(action&&action.art===+b.dataset.art)cancelAim()};b.onlostpointercapture=()=>{if(action&&action.art===+b.dataset.art&&!action.released)cancelAim()}});function bindTap(b,fn){let lastTouch=-Infinity;b.addEventListener('touchend',e=>{e.preventDefault();lastTouch=performance.now();fn()},{passive:false});b.addEventListener('click',e=>{if(performance.now()-lastTouch>700)fn()})}function start(){titleScreen.hidden=true;gameplay.inert=false;clearTouchMove();if($('#stage'))stage=+$('#stage').value;zones.splice(0,zones.length,...originalZones);walls.splice(0,walls.length,...originalWalls);if($('#density'))density=Number($('#density').value);reset();cityOverview.hidden=stage!==3;cityOverview.open=false;countdown=3;goTime=0;mode='countdown';$('#overlay').style.display='none'}function pause(){if(mode==='play'){mode='pause';keys.clear();clearTouchMove();cancelAim();$('#overlay').style.display='grid';$('#overlay').innerHTML='<h1>PAUSE</h1><button id="resume">再開</button><button id="menu">タイトルへ</button>';bindTap($('#resume'),pause);bindTap($('#menu'),()=>showTitle())}else if(mode==='pause'){mode='play';$('#overlay').style.display='none'}}bindTap($('#pause'),pause);function end(){clearTouchMove();if(stage===1||stage===2){mode='end';let ok=souls.length===0&&(stage===1?swings===3&&usage.every(v=>v===1):swings===1);$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${ok?'試練クリア！':'もう一度挑戦！'}</h1><p>回収 ${count}/${initial} ・ ${swings}振り</p><button id=retry>再挑戦</button>${ok&&stage===1?'<button id=next>次の試練へ</button>':''}<button id=menu>タイトルへ</button>`;bindTap($('#retry'),start);if($('#next'))bindTap($('#next'),()=>{$('#stage').value='2';start()});bindTap($('#menu'),()=>showTitle());return;}mode='end';$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${stage===3?'スタミナ切れ':'HARVEST COMPLETE'}</h1><h2>${score.toLocaleString()} pt</h2><p>回収 ${count} / 斬撃 ${swings} / 最大 ${best}<br>平均 ${swings?(count/swings).toFixed(1):0} 体 / 振<br>${["通常","遠月","回転"].map((n,i)=>n+"："+usage[i]+"回 / "+gains[i]+"pt").join("<br>")}</p><button id="retry">もう一度</button><button id="menu">タイトルへ</button>`;bindTap($('#retry'),start);bindTap($('#menu'),()=>showTitle())}const techniqueButtons=[...document.querySelectorAll('[data-art]')];
+function input(k){if(k==='KeyE')gather();if(/^Digit[123]$/.test(k))select(+k.slice(-1)-1)}window.addEventListener('keydown',e=>{if(mode==='title'){titleKeyDown(e);return}if(mode==='prologue'){openingKey(e);return}if(['Space','Digit1','Digit2','Digit3','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Escape'&&!e.repeat)pause();if(mode==='play'){keys.add(e.code);if(!e.repeat)input(e.code)}});window.addEventListener('keyup',e=>{keys.delete(e.code);if(/^Digit[123]$/.test(e.code))release(+e.code.slice(-1)-1)});window.addEventListener('blur',()=>{keys.clear();clearTouchMove();cancelAim();if(mode==='play'&&document.hidden)pause()});document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();if(b.setPointerCapture)try{b.setPointerCapture(e.pointerId)}catch(_){};if(mode==='play'){keys.add(b.dataset.key);input(b.dataset.key)}};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.key)});document.querySelectorAll('[data-art]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}select(+b.dataset.art)};b.onpointerup=e=>{e.preventDefault();release(+b.dataset.art)};b.onpointercancel=()=>{if(action&&action.art===+b.dataset.art)cancelAim()};b.onlostpointercapture=()=>{if(action&&action.art===+b.dataset.art&&!action.released)cancelAim()}});function bindTap(b,fn){let lastTouch=-Infinity;b.addEventListener('touchend',e=>{e.preventDefault();lastTouch=performance.now();fn()},{passive:false});b.addEventListener('click',e=>{if(performance.now()-lastTouch>700)fn()})}function startShibuya(){$('#stage').value='3';start()}
+function start(){leaveOpening();titleScreen.hidden=true;gameplay.inert=false;clearTouchMove();if($('#stage'))stage=+$('#stage').value;zones.splice(0,zones.length,...originalZones);walls.splice(0,walls.length,...originalWalls);if($('#density'))density=Number($('#density').value);reset();cityOverview.hidden=stage!==3;cityOverview.open=false;countdown=3;goTime=0;mode='countdown';$('#overlay').style.display='none'}function pause(){if(mode==='play'){mode='pause';keys.clear();clearTouchMove();cancelAim();$('#overlay').style.display='grid';$('#overlay').innerHTML='<h1>PAUSE</h1><button id="resume">再開</button><button id="menu">タイトルへ</button>';bindTap($('#resume'),pause);bindTap($('#menu'),()=>showTitle())}else if(mode==='pause'){mode='play';$('#overlay').style.display='none'}}bindTap($('#pause'),pause);function end(){clearTouchMove();if(stage===1||stage===2){mode='end';let ok=souls.length===0&&(stage===1?swings===3&&usage.every(v=>v===1):swings===1);$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${ok?'試練クリア！':'もう一度挑戦！'}</h1><p>回収 ${count}/${initial} ・ ${swings}振り</p><button id=retry>再挑戦</button>${ok&&stage===1?'<button id=next>次の試練へ</button>':''}<button id=menu>タイトルへ</button>`;bindTap($('#retry'),start);if($('#next'))bindTap($('#next'),()=>{$('#stage').value='2';start()});bindTap($('#menu'),()=>showTitle());return;}mode='end';$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${stage===3?'スタミナ切れ':'HARVEST COMPLETE'}</h1><h2>${score.toLocaleString()} pt</h2><p>回収 ${count} / 斬撃 ${swings} / 最大 ${best}<br>平均 ${swings?(count/swings).toFixed(1):0} 体 / 振<br>${["通常","遠月","回転"].map((n,i)=>n+"："+usage[i]+"回 / "+gains[i]+"pt").join("<br>")}</p><button id="retry">もう一度</button><button id="menu">タイトルへ</button>`;bindTap($('#retry'),start);bindTap($('#menu'),()=>showTitle())}const techniqueButtons=[...document.querySelectorAll('[data-art]')];
 let wasCooling=false;
 function ui(){updateStaminaHud();let s=stage===3?Math.floor(t):Math.max(0,Math.ceil(180-t));$('#stats').innerHTML=[['SCORE',score.toLocaleString()],['TIME',(stage===1||stage===2)?'制限なし':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')],['SOULS',stage===3?count:count+'/'+initial],['SWINGS',stage===1||stage===2?swings+'/'+(stage===1?3:1):swings],['成長','OFF']].map(a=>`<div><small>${a[0]}</small><b>${a[1]}</b></div>`).join('');
   const cooling=!!action;
@@ -1161,14 +1202,14 @@ g.fillText(area?.name??zones[zone(p.x,p.y)].n,20,H-18);let mx=W-112,my=12;g.fill
 function clearLine(a,b){let d=dist(a,b),n=Math.ceil(d/12);for(let i=1;i<n;i++){let x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(walls.some(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h))return false}return true}function move(o,dx,dy,r){let valid=(x,y)=>!walls.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.h+r);let x=clamp(o.x+dx,r,WW-r),y=clamp(o.y+dy,r,HH-r);if(valid(x,o.y))o.x=x;if(valid(o.x,y))o.y=y}function herd(dt){const list=souls.filter(s=>s.flee&&s.pull<=0),out=new Map();for(let s of list){let d=dist(s,p),cx=0,cy=0,ax=0,ay=0,n=0,sx=0,sy=0,alert=0;for(let q of list){if(q===s)continue;let dx=q.x-s.x,dy=q.y-s.y,r=Math.hypot(dx,dy);if(r<125){cx+=q.x;cy+=q.y;ax+=q.vx;ay+=q.vy;n++;alert=Math.max(alert,q.panic*.65);if(r<13&&r>.01){sx-=dx/r*(13-r);sy-=dy/r*(13-r)}}}let panic=d<155?1:Math.max(0,s.panic-dt*1.8,alert-dt*.8);let vx=0,vy=0;if(panic>.08){let dx=s.x-p.x,dy=s.y-p.y;if(n){dx=.18*dx+.82*(cx/n-p.x);dy=.18*dy+.82*(cy/n-p.y)}let len=Math.hypot(dx,dy);if(len<1){dx=Math.cos(p.a);dy=Math.sin(p.a);len=1}let speed=100+35*Math.max(0,1-d/155);vx=dx/len*speed*panic;vy=dy/len*speed*panic;if(n){vx+=(cx/n-s.x)*.65+ax/n*.18;vy+=(cy/n-s.y)*.65+ay/n*.18}vx+=sx*1.4;vy+=sy*1.4;let mag=Math.hypot(vx,vy);if(mag>145){vx*=145/mag;vy*=145/mag}}let k=Math.min(1,dt*7);out.set(s,{x:s.vx+(vx-s.vx)*k,y:s.vy+(vy-s.vy)*k,panic})}return out}const PAD_DEAD_ZONE = .22;
 const PAD_FULL_SPEED = .95;
 let padTitleX=0,padTitleY=0;
-let padPrev=[],padIndex=-1,padAim=-1,padX=0,padY=0,padThrottle=0;function pollPad(){let gp=null;try{gp=Array.from(navigator.getGamepads?navigator.getGamepads():[]).find(v=>v&&v.connected&&v.mapping==='standard')}catch(_){};padX=padY=padThrottle=0;if(!gp){if(padAim>=0&&action&&!action.released)cancelAim();padAim=-1;padIndex=-1;padTitleX=padTitleY=0;padPrev=[];$('#padstatus').textContent='ゲームパッド：未接続（接続後にボタンを押してください）';return}let b=gp.buttons.map(v=>v.pressed);$('#padstatus').textContent='ゲームパッド：接続済み';if(padIndex!==gp.index){padIndex=gp.index;padTitleX=padTitleY=0;padPrev=b.slice();return}let press=i=>b[i]&&!padPrev[i],up=i=>!b[i]&&padPrev[i];if(mode==='title'){
+let padPrev=[],padIndex=-1,padAim=-1,padX=0,padY=0,padThrottle=0;function pollPad(){let gp=null;try{gp=Array.from(navigator.getGamepads?navigator.getGamepads():[]).find(v=>v&&v.connected&&v.mapping==='standard')}catch(_){};padX=padY=padThrottle=0;if(!gp){if(opening)opening.pad=0;if(padAim>=0&&action&&!action.released)cancelAim();padAim=-1;padIndex=-1;padTitleX=padTitleY=0;padPrev=[];$('#padstatus').textContent='ゲームパッド：未接続（接続後にボタンを押してください）';return}let b=gp.buttons.map(v=>v.pressed);$('#padstatus').textContent='ゲームパッド：接続済み';if(padIndex!==gp.index){padIndex=gp.index;padTitleX=padTitleY=0;padPrev=b.slice();return}let press=i=>b[i]&&!padPrev[i],up=i=>!b[i]&&padPrev[i];if(mode==='title'){
   const axisX=Math.abs(gp.axes[0])>.55?Math.sign(gp.axes[0]):0;
   const axisY=Math.abs(gp.axes[1])>.55?Math.sign(gp.axes[1]):0;
   const vertical=press(12)?-1:press(13)?1:axisY!==padTitleY?axisY:0;
   const horizontal=press(14)?-1:press(15)?1:axisX!==padTitleX?axisX:0;
   padTitleX=axisX;padTitleY=axisY;
   titlePadInput(press,vertical,horizontal);
-}else if(mode==='end'){if(press(0)||press(9))start()}else if(mode==='pause'){if(press(9)||press(0))pause()}else if(mode==='play'){if(press(9)){pause();padAim=-1}else{
+}else if(mode==='prologue'){openingPad(b,gp.axes,press)}else if(mode==='end'){if(press(0)||press(9))start()}else if(mode==='pause'){if(press(9)||press(0))pause()}else if(mode==='play'){if(press(9)){pause();padAim=-1}else{
 const stickX=gp.axes[0]||0,stickY=gp.axes[1]||0;
 const magnitude=Math.hypot(stickX,stickY);
 if(magnitude>PAD_DEAD_ZONE){
@@ -1185,7 +1226,7 @@ const titleScreen=$('#title-screen'),gameplay=$('#gameplay');
 const titleMenu=$('#title-menu'),titleOptions=$('#title-options'),titleCredit=$('#title-credit');
 const titleSkip=$('#title-skip');
 const menuButtons=[...titleMenu.querySelectorAll('button')];
-const optionControls=[$('#density'),$('#stage'),$('#options-back')];
+const optionControls=[$('#density'),$('#stage'),$('#options-back'),$('#start-selected-map')];
 const reduceTitleMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let titlePage='menu',titleSelection=0,optionSelection=0,titleIntro=false;
 
@@ -1214,6 +1255,7 @@ function finishTitleIntro(){
 }
 
 function showTitle(withIntro=false){
+  leaveOpening();
   mode='title';
   $('#overlay').style.display='none';
   gameplay.inert=true;
@@ -1255,7 +1297,7 @@ function titlePadInput(press,vertical,horizontal){
     }
     if(horizontal)adjustTitleOption(horizontal);
     if(press(0)){
-      if(optionSelection===optionControls.length-1)openTitlePage('menu');
+      if(optionControls[optionSelection].tagName==='BUTTON')optionControls[optionSelection].click();
       else adjustTitleOption(1);
     }
   }
@@ -1279,9 +1321,11 @@ function titleKeyDown(event){
 menuButtons.forEach((button,index)=>{
   button.addEventListener('focus',()=>selectTitleItem(index,false));
 });
-$('#start').addEventListener('click',start);
-$('#show-options').addEventListener('click',()=>{selectTitleItem(1,false);openTitlePage('options')});
-$('#show-credit').addEventListener('click',()=>{selectTitleItem(2,false);openTitlePage('credit')});
+$('#start').addEventListener('click',startShibuya);
+$('#start-opening').addEventListener('click',startOpening);
+$('#start-selected-map').addEventListener('click',start);
+$('#show-options').addEventListener('click',()=>{selectTitleItem(2,false);openTitlePage('options')});
+$('#show-credit').addEventListener('click',()=>{selectTitleItem(3,false);openTitlePage('credit')});
 $('#options-back').addEventListener('click',()=>openTitlePage('menu'));
 $('#credit-back').addEventListener('click',()=>openTitlePage('menu'));
 titleSkip.addEventListener('click',finishTitleIntro);
@@ -1290,7 +1334,235 @@ $('#game-title').addEventListener('animationend',event=>{
 });
 reduceTitleMotion.addEventListener('change',event=>{if(event.matches)finishTitleIntro()});
 
-function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;pollPad();if(mode==='title'){requestAnimationFrame(loop);return}if(mode==='countdown'){keys.clear();countdown=Math.max(0,countdown-dt);if(countdown===0){mode='play';goTime=.65;keys.clear()}}else if(mode==='play'){goTime=Math.max(0,goTime-dt);t+=dt;shakeTime=Math.max(0,shakeTime-dt);cd=Math.max(0,cd-dt);gcd=Math.max(0,gcd-dt);flash=Math.max(0,flash-dt);mt-=dt;let x=+(keys.has('KeyD')||keys.has('ArrowRight'))- +(keys.has('KeyA')||keys.has('ArrowLeft')),y=+(keys.has('KeyS')||keys.has('ArrowDown'))- +(keys.has('KeyW')||keys.has('ArrowUp'));
+const openingUI=$('#opening-ui'),openingDialogue=$('#opening-dialogue');
+const openingPractice=$('#opening-practice'),openingAction=$('#opening-action');
+const openingWalk=$('#opening-walk'),openingDrive=$('#opening-drive'),openingDoor=$('#opening-door');
+const openingInteract=$('#opening-interact');
+openingUI.style.setProperty('--opening-player-art','url("'+$('.title-hero img').src+'")');
+const OPENING_DOOR_X=748;
+const openingLines=[
+  ['？？？','パチパチパチ'],
+  ['？？？','いやはや、これはたまげた'],
+  ['コードネームA','ブランクがあるとは思えない見事な鎌捌き！'],
+  ['主人公','……。'],
+  ['コードネームA','では右の扉より任務に向かってくれ。'],
+  ['コードネームA','院内は自由にまわってもらって構わないぞ。']
+];
+let opening=null;
+
+function setOpeningPage(page){
+  opening.page=page;opening.age=0;opening.held=false;opening.touch=0;
+  openingDialogue.hidden=page!=='dialogue';
+  $('#opening-portrait').hidden=true;
+  openingPractice.hidden=page!=='practice'&&page!=='harvest';
+  openingWalk.hidden=openingDrive.hidden=page!=='room';
+  openingDoor.hidden=page!=='door';
+  if(page==='room')openingInteract.hidden=!nearOpeningDoor();
+}
+
+function openingSpeak(speaker,line){
+  setOpeningPage('dialogue');
+  $('#opening-speaker').textContent=speaker;
+  $('#opening-line').textContent=line;
+  const portrait=$('#opening-portrait');
+  portrait.hidden=opening.line<2;
+  portrait.classList.toggle('is-player',speaker==='主人公');
+  $('#opening-next').focus({preventScroll:true});
+}
+
+function startOpening(){
+  titleScreen.hidden=true;gameplay.inert=false;
+  gameplay.classList.add('in-prologue');
+  openingUI.hidden=false;$('#overlay').style.display='none';
+  keys.clear();clearTouchMove();cancelAim();padAim=-1;
+  t=0;
+  opening={page:'fade',age:0,step:0,line:-1,heroX:450,zoom:1,souls:[],held:false,touch:0,facing:1};
+  setOpeningPage('fade');
+  mode='prologue';
+  window.scrollTo(0,0);
+  $('#opening-title').focus({preventScroll:true});
+}
+
+function leaveOpening(){
+  opening=null;
+  openingUI.hidden=true;
+  gameplay.classList.remove('in-prologue');
+  keys.clear();
+}
+
+function practiceOpening(){
+  const step=opening.step;
+  const origin=step===1?120:235;
+  opening.souls=Array.from({length:10},(_,i)=>{
+    if(step===0){
+      const angle=(i/9-.5)*1.63;
+      const radius=158+(i%3)*10;
+      return {x:450+Math.sin(angle)*radius,y:origin+Math.cos(angle)*radius,phase:i*.8};
+    }
+    if(step===1)return {x:450+[-10,4,9,-5,1][i%5],y:origin+58+i*32,phase:i*.8};
+    const angle=i*Math.PI/5;
+    const radius=156+(i%3)*15;
+    return {x:450+Math.cos(angle)*radius,y:origin+Math.sin(angle)*radius,phase:i*.8};
+  });
+  opening.gathered=false;
+  setOpeningPage('practice');
+  updateOpeningPrompt();
+}
+
+function updateOpeningPrompt(){
+  const gather=opening.step===2&&!opening.gathered;
+  const name=gather?'招集': ['通常斬り 120°','遠月突き 30°','大回転 360°'][opening.step];
+  const key=gather?'E / Y・△':['1 / A・×','2 / X・□','3 / B・○'][opening.step];
+  $('#opening-prompt').textContent='PUSH';
+  openingAction.textContent=name+'　'+key;
+  openingAction.disabled=opening.age<.58||(!gather&&opening.step===2&&opening.gatherAge<.34);
+  openingAction.hidden=false;
+}
+
+function openingCommand(command){
+  if(!opening)return;
+  if(command==='back'){
+    if(opening.page==='door')setOpeningPage('room');
+    else showTitle();
+  }else if(opening.page==='dialogue'&&command==='confirm'){
+    if(opening.line<0)practiceOpening();
+    else if(++opening.line===openingLines.length)setOpeningPage('room');
+    else openingSpeak(...openingLines[opening.line]);
+  }else if(opening.page==='practice'&&opening.age>=.58){
+    if(command==='gather'&&opening.step===2&&!opening.gathered){
+      opening.gathered=true;opening.gatherAge=0;
+      return;
+    }
+    if(command===opening.step&&(opening.step!==2||(opening.gathered&&opening.gatherAge>=.34))){
+      prepareHarvestAudio();playHarvestSound(4);
+      setOpeningPage('harvest');
+      $('#opening-prompt').textContent='10コンボ！';
+      openingAction.hidden=true;
+    }
+  }else if(opening.page==='room'&&command==='confirm'&&nearOpeningDoor()){
+    setOpeningPage('door');
+    $('#opening-mission').focus({preventScroll:true});
+  }else if(opening.page==='door'&&command==='confirm')startShibuya();
+}
+
+function nearOpeningDoor(){return Math.abs(opening.heroX-OPENING_DOOR_X)<58}
+
+function openingKey(event){
+  const {code}=event;
+  if(['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code)){
+    event.preventDefault();keys.add(code);return;
+  }
+  if(event.repeat)return;
+  const command={Escape:'back',KeyE:opening.page==='practice'?'gather':'confirm',Digit1:0,Digit2:1,Digit3:2}[code];
+  if(command!==undefined){event.preventDefault();openingCommand(command);return}
+  // Buttons retain their native keyboard activation when focused.
+  if(['Enter','Space'].includes(code)&&document.activeElement?.tagName!=='BUTTON'){
+    event.preventDefault();openingCommand('confirm');
+  }
+}
+
+$('#opening-title').addEventListener('click',()=>showTitle());
+$('#opening-next').addEventListener('click',()=>openingCommand('confirm'));
+openingAction.addEventListener('click',()=>openingCommand(opening.step===2&&!opening.gathered?'gather':opening.step));
+openingInteract.addEventListener('click',()=>openingCommand('confirm'));
+$('#opening-mission').addEventListener('click',startShibuya);
+$('#opening-back').addEventListener('click',()=>openingCommand('back'));
+for(const button of document.querySelectorAll('[data-opening-move]')){
+  button.addEventListener('pointerdown',event=>{
+    event.preventDefault();
+    button.setPointerCapture(event.pointerId);
+    opening.touch=Number(button.dataset.openingMove);
+  });
+  for(const type of ['pointerup','pointercancel','lostpointercapture']){
+    button.addEventListener(type,()=>{if(opening)opening.touch=0});
+  }
+}
+
+function openingPad(buttons,axes,press){
+  if(press(9)){showTitle();return}
+  if(opening.page==='practice'){
+    if(press(3))openingCommand('gather');
+    for(const [button,art] of [[0,0],[2,1],[1,2]])if(press(button))openingCommand(art);
+  }else if(press(1)&&opening.page==='door')openingCommand('back');
+  else if(press(0))openingCommand('confirm');
+  if(opening)opening.pad=(Number(buttons[15])-Number(buttons[14]))||(Math.abs(axes[0])>.25?axes[0]:0);
+}
+
+function openingFrame(dt){
+  const state=opening;
+  state.age+=dt;t+=dt;
+  if(state.page==='fade'&&state.age>=1.25)openingSpeak('？？？','これよりテストを開始する');
+  if(state.gathered)state.gatherAge+=dt;
+  if(state.page==='practice'){
+    const ready=state.age>=.58&&(!state.gathered||state.gatherAge>=.34);
+    if(openingAction.disabled===ready)updateOpeningPrompt();
+  }
+  if(state.page==='harvest'&&state.age>=1){
+    if(++state.step<3)practiceOpening();
+    else{state.line=0;openingSpeak(...openingLines[0]);}
+  }
+  if(state.page==='room'){
+    const keyboard=Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA'));
+    const direction=keyboard||state.touch||state.pad||0;
+    if(direction){
+      state.facing=Math.sign(direction);
+      state.heroX=clamp(state.heroX+direction*270*dt,85,810);
+    }
+    openingInteract.hidden=!nearOpeningDoor();
+  }
+  drawOpening(dt);
+}
+
+function drawOpeningReaper(x,y,facing,dark=false){
+  if(!cityReaper.complete||!cityReaper.naturalWidth)return;
+  g.save();g.translate(x,y);g.scale(facing,1);g.imageSmoothingEnabled=false;
+  if(dark)g.filter='grayscale(1) brightness(.44)';
+  const width=cityReaper.naturalWidth*1.35,height=cityReaper.naturalHeight*1.35;
+  g.drawImage(cityReaper,-width/2,-height/2,width,height);
+  g.restore();
+}
+
+function drawOpening(dt){
+  const state=opening;
+  const drill=state.page==='practice'||state.page==='harvest';
+  const hall=state.line>=2||state.page==='room'||state.page==='door';
+  const heroY=drill?(state.step===1?120:235):250;
+  const targetZoom=drill&&state.step===1?.74:1;
+  state.zoom+=(targetZoom-state.zoom)*Math.min(1,dt*7);
+  g.fillStyle='#000';g.fillRect(0,0,W,H);
+  g.save();g.translate(W/2,H/2);g.scale(state.zoom,state.zoom);g.translate(-W/2,-H/2);
+  if(hall){
+    g.fillStyle='#26222f';g.fillRect(0,250,W,H-250);
+    g.fillStyle='#585064';g.fillRect(0,263,W,3);
+    g.fillStyle='#312a42';g.fillRect(704,116,88,134);
+    g.strokeStyle='#9484ac';g.lineWidth=4;g.strokeRect(704,116,88,134);
+    g.fillStyle='#ead5aa';g.fillRect(768,195,6,6);
+    drawOpeningReaper(210,250,1,true);
+  }
+  for(const [i,soul] of (drill?state.souls:[]).entries()){
+    const alpha=state.page==='harvest'?clamp(1-(state.age-i*.012)*7,0,1):
+      clamp((state.age-i*.048)*13,0,1);
+    if(!alpha)continue;
+    const pull=state.gathered?clamp(state.gatherAge/.34,0,1)*.55:0;
+    g.globalAlpha=alpha;
+    drawSoul({...soul,x:450+(soul.x-450)*(1-pull),y:heroY+(soul.y-heroY)*(1-pull)},1.3);
+  }
+  if(state.page==='harvest'&&state.age<.28){
+    const angle=arts[state.step].a*Math.PI/360;
+    const reach=arts[state.step].r*CITY_ATTACK_REACH_MULTIPLIER;
+    g.globalAlpha=1-state.age/.28;g.fillStyle='#fff0b3';
+    g.beginPath();
+    if(state.step!==2)g.moveTo(450,heroY);
+    g.arc(450,heroY,reach,Math.PI/2-angle,Math.PI/2+angle);
+    if(state.step!==2)g.closePath();
+    g.fill();
+  }
+  g.globalAlpha=state.page==='fade'?clamp((state.age-.36)/.62,0,1):1;
+  drawOpeningReaper(state.heroX,heroY,state.facing);
+  g.restore();
+}
+
+function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;pollPad();if(mode==='title'||mode==='prologue'){if(mode==='prologue')openingFrame(dt);requestAnimationFrame(loop);return}if(mode==='countdown'){keys.clear();countdown=Math.max(0,countdown-dt);if(countdown===0){mode='play';goTime=.65;keys.clear()}}else if(mode==='play'){goTime=Math.max(0,goTime-dt);t+=dt;shakeTime=Math.max(0,shakeTime-dt);cd=Math.max(0,cd-dt);gcd=Math.max(0,gcd-dt);flash=Math.max(0,flash-dt);mt-=dt;let x=+(keys.has('KeyD')||keys.has('ArrowRight'))- +(keys.has('KeyA')||keys.has('ArrowLeft')),y=+(keys.has('KeyS')||keys.has('ArrowDown'))- +(keys.has('KeyW')||keys.has('ArrowUp'));
 let moveThrottle=1;
 if(!x&&!y&&touchMove?.throttle){
   x=touchMove.x;y=touchMove.y;
