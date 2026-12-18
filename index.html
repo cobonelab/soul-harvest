@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.23</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.24</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
 #city-overview summary{cursor:pointer;color:#eed8a4;touch-action:manipulation}
 #city-overview p{margin:8px 0 0;color:#ece5cf;font-size:12px}
 #city-map{margin-top:8px}
@@ -39,14 +39,15 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
 #title-screen[hidden],#title-screen [hidden]{display:none}
 .title-plane,.title-cut,.title-intro-actor,.title-studio,.title-veil{position:absolute;inset:0;pointer-events:none}
 .title-plane{background:#dad8da}
-.title-plane--upper{clip-path:polygon(0 0,100% 0,100% 6%,0 94%);transform:translate(-1.1%,-1.2%)}
-.title-plane--lower{clip-path:polygon(0 94%,100% 6%,100% 100%,0 100%);transform:translate(1.1%,1.2%)}
-.title-cut{background:#fff6f8;clip-path:polygon(0 93.6%,100% 5.6%,100% 6.3%,0 94.3%);opacity:0}
+.title-plane--upper{clip-path:polygon(0 0,100% 0,100% 6%,0 94%)}
+.title-plane--lower{clip-path:polygon(0 94%,100% 6%,100% 100%,0 100%)}
+.title-cut{background:#fff;clip-path:polygon(0 93.4%,100% 5.4%,100% 6.6%,0 94.6%)}
 .title-intro-actor,.title-studio,.title-veil{opacity:0}
-.title-intro-actor{background:#e6e4e6}
+
 .title-camera{height:100%;display:grid;place-items:center;transform-origin:50% 36%}
 .title-hero{position:relative;height:89%;aspect-ratio:460 / 760}
-.title-hero img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.title-hero img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;
+  mask-image:radial-gradient(ellipse 74% 81% at 50% 50%,#000 66%,transparent 97%)}
 .title-scythe{position:absolute;left:29%;top:49%;width:62%;height:2.3%;background:#342e39;
   border-radius:3px;transform:rotate(-65deg);transform-origin:10% 50%}
 .title-scythe::after{content:'';position:absolute;right:-6%;top:-340%;width:54%;height:540%;
@@ -54,10 +55,14 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
   clip-path:polygon(0 0,100% 0,100% 100%,76% 53%,42% 27%,0 74%)}
 .title-veil{background:#060506}
 .title-studio{display:grid;place-items:center;background:#060506;color:white;font:bold clamp(18px,6cqw,54px) system-ui;letter-spacing:.12em}
-#game-title{position:absolute;left:6%;top:46%;margin:0;transform:translateY(-50%) rotate(-23deg);
-  color:#3d393e;letter-spacing:-.025em;line-height:.76;
-  font-family:Impact,Haettenschweiler,'Arial Black',system-ui,sans-serif;font-size:21cqw;font-weight:900}
-#game-title span{display:block;margin:.15em 0 0 .9em;font-size:.42em}
+/* The logo's origin sits on the cut, 8% across the 9:5 frame. */
+#game-title{position:absolute;left:8%;top:86.96%;width:48%;height:0;margin:0;
+  transform-origin:0 0;transform:rotate(-26.05deg);
+  color:#3d393e;letter-spacing:-.045em;line-height:.86;
+  font-family:Impact,Haettenschweiler,'Arial Black',system-ui,sans-serif;font-size:20cqw;font-weight:900}
+#game-title span{display:block;position:absolute;white-space:nowrap;transform-origin:left center;transform:scaleX(.87)}
+.title-word-main{left:0;bottom:1.15cqw}
+.title-word-sub{left:13cqw;top:.8cqw;font-size:8.8cqw}
 #title-menu,#title-options,#title-credit{position:absolute;right:7%;bottom:9%;width:29%}
 #title-menu{display:grid;justify-items:start;gap:.12em;font-size:clamp(16px,4.3cqw,38px)}
 #title-menu button{display:block;text-align:left;background:none;color:#27232a;border:0;min-width:0;padding:.08em .24em;
@@ -79,26 +84,33 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
 #title-version,#title-skip{position:absolute;bottom:clamp(5px,1.6cqw,12px);z-index:1}
 #title-version{left:5%;color:#524b54;font-variant-numeric:tabular-nums}
 #title-skip{right:5%;background:#1b1724;color:white;padding:6px 14px;border-color:#c4b9c8}
-#title-screen.is-intro #game-title{animation:title-enter .42s cubic-bezier(.17,.65,.32,1) 2.8s both}
-.is-intro .title-studio{animation:studio-show 1.06s both}
-.is-intro .title-intro-actor{animation:actor-show 2.8s both}
-.is-intro .title-camera{animation:camera-pull 2.8s both}
-.is-intro .title-hero{animation:hero-jump .38s ease-in 2.34s both}
-.is-intro .title-scythe{animation:scythe-swing .24s ease-in 2.09s both}
-.is-intro .title-veil{animation:veil-pull 1.4s 1s both}
-.is-intro .title-cut{animation:screen-slice .31s 2.11s both}
-.is-intro .title-plane--upper{animation:cut-upper .26s 2.18s both}
-.is-intro .title-plane--lower{animation:cut-lower .26s 2.18s both}
-@keyframes studio-show{0%,100%{opacity:0}15%,74%{opacity:1}}
-@keyframes actor-show{0%,34%{opacity:0}36%,94%{opacity:1}100%{opacity:0}}
-@keyframes camera-pull{0%,35%{transform:scale(16)}71%,100%{transform:scale(1)}}
-@keyframes veil-pull{0%{opacity:1}75%,100%{opacity:0}}
+/* Hold on the studio and the revealed character, then let the cut and logo land quickly. */
+#title-screen.is-intro #game-title{animation:title-enter .66s cubic-bezier(.12,.72,.24,1) 5.5s both}
+.is-intro .title-studio{animation:studio-show 1.85s both}
+.is-intro .title-intro-actor{animation:actor-show 3.25s 2s both}
+.is-intro .title-camera{animation:camera-pull 1.28s cubic-bezier(.16,.7,.3,1) 2.08s both}
+.is-intro .title-hero{animation:hero-jump .45s ease-in 4.72s both}
+.is-intro .title-scythe{animation:scythe-swing .25s ease-in 4.08s both}
+.is-intro .title-veil{animation:veil-pull 1.32s 2.08s both}
+.is-intro .title-cut{animation:screen-slice .32s ease-out 4.14s both}
+.is-intro .title-plane--upper{animation:cut-upper .42s 4.17s both}
+.is-intro .title-plane--lower{animation:cut-lower .42s 4.17s both}
+@keyframes studio-show{0%,100%{opacity:0}22%,74%{opacity:1}}
+@keyframes actor-show{from,to{opacity:0}2%,98%{opacity:1}}
+@keyframes camera-pull{from{transform:scale(16)}to{transform:scale(1)}}
+@keyframes veil-pull{0%{opacity:1}100%{opacity:0}}
 @keyframes hero-jump{0%{transform:translateY(0)}22%{transform:translateY(4%)}100%{transform:translateY(-118%)}}
 @keyframes scythe-swing{to{transform:rotate(-228deg)}}
-@keyframes screen-slice{0%{opacity:0;clip-path:polygon(0 93%,0 94%,0 95%,0 95%)}30%{opacity:1}100%{opacity:0}}
-@keyframes cut-upper{from{transform:translate(0)}to{transform:translate(-1.1%,-1.2%)}}
-@keyframes cut-lower{from{transform:translate(0)}to{transform:translate(1.1%,1.2%)}}
-@keyframes title-enter{from{opacity:0;transform:translate(-120%,-50%) rotate(-23deg)}to{opacity:1;transform:translate(0,-50%) rotate(-23deg)}}
+@keyframes screen-slice{
+  0%{opacity:0;clip-path:polygon(0 93.4%,0 93.4%,0 94.6%,0 94.6%)}
+  68%,100%{opacity:1}
+}
+@keyframes cut-upper{0%,100%{transform:translate(0)}35%{transform:translate(-1.1%,-1.2%)}}
+@keyframes cut-lower{0%,100%{transform:translate(0)}35%{transform:translate(1.1%,1.2%)}}
+@keyframes title-enter{
+  from{opacity:0;transform:rotate(-26.05deg) translateX(-60cqw)}
+  58%,100%{opacity:1;transform:rotate(-26.05deg) translateX(0)}
+}
 @container (max-width:480px){
   #title-menu{bottom:6%;gap:.02em}
   #title-menu button{padding:.15em .24em}
@@ -119,7 +131,7 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
   <div class="title-veil" aria-hidden="true"></div>
   <div class="title-cut" aria-hidden="true"></div>
   <div class="title-studio" aria-hidden="true">cobone.Lab</div>
-  <h1 id="game-title">SOUL<span>Harvest</span></h1>
+  <h1 id="game-title" aria-label="SOUL Harvest"><span class="title-word-main">SOUL</span><span class="title-word-sub">Harvest</span></h1>
   <nav id="title-menu" aria-label="タイトルメニュー">
     <button id="start" aria-label="PLAY" class="is-selected"><span data-word="PLAY">PLAY</span></button>
     <button id="show-options" aria-label="OPTION"><span data-word="OPTION">OPTION</span></button>
@@ -135,10 +147,10 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.23</small>
+  <small id="title-version">Ver.0.7.24</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.23</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.24</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
 <div id="stamina-hud" hidden><label for="stamina-meter">スタミナ</label>
 <progress id="stamina-meter" max="100" value="100"></progress>
 <span id="stamina-value" aria-hidden="true"></span><span id="stamina-combo"></span></div><details id="city-overview"><summary>旧渋谷・全体マップ</summary>
