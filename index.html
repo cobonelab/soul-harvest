@@ -1,8 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.30</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
-#city-overview summary{cursor:pointer;color:#eed8a4;touch-action:manipulation}
-#city-overview p{margin:8px 0 0;color:#ece5cf;font-size:12px}
-#city-map{margin-top:8px}
-
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.31</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
 #touch-move{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;
 border:2px solid #e9eee9aa;border-radius:50%;background:#17262b55;pointer-events:none;z-index:1}
 #touch-move i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;
@@ -145,6 +141,62 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
 #opening-drive button{min-width:2.7em;min-height:2em;touch-action:none}
 #title-menu .title-route{font-size:.62em;letter-spacing:.035em;white-space:nowrap}
 #title-options .start-selected-map{margin-left:.4em}
+body:has(#gameplay.city-screen){overflow:hidden}
+#city-area-name{display:none}
+#gameplay.city-screen{
+  --screen-pad-x:max(2vw,env(safe-area-inset-left),env(safe-area-inset-right),4px);
+  --screen-pad-y:max(2vh,env(safe-area-inset-top),env(safe-area-inset-bottom),4px);
+  position:fixed;inset:0;margin:auto;padding:0;max-width:none;
+  width:min(calc(100% - 2 * var(--screen-pad-x)),calc((100vh - 2 * var(--screen-pad-y)) * var(--game-aspect)));
+  width:min(calc(100% - 2 * var(--screen-pad-x)),calc((100dvh - 2 * var(--screen-pad-y)) * var(--game-aspect)));
+  height:max-content;aspect-ratio:var(--game-aspect);container-type:inline-size;
+  color:#f5f1ff;
+}
+#gameplay.city-screen h1,#gameplay.city-screen>.hint{display:none}
+#gameplay.city-screen #overlay h1{display:block}
+.city-screen #overlay{z-index:5;border-radius:8px;font-size:clamp(11px,1.65cqw,25px)}
+.city-screen #overlay h1{font-size:1.5em}
+.city-screen #overlay p,.city-screen #overlay h2{margin:.3em 0}
+.city-screen #overlay button{padding:.4em .65em}
+.city-screen header{position:absolute;right:1.35%;top:16.8%;z-index:3}
+.city-screen #pause,.city-screen .controls button{
+  color:#fff;background:#151322de;border:1px solid #b1afd5;
+  padding:.32em .55em;min-width:0;font-size:clamp(9px,1.5cqw,25px);
+}
+.city-screen .game-stats{
+  position:absolute;top:2.25%;left:1.35%;width:57%;z-index:2;pointer-events:none;
+  display:grid;justify-items:start;gap:clamp(2px,.5cqw,9px);
+}
+.city-screen .stats,.city-screen #stamina-hud,.city-screen #city-area-name{
+  margin:0;background:#151322eb;border:1px solid #8883a6;border-radius:5px;
+}
+.city-screen .stats{
+  flex-wrap:nowrap;gap:clamp(5px,1.5cqw,30px);padding:.29em .55em;font-size:clamp(10px,1.75cqw,28px);
+}
+.city-screen .stats small{font-size:.64em;color:#ede7fe}
+.city-screen .stats b{font-size:1em;line-height:1.12}
+.city-screen #stamina-hud{
+  width:100%;flex-wrap:nowrap;gap:.45em;padding:.32em .55em;white-space:nowrap;
+  font-size:clamp(9px,1.3cqw,23px)
+}
+.city-screen #stamina-meter{min-width:0;height:.55em}
+.city-screen #city-area-name{display:block;padding:.2em .5em;font-size:clamp(9px,1.4cqw,22px)}
+.city-screen #notice{top:23%;z-index:2;font-size:clamp(11px,2cqw,32px)}
+.city-screen #notice.harvest-bonus{font-size:clamp(14px,2.8cqw,44px)}
+.city-screen .controls{
+  position:absolute;left:1.35%;right:1.35%;bottom:2.25%;margin:0;z-index:3;
+  pointer-events:none;align-items:end;flex-wrap:nowrap;
+}
+.city-screen .controls button{pointer-events:auto}
+.city-screen .controls button.active{background:#42476d;border-color:#eddef9}
+.city-screen .pad{grid-template-columns:repeat(3,clamp(19px,3.3cqw,48px));gap:2px}
+.city-screen .pad button{height:clamp(19px,3.3cqw,48px);padding:0}
+.city-screen .actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:clamp(2px,.45cqw,8px);max-width:78%}
+.city-screen .actions button{white-space:nowrap}
+@container (max-width:520px){
+  .city-screen #notice{top:30%}
+  .city-screen .actions button{padding:.35em .45em}
+}
 </style><section id="title-screen" aria-label="SOUL HARVEST タイトル"><div class="title-frame">
   <div class="title-plane title-plane--upper" aria-hidden="true"></div>
   <div class="title-plane title-plane--lower" aria-hidden="true"></div>
@@ -171,15 +223,14 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.30</small>
+  <small id="title-version">Ver.0.7.31</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.30</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.31</small></h1><button id="pause">PAUSE</button></header><div class="game-stats"><div class="stats" id="stats"></div>
 <div id="stamina-hud" hidden><label for="stamina-meter">スタミナ</label>
 <progress id="stamina-meter" max="100" value="100"></progress>
-<span id="stamina-value" aria-hidden="true"></span><span id="stamina-combo"></span></div><details id="city-overview"><summary>旧渋谷・全体マップ</summary>
-<canvas id="city-map" width="900" height="627" role="img" aria-label="スクランブル交差点から宮下公園、東口、桜丘町、渋谷川までの旧渋谷全体マップ"></canvas>
-<p>黄色い丸は現在地</p></details><div class="field"><canvas id="c" width="900" height="500"></canvas><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
+<span id="stamina-value" aria-hidden="true"></span><span id="stamina-combo"></span></div>
+<div id="city-area-name"></div></div><div class="field"><canvas id="c" width="900" height="500"></canvas><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
   <button id="opening-title">タイトルへ</button>
   <div id="opening-portrait" aria-hidden="true" hidden></div>
   <div id="opening-dialogue" hidden>
@@ -292,7 +343,7 @@ const cityCrossings=[
   [2437,700,45,Math.PI/2],[2876,659,52,Math.PI/2],[3914,616,49,Math.PI/2],
   [1588,1646,55,Math.PI/2],[1962,2015,44,Math.PI/2],[2723,2190,42,Math.PI/2]
 ];
-const CITY_SCALE=4, UNITS_PER_M=26;
+const CITY_SCALE=4;
 const cityWaterWalls=cityRiver.map(({x,y,w,h})=>({x:x*CITY_SCALE,y:y*CITY_SCALE,w:w*CITY_SCALE,h:h*CITY_SCALE}));
 const plazaStatue={x:1450*CITY_SCALE,y:948*CITY_SCALE,w:30*CITY_SCALE,h:19*CITY_SCALE};
 const CROSSING_CENTER = {x:1372 * CITY_SCALE,y:700 * CITY_SCALE};
@@ -632,9 +683,9 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 function input(k){if(k==='KeyE')gather();if(/^Digit[123]$/.test(k))select(+k.slice(-1)-1)}window.addEventListener('keydown',e=>{if(mode==='title'){titleKeyDown(e);return}if(mode==='prologue'){openingKey(e);return}if(['Space','Digit1','Digit2','Digit3','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Escape'&&!e.repeat)pause();if(mode==='play'){keys.add(e.code);if(!e.repeat)input(e.code)}});window.addEventListener('keyup',e=>{keys.delete(e.code);if(/^Digit[123]$/.test(e.code))release(+e.code.slice(-1)-1)});window.addEventListener('blur',()=>{keys.clear();clearTouchMove();cancelAim();if(mode==='play'&&document.hidden)pause()});document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();if(b.setPointerCapture)try{b.setPointerCapture(e.pointerId)}catch(_){};if(mode==='play'){keys.add(b.dataset.key);input(b.dataset.key)}};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.key)});document.querySelectorAll('[data-art]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}select(+b.dataset.art)};b.onpointerup=e=>{e.preventDefault();release(+b.dataset.art)};b.onpointercancel=()=>{if(action&&action.art===+b.dataset.art)cancelAim()};b.onlostpointercapture=()=>{if(action&&action.art===+b.dataset.art&&!action.released)cancelAim()}});function bindTap(b,fn){let lastTouch=-Infinity;b.addEventListener('touchend',e=>{e.preventDefault();lastTouch=performance.now();fn()},{passive:false});b.addEventListener('click',e=>{if(performance.now()-lastTouch>700)fn()})}function startShibuya(){$('#stage').value='3';start()}
-function start(){leaveOpening();titleScreen.hidden=true;gameplay.inert=false;clearTouchMove();if($('#stage'))stage=+$('#stage').value;zones.splice(0,zones.length,...originalZones);walls.splice(0,walls.length,...originalWalls);if($('#density'))density=Number($('#density').value);reset();cityOverview.hidden=stage!==3;cityOverview.open=false;countdown=3;goTime=0;mode='countdown';$('#overlay').style.display='none'}function pause(){if(mode==='play'){mode='pause';keys.clear();clearTouchMove();cancelAim();$('#overlay').style.display='grid';$('#overlay').innerHTML='<h1>PAUSE</h1><button id="resume">再開</button><button id="menu">タイトルへ</button>';bindTap($('#resume'),pause);bindTap($('#menu'),()=>showTitle())}else if(mode==='pause'){mode='play';$('#overlay').style.display='none'}}bindTap($('#pause'),pause);function end(){clearTouchMove();if(stage===1||stage===2){mode='end';let ok=souls.length===0&&(stage===1?swings===3&&usage.every(v=>v===1):swings===1);$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${ok?'試練クリア！':'もう一度挑戦！'}</h1><p>回収 ${count}/${initial} ・ ${swings}振り</p><button id=retry>再挑戦</button>${ok&&stage===1?'<button id=next>次の試練へ</button>':''}<button id=menu>タイトルへ</button>`;bindTap($('#retry'),start);if($('#next'))bindTap($('#next'),()=>{$('#stage').value='2';start()});bindTap($('#menu'),()=>showTitle());return;}mode='end';$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${stage===3?'スタミナ切れ':'HARVEST COMPLETE'}</h1><h2>${score.toLocaleString()} pt</h2><p>回収 ${count} / 斬撃 ${swings} / 最大 ${best}<br>平均 ${swings?(count/swings).toFixed(1):0} 体 / 振<br>${["通常","遠月","回転"].map((n,i)=>n+"："+usage[i]+"回 / "+gains[i]+"pt").join("<br>")}</p><button id="retry">もう一度</button><button id="menu">タイトルへ</button>`;bindTap($('#retry'),start);bindTap($('#menu'),()=>showTitle())}const techniqueButtons=[...document.querySelectorAll('[data-art]')];
+function start(){leaveOpening();titleScreen.hidden=true;gameplay.inert=false;clearTouchMove();if($('#stage'))stage=+$('#stage').value;gameplay.classList.toggle('city-screen',stage===3);zones.splice(0,zones.length,...originalZones);walls.splice(0,walls.length,...originalWalls);if($('#density'))density=Number($('#density').value);reset();countdown=3;goTime=0;mode='countdown';$('#overlay').style.display='none'}function pause(){if(mode==='play'){mode='pause';keys.clear();clearTouchMove();cancelAim();$('#overlay').style.display='grid';$('#overlay').innerHTML='<h1>PAUSE</h1>'+(stage===3?'<p>移動　左スティック・方向キー・画面ドラッグ<br>通常斬り　A／×　　遠月突き　X／□<br>大回転　B／○　　招集　Y／△</p>':'')+'<button id="resume">再開</button><button id="menu">タイトルへ</button>';bindTap($('#resume'),pause);bindTap($('#menu'),()=>showTitle())}else if(mode==='pause'){mode='play';$('#overlay').style.display='none'}}bindTap($('#pause'),pause);function end(){clearTouchMove();if(stage===1||stage===2){mode='end';let ok=souls.length===0&&(stage===1?swings===3&&usage.every(v=>v===1):swings===1);$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${ok?'試練クリア！':'もう一度挑戦！'}</h1><p>回収 ${count}/${initial} ・ ${swings}振り</p><button id=retry>再挑戦</button>${ok&&stage===1?'<button id=next>次の試練へ</button>':''}<button id=menu>タイトルへ</button>`;bindTap($('#retry'),start);if($('#next'))bindTap($('#next'),()=>{$('#stage').value='2';start()});bindTap($('#menu'),()=>showTitle());return;}mode='end';$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${stage===3?'スタミナ切れ':'HARVEST COMPLETE'}</h1><h2>${score.toLocaleString()} pt</h2><p>回収 ${count} / 斬撃 ${swings} / 最大 ${best}<br>平均 ${swings?(count/swings).toFixed(1):0} 体 / 振<br>${["通常","遠月","回転"].map((n,i)=>n+"："+usage[i]+"回 / "+gains[i]+"pt").join("<br>")}</p><button id="retry">もう一度</button><button id="menu">タイトルへ</button>`;bindTap($('#retry'),start);bindTap($('#menu'),()=>showTitle())}const techniqueButtons=[...document.querySelectorAll('[data-art]')];
 let wasCooling=false;
-function ui(){updateStaminaHud();let s=stage===3?Math.floor(t):Math.max(0,Math.ceil(180-t));$('#stats').innerHTML=[['SCORE',score.toLocaleString()],['TIME',(stage===1||stage===2)?'制限なし':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')],['SOULS',stage===3?count:count+'/'+initial],['SWINGS',stage===1||stage===2?swings+'/'+(stage===1?3:1):swings],['成長','OFF']].map(a=>`<div><small>${a[0]}</small><b>${a[1]}</b></div>`).join('');
+function ui(){updateStaminaHud();let s=stage===3?Math.floor(t):Math.max(0,Math.ceil(180-t));$('#stats').innerHTML=[['SCORE',score.toLocaleString()],['TIME',(stage===1||stage===2)?'制限なし':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')],['SOULS',stage===3?count:count+'/'+initial],['SWINGS',stage===1||stage===2?swings+'/'+(stage===1?3:1):swings],...(stage===3?[]:[['成長','OFF']])].map(a=>`<div><small>${a[0]}</small><b>${a[1]}</b></div>`).join('');
   const cooling=!!action;
   const progress=action?.hit ? clamp((action.age-action.w)/(action.h+action.r),0,1) : 0;
   for(const button of techniqueButtons){
@@ -1140,12 +1191,11 @@ function drawCityGround(){
   g.restore();
 }
 
-function paintCityMap(context,width,height,showOverview){
-  const viewW=showOverview?CITY_MAP_W:BASE_W;
-  const viewH=showOverview?CITY_MAP_H:BASE_H;
+function paintCityMap(context,width,height){
+  const viewW=BASE_W,viewH=BASE_H;
   const playerX=p.x/CITY_SCALE,playerY=p.y/CITY_SCALE;
-  const left=showOverview?0:playerX-viewW/2;
-  const top=showOverview?0:playerY-viewH/2;
+  const left=playerX-viewW/2;
+  const top=playerY-viewH/2;
   const visible=(x,y,w,h)=>x<left+viewW&&x+w>left&&y<top+viewH&&y+h>top;
   context.save();
   context.fillStyle='#15212c';
@@ -1167,22 +1217,12 @@ function paintCityMap(context,width,height,showOverview){
     const x=block.x/CITY_SCALE,y=block.y/CITY_SCALE,w=block.w/CITY_SCALE,h=block.h/CITY_SCALE;
     if(visible(x,y,w,h))context.fillRect(x,y,w,h);
   }
-  if(showOverview){
-    context.font='600 57px system-ui';context.textAlign='center';
-    context.lineWidth=15;context.strokeStyle='#1a2330';context.fillStyle='#f3e4c6';
-    for(const {name,label:[x,y]} of cityAreas){
-      context.strokeText(name,x,y);context.fillText(name,x,y);
-    }
-  }
-  context.fillStyle='#fff0a0';context.strokeStyle='#17232d';context.lineWidth=showOverview?13:18;
-  context.beginPath();context.arc(playerX,playerY,showOverview?29:47,0,Math.PI*2);
+  context.fillStyle='#fff0a0';context.strokeStyle='#17232d';context.lineWidth=18;
+  context.beginPath();context.arc(playerX,playerY,47,0,Math.PI*2);
   context.fill();context.stroke();
   context.restore();
 }
 
-const cityOverview=$('#city-overview');
-const cityMap=$('#city-map');
-const cityMapContext=cityMap.getContext('2d');
 function draw(){
 g.fillStyle='#17262b';g.fillRect(0,0,W,H);g.save();let k=shakeTime/.14,phase=Math.floor((.14-shakeTime)*55),sx=shakeTime>0?shakePower*k*(phase%2===0?1:-1):0,sy=shakeTime>0?shakePower*k*.45*(phase%3===0?-1:1):0;g.translate(W/2+sx,H/2+sy);g.scale(zoom(),zoom());g.translate(-cam.x,-cam.y);if(stage===3)drawCityGround();else for(let z of zones){g.fillStyle=z.col;g.fillRect(z.x,z.y,z.w,z.h);g.strokeStyle='#82928a';g.strokeRect(z.x,z.y,z.w,z.h);g.fillStyle='#b7c5b655';g.font='bold 32px system-ui';g.fillText(z.n,z.x+35,z.y+55);for(let i=0;i<180;i++){let x=z.x+((i*173+29)%z.w),y=z.y+((i*97+41)%z.h);g.fillStyle='#b0c3a51c';if(z===3)g.fillRect(x,y,9,15);else if(z===1)g.fillRect(x,y,22,2);else g.fillRect(x,y,3,8)}}for(let f of flowers)if(t>=f.startsAt&&Math.abs(f.x-cam.x)<W/(2*zoom())+4&&Math.abs(f.y-cam.y)<H/(2*zoom())+4)circle(f.x,f.y,3,'#a5b981');if(stage!==3)for(const b of walls){
   g.fillStyle='#68766b';g.fillRect(b.x,b.y,b.w,b.h);
@@ -1195,10 +1235,16 @@ for(const soul of souls){
 }
 for(const echo of harvestEchoes)drawSoul(echo.soul,soulDrawScale);
 for(let i of items){g.fillStyle='#ffe7a0';g.save();g.translate(i.x,i.y);g.rotate(Math.PI/4);g.fillRect(-6,-6,12,12);g.restore()}if(action&&!action.hit){g.lineWidth=2;sector('#b6f5d222','#c9f6dfaa');g.lineWidth=1}if(stage===3&&boost>.08){for(let i=1;i<7;i++){let d=18+i*12;circle(p.x-Math.cos(p.a)*d,p.y-Math.sin(p.a)*d,Math.max(2,10-i),`rgba(100,220,255,${boost*(1-i/7)*.7})`)}}drawReaper();g.save();g.translate(p.x,p.y);let pose=0,reach=0;if(action){let q=action,u=q.age;if(!q.hit){pose=-(q.art===1?.35:1.5)*u/q.w;reach=q.art===1?-12*u/q.w:0}else if(u<q.w+q.h){let k=(u-q.w)/q.h;pose=q.art===2?-1.5+Math.PI*2*k:q.art===1?-.35: -1.5+3*k;reach=q.art===1?45*Math.sin(k*Math.PI):0}else{pose=q.art===2?0:q.art===1?0:1.5*Math.max(0,1-(u-q.w-q.h)/q.r)}}const swingAngle=action?.hit && action.age<action.w+action.h ? action.a : p.a;
-g.rotate(swingAngle+pose);g.translate(reach,0);g.strokeStyle='#c7ad87';g.lineWidth=5;g.beginPath();g.moveTo(4,16);g.lineTo(32,-20);g.stroke();g.fillStyle='#e3f7ed';g.beginPath();g.moveTo(32,-20);g.quadraticCurveTo(65,-30,62,-3);g.quadraticCurveTo(48,-19,28,-11);g.fill();g.restore();if(action&&action.hit&&action.art===2&&action.age>=action.w+action.h){for(let i=0;i<3;i++){let a=t*8+i*2.094;g.fillStyle='#ffe38a';g.font='18px system-ui';g.fillText('✦',p.x+Math.cos(a)*23-7,p.y-35+Math.sin(a)*7)}}circle(p.x-28,p.y+23+Math.sin(t*5)*5,10,'#c1a3e6');if(flash>0&&slash){let q=slash,a=arts[q.art].a*Math.PI/360;g.beginPath();if(q.art===2)g.arc(q.x,q.y,q.r,0,Math.PI*2);else{g.moveTo(q.x,q.y);g.arc(q.x,q.y,q.r,q.a-a,q.a+a);g.closePath()}g.globalAlpha=flash/.19;g.fillStyle=q.tier>=3?'#ffe09449':'#c9ffe83b';g.fill();g.strokeStyle=q.tier>=3?'#fff1bc':'#e0fff1';g.lineWidth=7+(q.tier||0);g.stroke();g.lineWidth=1;g.globalAlpha=1}for(const f of fx)if(t>=f.startsAt)circle(f.x,f.y,f.size,f.color);g.restore();if(stage===3){let len=5*UNITS_PER_M*zoom();g.strokeStyle='#e5e5dc';g.lineWidth=2;g.beginPath();g.moveTo(12,24);g.lineTo(12,30);g.lineTo(12+len,30);g.lineTo(12+len,24);g.stroke();g.fillStyle='#e5e5dc';g.font='12px system-ui';g.fillText('5 m（仮縮尺）',12,19)}g.fillStyle='#14232bdc';g.fillRect(10,H-36,190,26);g.fillStyle='#dce8d8';g.font='14px system-ui';const area=stage===3?cityAreas.find(({x,y,w,h})=>
-  p.x>=x*CITY_SCALE&&p.x<(x+w)*CITY_SCALE&&p.y>=y*CITY_SCALE&&p.y<(y+h)*CITY_SCALE
-):null;
-g.fillText(area?.name??zones[zone(p.x,p.y)].n,20,H-18);let mx=W-112,my=12;g.fillStyle='#15212cdd';g.fillRect(mx,my,100,67);if(stage===3){g.save();g.translate(mx,my);paintCityMap(g,100,67,false);g.restore();if(cityOverview.open)paintCityMap(cityMapContext,cityMap.width,cityMap.height,true)}else{for(const z of zones){g.fillStyle=z.col;g.fillRect(mx+z.x/WW*100,my+z.y/HH*67,z.w/WW*100,z.h/HH*67)}circle(mx+p.x/WW*100,my+p.y/HH*67,3,'#fff0a0')}}
+g.rotate(swingAngle+pose);g.translate(reach,0);g.strokeStyle='#c7ad87';g.lineWidth=5;g.beginPath();g.moveTo(4,16);g.lineTo(32,-20);g.stroke();g.fillStyle='#e3f7ed';g.beginPath();g.moveTo(32,-20);g.quadraticCurveTo(65,-30,62,-3);g.quadraticCurveTo(48,-19,28,-11);g.fill();g.restore();if(action&&action.hit&&action.art===2&&action.age>=action.w+action.h){for(let i=0;i<3;i++){let a=t*8+i*2.094;g.fillStyle='#ffe38a';g.font='18px system-ui';g.fillText('✦',p.x+Math.cos(a)*23-7,p.y-35+Math.sin(a)*7)}}circle(p.x-28,p.y+23+Math.sin(t*5)*5,10,'#c1a3e6');if(flash>0&&slash){let q=slash,a=arts[q.art].a*Math.PI/360;g.beginPath();if(q.art===2)g.arc(q.x,q.y,q.r,0,Math.PI*2);else{g.moveTo(q.x,q.y);g.arc(q.x,q.y,q.r,q.a-a,q.a+a);g.closePath()}g.globalAlpha=flash/.19;g.fillStyle=q.tier>=3?'#ffe09449':'#c9ffe83b';g.fill();g.strokeStyle=q.tier>=3?'#fff1bc':'#e0fff1';g.lineWidth=7+(q.tier||0);g.stroke();g.lineWidth=1;g.globalAlpha=1}for(const f of fx)if(t>=f.startsAt)circle(f.x,f.y,f.size,f.color);g.restore();if(stage===3){
+  const area=cityAreas.find(({x,y,w,h})=>p.x>=x*CITY_SCALE&&p.x<(x+w)*CITY_SCALE&&p.y>=y*CITY_SCALE&&p.y<(y+h)*CITY_SCALE);
+  const name=area?.name??zones[0].n;
+  const label=$('#city-area-name');
+  if(label.textContent!==name)label.textContent=name;
+}else{
+  g.fillStyle='#14232bdc';g.fillRect(10,H-36,190,26);
+  g.fillStyle='#dce8d8';g.font='14px system-ui';
+  g.fillText(zones[zone(p.x,p.y)].n,20,H-18);
+}let mx=W-112,my=12;g.fillStyle='#15212cdd';g.fillRect(mx,my,100,67);if(stage===3){g.save();g.translate(mx,my);paintCityMap(g,100,67);g.restore();}else{for(const z of zones){g.fillStyle=z.col;g.fillRect(mx+z.x/WW*100,my+z.y/HH*67,z.w/WW*100,z.h/HH*67)}circle(mx+p.x/WW*100,my+p.y/HH*67,3,'#fff0a0')}}
 function clearLine(a,b){let d=dist(a,b),n=Math.ceil(d/12);for(let i=1;i<n;i++){let x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(walls.some(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h))return false}return true}function move(o,dx,dy,r){let valid=(x,y)=>!walls.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.h+r);let x=clamp(o.x+dx,r,WW-r),y=clamp(o.y+dy,r,HH-r);if(valid(x,o.y))o.x=x;if(valid(o.x,y))o.y=y}function herd(dt){const list=souls.filter(s=>s.flee&&s.pull<=0),out=new Map();for(let s of list){let d=dist(s,p),cx=0,cy=0,ax=0,ay=0,n=0,sx=0,sy=0,alert=0;for(let q of list){if(q===s)continue;let dx=q.x-s.x,dy=q.y-s.y,r=Math.hypot(dx,dy);if(r<125){cx+=q.x;cy+=q.y;ax+=q.vx;ay+=q.vy;n++;alert=Math.max(alert,q.panic*.65);if(r<13&&r>.01){sx-=dx/r*(13-r);sy-=dy/r*(13-r)}}}let panic=d<155?1:Math.max(0,s.panic-dt*1.8,alert-dt*.8);let vx=0,vy=0;if(panic>.08){let dx=s.x-p.x,dy=s.y-p.y;if(n){dx=.18*dx+.82*(cx/n-p.x);dy=.18*dy+.82*(cy/n-p.y)}let len=Math.hypot(dx,dy);if(len<1){dx=Math.cos(p.a);dy=Math.sin(p.a);len=1}let speed=100+35*Math.max(0,1-d/155);vx=dx/len*speed*panic;vy=dy/len*speed*panic;if(n){vx+=(cx/n-s.x)*.65+ax/n*.18;vy+=(cy/n-s.y)*.65+ay/n*.18}vx+=sx*1.4;vy+=sy*1.4;let mag=Math.hypot(vx,vy);if(mag>145){vx*=145/mag;vy*=145/mag}}let k=Math.min(1,dt*7);out.set(s,{x:s.vx+(vx-s.vx)*k,y:s.vy+(vy-s.vy)*k,panic})}return out}const PAD_DEAD_ZONE = .22;
 const PAD_FULL_SPEED = .95;
 let padTitleX=0,padTitleY=0;
@@ -1256,6 +1302,7 @@ function finishTitleIntro(){
 
 function showTitle(withIntro=false){
   leaveOpening();
+  gameplay.classList.remove('city-screen');
   mode='title';
   $('#overlay').style.display='none';
   gameplay.inert=true;
@@ -1373,6 +1420,7 @@ function openingSpeak(speaker,line){
 
 function startOpening(){
   titleScreen.hidden=true;gameplay.inert=false;
+  gameplay.classList.remove('city-screen');
   gameplay.classList.add('in-prologue');
   openingUI.hidden=false;$('#overlay').style.display='none';
   keys.clear();clearTouchMove();cancelAim();padAim=-1;
