@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.22</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}main{max-width:1000px;margin:auto;padding:10px}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){main{padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.23</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}#city-overview{margin:8px 0;padding:8px 10px;background:#202c39;border-radius:8px}
 #city-overview summary{cursor:pointer;color:#eed8a4;touch-action:manipulation}
 #city-overview p{margin:8px 0 0;color:#ece5cf;font-size:12px}
 #city-map{margin-top:8px}
@@ -29,7 +29,13 @@ border:1px solid #e9eee9cc;border-radius:50%;background:#b7e9d699}
 #stamina-meter.low::-moz-progress-bar{background:#f7aa80}
 #notice.harvest-bonus{color:#fff3a0;font-size:clamp(15px,3.5vw,25px);text-shadow:0 2px 3px #302136,0 0 10px #c87edd}
 body:has(#title-screen:not([hidden])){overflow:hidden}
-#title-screen{position:fixed;inset:0;z-index:10;overflow:hidden;background:#151416;color:#242225;touch-action:manipulation}
+#title-screen{position:fixed;inset:0;z-index:10;display:grid;place-items:center;
+  background:#111923;color:#242225;touch-action:manipulation}
+.title-frame{position:relative;overflow:hidden;background:#151416;border-radius:8px;
+  width:min(calc(var(--game-width) - 2 * var(--game-padding)),calc(100% - 2 * var(--game-padding)));
+  max-width:calc((100dvh - 2 * var(--game-padding)) * var(--game-aspect));
+  aspect-ratio:var(--game-aspect);container-type:inline-size}
+#c{aspect-ratio:var(--game-aspect)}
 #title-screen[hidden],#title-screen [hidden]{display:none}
 .title-plane,.title-cut,.title-intro-actor,.title-studio,.title-veil{position:absolute;inset:0;pointer-events:none}
 .title-plane{background:#dad8da}
@@ -47,13 +53,13 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
   background:#e2d8ed;border-top:5px solid #fff;border-radius:100% 100% 80% 0;
   clip-path:polygon(0 0,100% 0,100% 100%,76% 53%,42% 27%,0 74%)}
 .title-veil{background:#060506}
-.title-studio{display:grid;place-items:center;background:#060506;color:white;font:bold clamp(20px,5vw,54px) system-ui;letter-spacing:.12em}
+.title-studio{display:grid;place-items:center;background:#060506;color:white;font:bold clamp(18px,6cqw,54px) system-ui;letter-spacing:.12em}
 #game-title{position:absolute;left:6%;top:46%;margin:0;transform:translateY(-50%) rotate(-23deg);
   color:#3d393e;letter-spacing:-.025em;line-height:.76;
-  font-family:Impact,Haettenschweiler,'Arial Black',system-ui,sans-serif;font-size:min(23vw,31vh,250px);font-weight:900}
+  font-family:Impact,Haettenschweiler,'Arial Black',system-ui,sans-serif;font-size:21cqw;font-weight:900}
 #game-title span{display:block;margin:.15em 0 0 .9em;font-size:.42em}
-#title-menu,#title-options,#title-credit{position:absolute;right:7%;bottom:9%;width:min(30%,340px)}
-#title-menu{display:grid;justify-items:start;gap:.12em;font-size:clamp(18px,4.2vh,38px)}
+#title-menu,#title-options,#title-credit{position:absolute;right:7%;bottom:9%;width:29%}
+#title-menu{display:grid;justify-items:start;gap:.12em;font-size:clamp(16px,4.3cqw,38px)}
 #title-menu button{display:block;text-align:left;background:none;color:#27232a;border:0;min-width:0;padding:.08em .24em;
   border-radius:0;font:800 1em system-ui;letter-spacing:.07em}
 #title-menu button span{display:block;position:relative}
@@ -64,12 +70,13 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
 #title-menu button.is-selected span::before{clip-path:polygon(0 0,100% 0,100% 30%,0 70%);transform:translate(-2px,-1px)}
 #title-menu button.is-selected span::after{clip-path:polygon(0 77%,100% 37%,100% 100%,0 100%);transform:translate(3px,2px)}
 #title-screen button:focus-visible,#title-screen select:focus-visible{outline:2px solid #8b294c;outline-offset:4px}
-#title-options,#title-credit{background:#f0edef;padding:clamp(12px,2vw,24px);border-left:3px solid #8b294c}
+#title-options,#title-credit{width:42%;background:#f0edef;padding:clamp(6px,2cqw,20px);
+  border-left:3px solid #8b294c;font-size:clamp(11px,2.5cqw,16px)}
 #title-options h2,#title-credit h2{margin:0 0 .5em}
 #title-options label,#title-options select{display:block;width:100%;margin:.35em 0}
 #title-options select{font:inherit;padding:.35em}
 #title-options button,#title-credit button{margin-top:.4em;padding:.42em .85em;background:#332b36}
-#title-version,#title-skip{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));z-index:1}
+#title-version,#title-skip{position:absolute;bottom:clamp(5px,1.6cqw,12px);z-index:1}
 #title-version{left:5%;color:#524b54;font-variant-numeric:tabular-nums}
 #title-skip{right:5%;background:#1b1724;color:white;padding:6px 14px;border-color:#c4b9c8}
 #title-screen.is-intro #game-title{animation:title-enter .42s cubic-bezier(.17,.65,.32,1) 2.8s both}
@@ -92,16 +99,18 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
 @keyframes cut-upper{from{transform:translate(0)}to{transform:translate(-1.1%,-1.2%)}}
 @keyframes cut-lower{from{transform:translate(0)}to{transform:translate(1.1%,1.2%)}}
 @keyframes title-enter{from{opacity:0;transform:translate(-120%,-50%) rotate(-23deg)}to{opacity:1;transform:translate(0,-50%) rotate(-23deg)}}
-@media(orientation:portrait){
-  #game-title{left:4%;top:41%;font-size:min(26vw,19vh)}
-  #title-menu,#title-options,#title-credit{right:8%;bottom:10%;width:auto;max-width:84%}
-  #title-menu{font-size:clamp(24px,7vw,40px)}
-  .title-hero{height:min(83%,140vw)}
+@container (max-width:480px){
+  #title-menu{bottom:6%;gap:.02em}
+  #title-menu button{padding:.15em .24em}
+  #title-options,#title-credit{right:5%;bottom:5%;width:49%}
+  #title-options h2,#title-credit h2{margin:0 0 .2em}
+  #title-options label,#title-options select{margin:.18em 0}
+  #title-options button,#title-credit button{margin-top:.22em}
 }
 @media(prefers-reduced-motion:reduce){
   #title-screen.is-intro #game-title,#title-screen.is-intro *{animation:none}
 }
-</style><section id="title-screen" aria-label="SOUL HARVEST タイトル">
+</style><section id="title-screen" aria-label="SOUL HARVEST タイトル"><div class="title-frame">
   <div class="title-plane title-plane--upper" aria-hidden="true"></div>
   <div class="title-plane title-plane--lower" aria-hidden="true"></div>
   <div class="title-intro-actor" aria-hidden="true"><div class="title-camera"><div class="title-hero">
@@ -126,10 +135,10 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.22</small>
+  <small id="title-version">Ver.0.7.23</small>
   <button id="title-skip" hidden>スキップ</button>
-</section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.22</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
+</div></section>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.23</small></h1><button id="pause">PAUSE</button></header><div class="stats" id="stats"></div>
 <div id="stamina-hud" hidden><label for="stamina-meter">スタミナ</label>
 <progress id="stamina-meter" max="100" value="100"></progress>
 <span id="stamina-value" aria-hidden="true"></span><span id="stamina-combo"></span></div><details id="city-overview"><summary>旧渋谷・全体マップ</summary>
