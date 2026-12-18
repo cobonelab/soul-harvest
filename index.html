@@ -28,6 +28,7 @@ border:1px solid #e9eee9cc;border-radius:50%;background:#b7e9d699}
 #stamina-meter.low::-webkit-progress-value{background:#f7aa80}
 #stamina-meter.low::-moz-progress-bar{background:#f7aa80}
 #notice.harvest-bonus{color:#fff3a0;font-size:clamp(15px,3.5vw,25px);text-shadow:0 2px 3px #302136,0 0 10px #c87edd}
+body:has(#title-screen:not([hidden])){overflow:hidden}
 #title-screen{position:fixed;inset:0;z-index:10;overflow:hidden;background:#151416;color:#242225;touch-action:manipulation}
 #title-screen[hidden],#title-screen [hidden]{display:none}
 .title-plane,.title-cut,.title-intro-actor,.title-studio,.title-veil{position:absolute;inset:0;pointer-events:none}
@@ -111,9 +112,9 @@ border:1px solid #e9eee9cc;border-radius:50%;background:#b7e9d699}
   <div class="title-studio" aria-hidden="true">cobone.Lab</div>
   <h1 id="game-title">SOUL<span>Harvest</span></h1>
   <nav id="title-menu" aria-label="タイトルメニュー">
-    <button id="start" class="is-selected"><span data-word="PLAY">PLAY</span></button>
-    <button id="show-options"><span data-word="OPTION">OPTION</span></button>
-    <button id="show-credit"><span data-word="CREDIT">CREDIT</span></button>
+    <button id="start" aria-label="PLAY" class="is-selected"><span data-word="PLAY">PLAY</span></button>
+    <button id="show-options" aria-label="OPTION"><span data-word="OPTION">OPTION</span></button>
+    <button id="show-credit" aria-label="CREDIT"><span data-word="CREDIT">CREDIT</span></button>
   </nav>
   <section id="title-options" aria-labelledby="options-heading" hidden>
     <h2 id="options-heading">OPTION</h2>
@@ -1256,13 +1257,10 @@ function titleKeyDown(event){
 
 menuButtons.forEach((button,index)=>{
   button.addEventListener('focus',()=>selectTitleItem(index,false));
-  button.addEventListener('pointerenter',event=>{
-    if(event.pointerType==='mouse')selectTitleItem(index,false);
-  });
 });
 $('#start').addEventListener('click',start);
-$('#show-options').addEventListener('click',()=>openTitlePage('options'));
-$('#show-credit').addEventListener('click',()=>openTitlePage('credit'));
+$('#show-options').addEventListener('click',()=>{selectTitleItem(1,false);openTitlePage('options')});
+$('#show-credit').addEventListener('click',()=>{selectTitleItem(2,false);openTitlePage('credit')});
 $('#options-back').addEventListener('click',()=>openTitlePage('menu'));
 $('#credit-back').addEventListener('click',()=>openTitlePage('menu'));
 titleSkip.addEventListener('click',finishTitleIntro);
