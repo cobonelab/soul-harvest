@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.44</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.46</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
 #touch-move{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;
 border:2px solid #e9eee9aa;border-radius:50%;background:#17262b55;pointer-events:none;z-index:1}
 #touch-move i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;
@@ -66,12 +66,15 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
 #title-menu button{display:block;text-align:left;background:none;color:#27232a;border:0;min-width:0;padding:.08em .24em;
   border-radius:0;font:800 1em system-ui;letter-spacing:.07em}
 #title-menu button span{display:block;position:relative}
-#title-menu button.is-selected span{color:transparent}
-#title-menu button.is-selected span::before,#title-menu button.is-selected span::after{
-  content:attr(data-word);position:absolute;inset:0;color:#6c203a
+#title-menu button.is-selected span{color:#6c203a}
+#title-menu button.is-selected span::after{
+  content:'';position:absolute;left:-.24em;right:-.19em;top:calc(100% - .035em);
+  height:max(2px,.16em);background:#8b294c;pointer-events:none;
+  clip-path:polygon(0 58%,100% 0,94% 45%,8% 100%);transform-origin:left center;
+  animation:title-menu-cut .2s ease-out both;
 }
-#title-menu button.is-selected span::before{clip-path:polygon(0 0,100% 0,100% 30%,0 70%);transform:translate(-2px,-1px)}
-#title-menu button.is-selected span::after{clip-path:polygon(0 77%,100% 37%,100% 100%,0 100%);transform:translate(3px,2px)}
+@keyframes title-menu-cut{from{transform:scaleX(0);opacity:.4}to{transform:scaleX(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#title-menu button.is-selected span::after{animation:none}}
 #title-screen button:focus-visible,#title-screen select:focus-visible{outline:2px solid #8b294c;outline-offset:4px}
 #title-options,#title-credit{width:42%;background:#f0edef;padding:clamp(6px,2cqw,20px);
   border-left:3px solid #8b294c;font-size:clamp(11px,2.5cqw,16px)}
@@ -150,13 +153,16 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
   border:.34em solid transparent;border-top-color:#4b4057;
 }
 #opening-dialogue strong{color:#fff}
-#opening-dialogue p{margin:.24em 0 .5em}
+#opening-dialogue p{margin:.24em 0 .5em;white-space:pre-line}
+#opening-choices{display:flex;flex-wrap:wrap;gap:.4em;padding:0;margin:0}
+#opening-choices button{min-height:2em;flex:0 1 auto}
+@media(any-pointer:coarse){#opening-choices button{min-height:36px}}
 #opening-next{display:block;margin-left:auto}
 #opening-door button{margin:.15em}
 #opening-door button:disabled{opacity:.5}
 #opening-practice,#opening-walk{position:absolute;bottom:4%;left:0;right:0;text-align:center}
 #opening-prompt{margin:0 0 .28em;color:#fff2ac;font-weight:bold}
-#opening-drive{position:absolute;bottom:3%;left:2%;right:2%;display:flex;justify-content:space-between;align-items:end}
+#opening-drive{position:absolute;bottom:3%;left:2%;right:2%;display:flex;justify-content:flex-end;align-items:end}
 #opening-drive button{min-width:2.7em;min-height:2em;touch-action:none}
 #title-menu .title-route{font-size:.62em;letter-spacing:.035em;white-space:nowrap}
 #title-options .start-selected-map{margin-left:.4em}
@@ -267,10 +273,10 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.44</small>
+  <small id="title-version">Ver.0.7.46</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.44</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.46</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
 </div><div class="field"><canvas id="background-crt" width="900" height="500" aria-hidden="true"></canvas><canvas id="c" width="900" height="500"></canvas><div id="city-fuel" role="meter" aria-label="燃料" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div><div id="city-clock" role="timer" aria-label="残り時間">3:00</div><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
   <button id="opening-title">タイトルへ</button>
   <button id="opening-select-toggle" hidden>セレクト</button>
@@ -278,12 +284,12 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
   <p id="opening-bubble" role="status" hidden></p>
   <div id="opening-dialogue" hidden>
     <div aria-live="polite"><strong id="opening-speaker"></strong><p id="opening-line"></p></div>
+    <menu id="opening-choices" aria-label="会話の選択肢" hidden></menu>
     <button id="opening-next">次へ</button>
   </div>
   <div id="opening-practice" hidden><p id="opening-prompt" aria-live="polite"></p><button id="opening-action"></button></div>
-  <div id="opening-walk" hidden>扉や死神の近くで決定</div>
+  <div id="opening-walk" hidden>移動：スティック・画面ドラッグ・方向キー　／　決定：E・パッドA</div>
   <div id="opening-drive" hidden>
-    <div><button data-opening-move="-1" aria-label="左へ移動">◀</button> <button data-opening-move="1" aria-label="右へ移動">▶</button></div>
     <button id="opening-interact" hidden>扉を開く</button>
   </div>
   <div id="opening-door" hidden>
@@ -873,7 +879,7 @@ function clearTouchMove(){
   if(c.hasPointerCapture(id))c.releasePointerCapture(id);
 }
 c.addEventListener('pointerdown',event=>{
-  if(event.pointerType!=='touch'||mode!=='play'||touchMove)return;
+  if(event.pointerType!=='touch'||(mode!=='play'&&opening?.page!=='room')||touchMove)return;
   event.preventDefault();
   c.setPointerCapture(event.pointerId);
   touchMove={id:event.pointerId,startX:event.clientX,startY:event.clientY,x:0,y:0,throttle:0};
@@ -1812,14 +1818,29 @@ g.rotate(swingAngle+pose);g.translate(reach,0);g.strokeStyle='#c7ad87';g.lineWid
 function clearLine(a,b){let d=dist(a,b),n=Math.ceil(d/12);for(let i=1;i<n;i++){let x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(walls.some(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h))return false}return true}function move(o,dx,dy,r){let valid=(x,y)=>!walls.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.h+r);let x=clamp(o.x+dx,r,WW-r),y=clamp(o.y+dy,r,HH-r);if(valid(x,o.y))o.x=x;if(valid(o.x,y))o.y=y}function herd(dt){const city=stage===3;const list=souls.filter(s=>s.flee&&s.pull<=0&&(!city||dist(s,p)<820)),out=new Map();for(let s of list){let d=dist(s,p),cx=0,cy=0,ax=0,ay=0,n=0,sx=0,sy=0,alert=0;for(let q of list){if(q===s||(city&&q.group!==s.group))continue;let dx=q.x-s.x,dy=q.y-s.y,r=Math.hypot(dx,dy);if(r<125){cx+=q.x;cy+=q.y;ax+=q.vx;ay+=q.vy;n++;alert=Math.max(alert,q.panic*.65);if(r<13&&r>.01){sx-=dx/r*(13-r);sy-=dy/r*(13-r)}}}const alertRange=city?136:155;let panic=d<alertRange&&(!city||clearLine(p,s))?1:Math.max(0,s.panic-dt*1.8,alert-dt*.8);let vx=0,vy=0;if(panic>.08){let dx=s.x-p.x,dy=s.y-p.y;if(n){dx=.18*dx+.82*(cx/n-p.x);dy=.18*dy+.82*(cy/n-p.y)}let len=Math.hypot(dx,dy);if(len<1){dx=Math.cos(p.a);dy=Math.sin(p.a);len=1}let speed=(city?135:100)+(city?54:35)*Math.max(0,1-d/alertRange);vx=dx/len*speed*panic;vy=dy/len*speed*panic;if(n){vx+=(cx/n-s.x)*.65+ax/n*.18;vy+=(cy/n-s.y)*.65+ay/n*.18}vx+=sx*1.4;vy+=sy*1.4;let mag=Math.hypot(vx,vy);const cap=city?195:145;if(mag>cap){vx*=cap/mag;vy*=cap/mag}}let k=Math.min(1,dt*7);out.set(s,{x:s.vx+(vx-s.vx)*k,y:s.vy+(vy-s.vy)*k,panic})}return out}const PAD_DEAD_ZONE = .22;
 const PAD_FULL_SPEED = .95;
 let padTitleX=0,padTitleY=0;
-let padPrev=[],padIndex=-1,padAim=-1,padX=0,padY=0,padThrottle=0;function pollPad(){let gp=null;try{gp=Array.from(navigator.getGamepads?navigator.getGamepads():[]).find(v=>v&&v.connected&&v.mapping==='standard')}catch(_){};padX=padY=padThrottle=0;if(!gp){if(opening)opening.pad=0;if(padAim>=0&&action&&!action.released)cancelAim();padAim=-1;padIndex=-1;padTitleX=padTitleY=0;padPrev=[];$('#padstatus').textContent='ゲームパッド：未接続（接続後にボタンを押してください）';return}let b=gp.buttons.map(v=>v.pressed);$('#padstatus').textContent='ゲームパッド：接続済み';if(padIndex!==gp.index){padIndex=gp.index;padTitleX=padTitleY=0;padPrev=b.slice();return}let press=i=>b[i]&&!padPrev[i],up=i=>!b[i]&&padPrev[i];if(mode==='title'){
+function readPadMovement(gp,b){
+  const stickX=gp.axes[0]||0,stickY=gp.axes[1]||0;
+  const magnitude=Math.hypot(stickX,stickY);
+  if(magnitude>PAD_DEAD_ZONE){
+    padX=stickX/magnitude;
+    padY=stickY/magnitude;
+    padThrottle=clamp((magnitude-PAD_DEAD_ZONE)/(PAD_FULL_SPEED-PAD_DEAD_ZONE),0,1);
+  }
+  if(b[12]||b[13]||b[14]||b[15]){
+    padX=+!!b[15]- +!!b[14];
+    padY=+!!b[13]- +!!b[12];
+    padThrottle=1;
+  }
+}
+
+let padPrev=[],padIndex=-1,padAim=-1,padX=0,padY=0,padThrottle=0;function pollPad(){let gp=null;try{gp=Array.from(navigator.getGamepads?navigator.getGamepads():[]).find(v=>v&&v.connected&&v.mapping==='standard')}catch(_){};padX=padY=padThrottle=0;if(!gp){if(padAim>=0&&action&&!action.released)cancelAim();padAim=-1;padIndex=-1;padTitleX=padTitleY=0;padPrev=[];$('#padstatus').textContent='ゲームパッド：未接続（接続後にボタンを押してください）';return}let b=gp.buttons.map(v=>v.pressed);$('#padstatus').textContent='ゲームパッド：接続済み';if(padIndex!==gp.index){padIndex=gp.index;padTitleX=padTitleY=0;padPrev=b.slice();return}let press=i=>b[i]&&!padPrev[i],up=i=>!b[i]&&padPrev[i];if(mode==='title'){
   const axisX=Math.abs(gp.axes[0])>.55?Math.sign(gp.axes[0]):0;
   const axisY=Math.abs(gp.axes[1])>.55?Math.sign(gp.axes[1]):0;
   const vertical=press(12)?-1:press(13)?1:axisY!==padTitleY?axisY:0;
   const horizontal=press(14)?-1:press(15)?1:axisX!==padTitleX?axisX:0;
   padTitleX=axisX;padTitleY=axisY;
   titlePadInput(press,vertical,horizontal);
-}else if(mode==='prologue'){openingPad(b,gp.axes,press)}else if(mode==='end'){
+}else if(mode==='prologue'){readPadMovement(gp,b);openingPad(press)}else if(mode==='end'){
   const returnButton=$('#hub-return');
   if(returnButton&&press(1))returnButton.click();
   else if(press(0)||press(9)){
@@ -1827,18 +1848,7 @@ let padPrev=[],padIndex=-1,padAim=-1,padX=0,padY=0,padThrottle=0;function pollPa
     else start();
   }
 }else if(mode==='pause'){if(press(9)||press(0))pause()}else if(mode==='play'){if(press(9)){pause();padAim=-1}else{
-const stickX=gp.axes[0]||0,stickY=gp.axes[1]||0;
-const magnitude=Math.hypot(stickX,stickY);
-if(magnitude>PAD_DEAD_ZONE){
-  padX=stickX/magnitude;
-  padY=stickY/magnitude;
-  padThrottle=clamp((magnitude-PAD_DEAD_ZONE)/(PAD_FULL_SPEED-PAD_DEAD_ZONE),0,1);
-}
-if(b[12]||b[13]||b[14]||b[15]){
-  padX=+!!b[15]- +!!b[14];
-  padY=+!!b[13]- +!!b[12];
-  padThrottle=1;
-}for(let [i,a] of [[0,0],[2,1],[1,2]]){if(press(i)&&!action){select(a);if(action)padAim=i}if(up(i)&&padAim===i){release(a);padAim=-1}}if(press(3))gather()}}else padAim=-1;padPrev=b.slice()}
+readPadMovement(gp,b);for(let [i,a] of [[0,0],[2,1],[1,2]]){if(press(i)&&!action){select(a);if(action)padAim=i}if(up(i)&&padAim===i){release(a);padAim=-1}}if(press(3))gather()}}else padAim=-1;padPrev=b.slice()}
 const titleScreen=$('#title-screen'),gameplay=$('#gameplay');
 const titleMenu=$('#title-menu'),titleOptions=$('#title-options'),titleCredit=$('#title-credit');
 const titleSkip=$('#title-skip');
@@ -1974,19 +1984,62 @@ const OPENING_CHAT=[
   {x:3060,line:'どうもこうも……',duration:2.2},
   {x:2948,line:'……',duration:1.4}
 ];
-const OPENING_CHAT_Y=416;
+const OPENING_FLOOR_Y=275;
+const OPENING_CHAT_Y=445;
+const OPENING_START_Y=315;
 const openingBubble=$('#opening-bubble');
+const openingChoices=$('#opening-choices');
+const codeNameA={
+  greetings:{
+    tutorialComplete:'いい鎌捌きだったぜ！やっぱお前に声をかけた俺の目に狂いは無かったようだ。'
+  },
+  prompt:'ところで、俺になんか用か？',
+  topics:[
+    {label:'ここはどこ',reply:'おいおいおい、そんな事も忘れちまったのか？\nここは俺たちの拠点だろ。中は自由にまわっていいからな。'},
+    {label:'君は誰',reply:'……。\nわっはっはっはっ！ そんな事気にしたやつなんてお前が初めてだぜ。\n俺はお前の任務復帰を推薦したもんだ。まあちょっとばかし借りがあってな。'},
+    {label:'ありがとう、もう行くよ',reply:'ありがとうか。またいつでも話しかけてくれよな',exit:true}
+  ]
+};
+
+function showCodeNameATopics(){
+  const name=opening.conversation.name;
+  openingSpeak(name,codeNameA.prompt);
+  openingChoices.replaceChildren();
+  for(const topic of codeNameA.topics){
+    if(topic.available&&!topic.available(hubProgress))continue;
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=topic.label;
+    button.addEventListener('click',()=>{
+      opening.afterLine=topic.exit?()=>openingCommand('back'):showCodeNameATopics;
+      openingSpeak(name,topic.reply);
+    });
+    openingChoices.append(button);
+  }
+  $('#opening-next').hidden=true;
+  openingChoices.hidden=false;
+  openingChoices.firstElementChild?.focus({preventScroll:true});
+}
+
+function startCodeNameAConversation(){
+  const {greetings}=codeNameA;
+  const greeting=(hubProgress.lowerVisited&&greetings.lowerVisited)||
+    (hubProgress.bestScore!==null&&greetings.shibuyaReturned)||greetings.tutorialComplete;
+  opening.afterLine=showCodeNameATopics;
+  openingSpeak(opening.conversation.name,greeting);
+}
+
 const hallInteractions=[
-  {x:OPENING_DOOR_X},
-  {x:OPENING_REAPER_X,name:'コードネームA',lines:['任務に向かうときは、廊下の扉から行き先を選んでくれ。']},
-  {x:OPENING_REAPER_B_X,name:'コードネームB',lines:[
+  {x:OPENING_DOOR_X,y:OPENING_FLOOR_Y},
+  {x:OPENING_REAPER_X,y:309,name:'コードネームA',dialogue:codeNameA},
+  {x:OPENING_REAPER_B_X,y:315,name:'コードネームB',lines:[
     'お！　お前が噂のか。任務ならこの通路を右にまっすぐ行ったところの扉から行けるぞ。',
     'ま！気楽にいけよ。'
   ]}
 ];
 
 function nearestHallInteraction(){
-  return hallInteractions.find(target=>nearOpeningPoint(target.x));
+  return hallInteractions.find(target=>openingDistance(opening,target.x,target.y)<=68);
 }
 
 function advanceHallConversation(){
@@ -1996,19 +2049,35 @@ function advanceHallConversation(){
   else openingSpeak(conversation.name,line);
 }
 
-function drawHallReapers(offset,state){
-  drawOpeningReaper(offset+OPENING_REAPER_X,280,1,true);
-  if(!state.hub)return;
+function drawHallReapers(first,last,state){
+  if(!state.hub){
+    for(let lap=first;lap<=last;lap++){
+      drawOpeningReaper(lap*OPENING_HALL_WIDTH+OPENING_REAPER_X,280,1,true);
+    }
+    return;
+  }
   const patrolPhase=state.hallAge*.38;
-  drawOpeningReaper(offset+1582+Math.sin(patrolPhase)*245,408,Math.cos(patrolPhase)>=0?1:-1,true);
-  drawOpeningReaper(offset+OPENING_REAPER_B_X,286,-1,true);
-  drawOpeningReaper(offset+OPENING_CHAT[0].x,OPENING_CHAT_Y,1,true);
-  drawOpeningReaper(offset+OPENING_CHAT[1].x,OPENING_CHAT_Y,-1,true);
+  const locals=[
+    {x:OPENING_REAPER_X,y:hallInteractions[1].y,facing:1},
+    {x:1582+Math.sin(patrolPhase)*245,y:437,facing:Math.cos(patrolPhase)>=0?1:-1},
+    {x:OPENING_REAPER_B_X,y:hallInteractions[2].y,facing:-1},
+    {x:OPENING_CHAT[0].x,y:OPENING_CHAT_Y,facing:1},
+    {x:OPENING_CHAT[1].x,y:OPENING_CHAT_Y,facing:-1}
+  ];
+  const actors=[{x:state.heroX,y:state.heroY,facing:state.facing,dark:false}];
+  for(let lap=first;lap<=last;lap++){
+    for(const npc of locals)actors.push({...npc,x:npc.x+lap*OPENING_HALL_WIDTH,dark:true});
+  }
+  actors.sort((a,b)=>a.y-b.y);
+  const halfSpriteHeight=cityReaper.naturalHeight*1.35/2;
+  for(const actor of actors){
+    drawOpeningReaper(actor.x,actor.y-halfSpriteHeight,actor.facing,actor.dark);
+  }
 }
 
 function updateOpeningBubble(state){
   const pairCenter=(OPENING_CHAT[0].x+OPENING_CHAT[1].x)/2;
-  const distance=Math.abs(state.heroX-nearestOpeningPosition(pairCenter,state.heroX));
+  const distance=openingDistance(state,pairCenter,OPENING_CHAT_Y);
   if(distance>210)state.overheardAt=null;
   if(state.page!=='room'||distance>185){
     openingBubble.hidden=true;
@@ -2028,7 +2097,7 @@ function updateOpeningBubble(state){
   }
   if(openingBubble.textContent!==spoken.line)openingBubble.textContent=spoken.line;
   const screenX=W/2+(nearestOpeningPosition(spoken.x,state.cameraX)-state.cameraX)*state.zoom;
-  const screenY=H/2+(OPENING_CHAT_Y-60-H/2)*state.zoom;
+  const screenY=H/2+(OPENING_CHAT_Y-cityReaper.naturalHeight*1.35-10-H/2)*state.zoom;
   openingBubble.style.left=(clamp(screenX,110,W-110)/W*100)+'%';
   openingBubble.style.top=(screenY/H*100)+'%';
 }
@@ -2079,7 +2148,7 @@ function continueHub(){
 
 function enterHub(heroX=450){
   enterOpeningView();
-  opening={line:openingLines.length,roomLight:1,heroX,cameraX:heroX,zoom:1,facing:1,hub:true,hallAge:0,overheardAt:null};
+  opening={line:openingLines.length,roomLight:1,heroX,heroY:OPENING_START_Y,cameraX:heroX,zoom:1,facing:1,hub:true,hallAge:0,overheardAt:null};
   setOpeningPage('room');
   $('#opening-select-toggle').focus({preventScroll:true});
 }
@@ -2106,8 +2175,8 @@ function returnFromLower(){
 }
 
 function openingPanelButtons(){
-  const panel={door:openingDoor,select:openingSelect,lower:openingLower}[opening.page];
-  return panel?[...panel.querySelectorAll('button')]:[];
+  const panel={door:openingDoor,select:openingSelect,lower:openingLower,dialogue:openingChoices}[opening.page];
+  return panel&&!panel.hidden?[...panel.querySelectorAll('button')]:[];
 }
 
 function moveOpeningSelection(direction){
@@ -2119,8 +2188,11 @@ function moveOpeningSelection(direction){
 }
 
 function setOpeningPage(page){
-  opening.page=page;opening.age=0;opening.held=false;opening.touch=0;
+  opening.page=page;opening.age=0;opening.held=false;
+  clearTouchMove();
   openingDialogue.hidden=page!=='dialogue';
+  openingChoices.hidden=true;
+  $('#opening-next').hidden=false;
   $('#opening-portrait').hidden=true;
   openingPractice.hidden=page!=='practice'&&page!=='harvest';
   openingWalk.hidden=openingDrive.hidden=page!=='room';
@@ -2163,6 +2235,7 @@ function startOpening(){
 }
 
 function leaveOpening(){
+  clearTouchMove();
   opening=null;
   openingUI.hidden=true;
   gameplay.classList.remove('in-prologue');
@@ -2209,7 +2282,14 @@ function openingCommand(command){
       $(control).focus({preventScroll:true});
     }else showTitle();
   }else if(opening.page==='dialogue'&&command==='confirm'){
-    if(opening.hub)advanceHallConversation();
+    if(opening.hub){
+      const buttons=openingPanelButtons();
+      if(buttons.length){
+        const selected=buttons.includes(document.activeElement)?document.activeElement:buttons[0];
+        selected.click();
+      }else if(opening.afterLine)opening.afterLine();
+      else advanceHallConversation();
+    }
     else if(opening.line<0)practiceOpening();
     else if(++opening.line===openingLines.length)enterHub(opening.heroX);
     else openingSpeak(...openingLines[opening.line]);
@@ -2227,10 +2307,12 @@ function openingCommand(command){
   }else if(opening.page==='room'&&command==='confirm'){
     const target=nearestHallInteraction();
     if(!target)return;
-    if(target.lines){
+    if(target.name){
       opening.conversation=target;
       opening.conversationLine=0;
-      advanceHallConversation();
+      opening.afterLine=null;
+      if(target.dialogue)startCodeNameAConversation();
+      else advanceHallConversation();
     }else{
       setOpeningPage('door');
       $('#opening-mission').focus({preventScroll:true});
@@ -2246,14 +2328,14 @@ function nearestOpeningPosition(x,reference){
   return x+Math.round((reference-x)/OPENING_HALL_WIDTH)*OPENING_HALL_WIDTH;
 }
 
-function nearOpeningPoint(x){
-  return Math.abs(opening.heroX-nearestOpeningPosition(x,opening.heroX))<58;
+function openingDistance(state,x,y){
+  return Math.hypot(state.heroX-nearestOpeningPosition(x,state.heroX),state.heroY-y);
 }
 
 function updateOpeningInteraction(){
   const target=nearestHallInteraction();
   openingInteract.hidden=!target;
-  const label=target?.lines?'話しかける':'扉を開く';
+  const label=target?.name?'話しかける':'扉を開く';
   if(openingInteract.textContent!==label)openingInteract.textContent=label;
 }
 
@@ -2263,7 +2345,7 @@ function openingKey(event){
      moveOpeningSelection(code==='ArrowLeft'||code==='ArrowUp'?-1:1)){
     event.preventDefault();return;
   }
-  if(['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code)){
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyD','KeyW','KeyS'].includes(code)){
     event.preventDefault();keys.add(code);return;
   }
   if(event.repeat)return;
@@ -2288,18 +2370,7 @@ openingAction.addEventListener('click',()=>openingCommand(opening.step===2&&!ope
 openingInteract.addEventListener('click',()=>openingCommand('confirm'));
 $('#opening-mission').addEventListener('click',startShibuya);
 $('#opening-back').addEventListener('click',()=>openingCommand('back'));
-for(const button of document.querySelectorAll('[data-opening-move]')){
-  button.addEventListener('pointerdown',event=>{
-    event.preventDefault();
-    button.setPointerCapture(event.pointerId);
-    opening.touch=Number(button.dataset.openingMove);
-  });
-  for(const type of ['pointerup','pointercancel','lostpointercapture']){
-    button.addEventListener(type,()=>{if(opening)opening.touch=0});
-  }
-}
-
-function openingPad(buttons,axes,press){
+function openingPad(press){
   if(press(9)){
     if(!opening.hub)showTitle();
     else if(opening.page==='room'||opening.page==='select')openingCommand('back');
@@ -2312,7 +2383,6 @@ function openingPad(buttons,axes,press){
     for(const [button,art] of [[0,0],[2,1],[1,2]])if(press(button))openingCommand(art);
   }else if(press(1)&&opening.hub&&opening.page!=='room')openingCommand('back');
   else if(press(0))openingCommand('confirm');
-  if(opening)opening.pad=(Number(buttons[15])-Number(buttons[14]))||(Math.abs(axes[0])>.25?axes[0]:0);
 }
 
 function openingFrame(dt){
@@ -2331,11 +2401,13 @@ function openingFrame(dt){
   }
   if(state.page==='room'){
     state.hallAge+=dt;
-    const keyboard=Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA'));
-    const direction=keyboard||state.touch||state.pad||0;
-    if(direction){
-      state.facing=Math.sign(direction);
-      state.heroX+=direction*270*dt;
+    const {x,y,throttle}=readMovement();
+    const magnitude=Math.hypot(x,y);
+    if(magnitude){
+      const distance=(75+195*throttle)*dt;
+      if(x)state.facing=Math.sign(x);
+      state.heroX+=x/magnitude*distance;
+      state.heroY=clamp(state.heroY+y/magnitude*distance,OPENING_FLOOR_Y+2,H-2);
     }
     updateOpeningInteraction();
   }
@@ -2360,7 +2432,7 @@ function drawOpeningBackground(roomLight,left,span,first,last){
   }
   g.save();
   g.globalAlpha=roomLight*roomLight*(3-2*roomLight);
-  const floorY=275;
+  const floorY=OPENING_FLOOR_Y;
   g.fillStyle='#efefef';g.fillRect(left,0,span,floorY);
   g.fillStyle='#c5c5c5';g.fillRect(left,floorY,span,H-floorY);
   for(let lap=first;lap<=last;lap++){
@@ -2391,9 +2463,7 @@ function drawOpening(dt){
     const first=Math.floor(left/OPENING_HALL_WIDTH);
     const last=Math.floor(right/OPENING_HALL_WIDTH);
     drawOpeningBackground(state.roomLight,left,span,first,last);
-    for(let lap=first;lap<=last;lap++){
-      drawHallReapers(lap*OPENING_HALL_WIDTH,state);
-    }
+    drawHallReapers(first,last,state);
   }else{
     c.classList.remove('has-background-crt');
   }
@@ -2416,8 +2486,22 @@ function drawOpening(dt){
     g.fill();
   }
   g.globalAlpha=state.page==='fade'?clamp((state.age-.36)/.62,0,1):1;
-  drawOpeningReaper(state.heroX,heroY,state.facing);
+  if(!state.hub)drawOpeningReaper(state.heroX,heroY,state.facing);
   g.restore();
+}
+
+function readMovement(){
+  let x=+(keys.has('KeyD')||keys.has('ArrowRight'))- +(keys.has('KeyA')||keys.has('ArrowLeft')),y=+(keys.has('KeyS')||keys.has('ArrowDown'))- +(keys.has('KeyW')||keys.has('ArrowUp'));
+  let throttle=1;
+  if(!x&&!y&&touchMove?.throttle){
+    x=touchMove.x;y=touchMove.y;
+    throttle=touchMove.throttle;
+  }
+  if(!x&&!y&&padThrottle){
+    x=padX;y=padY;
+    throttle=padThrottle;
+  }
+  return {x,y,throttle};
 }
 
 function loop(now){
@@ -2428,16 +2512,7 @@ if(stage===3&&mode==='play'&&wasPlaying){
   cityElapsed=Math.min(CITY_RUN_LIMIT,cityElapsed+elapsed);
   if(cityElapsed>=CITY_RUN_LIMIT){end('time');ui();}
 }
-if(mode==='title'||mode==='prologue'){if(mode==='prologue')openingFrame(dt);requestAnimationFrame(loop);return}if(mode==='countdown'){keys.clear();countdown=Math.max(0,countdown-dt);if(countdown===0){mode='play';goTime=.65;keys.clear()}}else if(mode==='play'){goTime=Math.max(0,goTime-dt);t+=dt;shakeTime=Math.max(0,shakeTime-dt);cd=Math.max(0,cd-dt);gcd=Math.max(0,gcd-dt);flash=Math.max(0,flash-dt);mt-=dt;let x=+(keys.has('KeyD')||keys.has('ArrowRight'))- +(keys.has('KeyA')||keys.has('ArrowLeft')),y=+(keys.has('KeyS')||keys.has('ArrowDown'))- +(keys.has('KeyW')||keys.has('ArrowUp'));
-let moveThrottle=1;
-if(!x&&!y&&touchMove?.throttle){
-  x=touchMove.x;y=touchMove.y;
-  moveThrottle=touchMove.throttle;
-}
-if(!x&&!y&&padThrottle){
-  x=padX;y=padY;
-  moveThrottle=padThrottle;
-}
+if(mode==='title'||mode==='prologue'){if(mode==='prologue')openingFrame(dt);requestAnimationFrame(loop);return}if(mode==='countdown'){keys.clear();countdown=Math.max(0,countdown-dt);if(countdown===0){mode='play';goTime=.65;keys.clear()}}else if(mode==='play'){goTime=Math.max(0,goTime-dt);t+=dt;shakeTime=Math.max(0,shakeTime-dt);cd=Math.max(0,cd-dt);gcd=Math.max(0,gcd-dt);flash=Math.max(0,flash-dt);mt-=dt;const {x,y,throttle:moveThrottle}=readMovement();
 const moving=x!==0 || y!==0;
 const boostTarget=stage===3 && moving ? moveThrottle : 0;
 boost+=(boostTarget-boost)*Math.min(1,dt*6);
