@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.39</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.40</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
 #touch-move{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;
 border:2px solid #e9eee9aa;border-radius:50%;background:#17262b55;pointer-events:none;z-index:1}
 #touch-move i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;
@@ -243,10 +243,10 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.39</small>
+  <small id="title-version">Ver.0.7.40</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.39</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.40</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
 </div><div class="field"><canvas id="city-crt" width="900" height="500" aria-hidden="true"></canvas><canvas id="c" width="900" height="500"></canvas><div id="city-fuel" role="meter" aria-label="スタミナ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
   <button id="opening-title">タイトルへ</button>
   <div id="opening-portrait" aria-hidden="true" hidden></div>
@@ -1336,18 +1336,18 @@ function drawCityHud(){
   const bandTop=H-62,mapWidth=156,mapHeight=104;
   g.save();
   g.beginPath();
-  g.rect(left,top,right-left,bottom-top);
+  g.rect(0,top,W,bottom-top);
   g.clip();
 
   // Lift the right end of the bottom band behind the row of skill buttons.
   const bandEdge=new Path2D();
-  bandEdge.moveTo(left,bandTop);
+  bandEdge.moveTo(0,bandTop);
   bandEdge.lineTo(right-320,bandTop);
   bandEdge.quadraticCurveTo(right-320,bandTop-44,right-274,bandTop-44);
-  bandEdge.lineTo(right,bandTop-44);
+  bandEdge.lineTo(W,bandTop-44);
   const band=new Path2D(bandEdge);
-  band.lineTo(right,bottom);
-  band.lineTo(left,bottom);
+  band.lineTo(W,bottom);
+  band.lineTo(0,bottom);
   band.closePath();
   g.fillStyle='#120e1db8';
   g.fill(band);
@@ -1361,14 +1361,18 @@ function drawCityHud(){
   g.restore();
 
   g.save();
-  g.strokeStyle='#c481e9';
+  g.strokeStyle='#6D8C87';
   g.lineWidth=2;
-  g.strokeRect(left,top,right-left,bottom-top);
+  g.beginPath();
+  g.moveTo(0,top);g.lineTo(W,top);
+  g.moveTo(0,bottom);g.lineTo(W,bottom);
+  g.stroke();
   g.stroke(bandEdge);
   g.beginPath();
   g.moveTo(right-mapWidth,top);
   g.lineTo(right-mapWidth,top+mapHeight);
   g.lineTo(right,top+mapHeight);
+  g.lineTo(right,top);
   g.stroke();
   drawFuelGauge(left+20,bandTop+10,stamina/STAMINA_MAX);
   g.restore();
