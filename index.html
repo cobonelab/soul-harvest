@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.38</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.39</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
 #touch-move{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;
 border:2px solid #e9eee9aa;border-radius:50%;background:#17262b55;pointer-events:none;z-index:1}
 #touch-move i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;
@@ -243,10 +243,10 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.38</small>
+  <small id="title-version">Ver.0.7.39</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.38</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.39</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
 </div><div class="field"><canvas id="city-crt" width="900" height="500" aria-hidden="true"></canvas><canvas id="c" width="900" height="500"></canvas><div id="city-fuel" role="meter" aria-label="スタミナ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
   <button id="opening-title">タイトルへ</button>
   <div id="opening-portrait" aria-hidden="true" hidden></div>
@@ -775,7 +775,7 @@ const CITY_CAMERA_LOOK_X = 32;
 const CITY_CAMERA_LOOK_Y = 58;
 const CITY_CAMERA_INPUT_MIN = .25;
 const CITY_CAMERA_TURN_DELAY = .16;
-const CITY_CAMERA_STOP_DELAY = .24;
+const CITY_CAMERA_NEUTRAL_AXIS_DELAY = .24;
 const cityCameraLook = [
   {offset:0,target:0,direction:0,held:0},
   {offset:0,target:0,direction:0,held:0}
@@ -796,7 +796,7 @@ function updateCityLookAxis(axis,input,maxPixels,dt){
     axis.held=0;
   }
   axis.held+=dt;
-  if(axis.held>=(direction?CITY_CAMERA_TURN_DELAY:CITY_CAMERA_STOP_DELAY)){
+  if(axis.held>=(direction?CITY_CAMERA_TURN_DELAY:CITY_CAMERA_NEUTRAL_AXIS_DELAY)){
     const amount=clamp((strength-CITY_CAMERA_INPUT_MIN)/(1-CITY_CAMERA_INPUT_MIN),0,1);
     axis.target=direction*amount*maxPixels/CITY_CAMERA_ZOOM;
   }
@@ -808,18 +808,22 @@ function updatePlayCamera(dt,x,y,throttle,dx,dy){
   let lookX=0,lookY=0;
   if(stage===3){
     const [horizontal,vertical]=cityCameraLook;
-    if(action){
-      // Freeze the framing while aiming, swinging and recovering. Keep following the player.
+    const scale=throttle/(Math.hypot(x,y)||1);
+    // Use travel as well as input so pushing into a wall does not pan.
+    const inputX=dx*x>0?x*scale:0;
+    const inputY=dy*y>0?y*scale:0;
+    const movingWithIntent=Math.max(Math.abs(inputX),Math.abs(inputY))>CITY_CAMERA_INPUT_MIN;
+    if(action||!movingWithIntent){
+      // Keep the last framing at rest or during an attack, and discard tentative turns.
       for(const axis of cityCameraLook){
         axis.target=axis.offset;
         axis.direction=0;
         axis.held=0;
       }
+      if(!dx&&!dy)return;
     }else{
-      const scale=throttle/(Math.hypot(x,y)||1);
-      // Use travel as well as input so holding a direction against a wall does not pan.
-      updateCityLookAxis(horizontal,dx*x>0?x*scale:0,CITY_CAMERA_LOOK_X,dt);
-      updateCityLookAxis(vertical,dy*y>0?y*scale:0,CITY_CAMERA_LOOK_Y,dt);
+      updateCityLookAxis(horizontal,inputX,CITY_CAMERA_LOOK_X,dt);
+      updateCityLookAxis(vertical,inputY,CITY_CAMERA_LOOK_Y,dt);
     }
     lookX=horizontal.offset;lookY=vertical.offset;
   }
