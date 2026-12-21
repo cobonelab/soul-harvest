@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.33</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.34</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
 #touch-move{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;
 border:2px solid #e9eee9aa;border-radius:50%;background:#17262b55;pointer-events:none;z-index:1}
 #touch-move i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;
@@ -196,8 +196,6 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
   .city-screen #notice{top:30%}
   .city-screen .actions button{padding:.35em .45em}
 }
-#title-bgm{position:absolute;top:3%;right:3%;z-index:2;padding:.3em .65em;min-width:0;
-  border-color:#9c90a7;color:#fff;background:#211b2bea;font-size:clamp(10px,1.45cqw,22px)}
 </style><section id="title-screen" aria-label="SOUL HARVEST タイトル"><div class="title-frame">
   <div class="title-plane title-plane--upper" aria-hidden="true"></div>
   <div class="title-plane title-plane--lower" aria-hidden="true"></div>
@@ -224,11 +222,10 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.33</small>
+  <small id="title-version">Ver.0.7.34</small>
   <button id="title-skip" hidden>スキップ</button>
-  <button id="title-bgm" aria-pressed="false">♪ BGM オフ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.33</small></h1><button id="pause">PAUSE</button></header><div class="game-stats"><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.34</small></h1><button id="pause">PAUSE</button></header><div class="game-stats"><div class="stats" id="stats"></div>
 <div id="stamina-hud" hidden><label for="stamina-meter">スタミナ</label>
 <progress id="stamina-meter" max="100" value="100"></progress>
 <span id="stamina-value" aria-hidden="true"></span><span id="stamina-combo"></span></div>
@@ -685,7 +682,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 function input(k){if(k==='KeyE')gather();if(/^Digit[123]$/.test(k))select(+k.slice(-1)-1)}window.addEventListener('keydown',e=>{if(mode==='title'){titleKeyDown(e);return}if(mode==='prologue'){openingKey(e);return}if(['Space','Digit1','Digit2','Digit3','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Escape'&&!e.repeat)pause();if(mode==='play'){keys.add(e.code);if(!e.repeat)input(e.code)}});window.addEventListener('keyup',e=>{keys.delete(e.code);if(/^Digit[123]$/.test(e.code))release(+e.code.slice(-1)-1)});window.addEventListener('blur',()=>{keys.clear();clearTouchMove();cancelAim();if(mode==='play'&&document.hidden)pause()});document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();if(b.setPointerCapture)try{b.setPointerCapture(e.pointerId)}catch(_){};if(mode==='play'){keys.add(b.dataset.key);input(b.dataset.key)}};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.key)});document.querySelectorAll('[data-art]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}select(+b.dataset.art)};b.onpointerup=e=>{e.preventDefault();release(+b.dataset.art)};b.onpointercancel=()=>{if(action&&action.art===+b.dataset.art)cancelAim()};b.onlostpointercapture=()=>{if(action&&action.art===+b.dataset.art&&!action.released)cancelAim()}});function bindTap(b,fn){let lastTouch=-Infinity;b.addEventListener('touchend',e=>{e.preventDefault();lastTouch=performance.now();fn()},{passive:false});b.addEventListener('click',e=>{if(performance.now()-lastTouch>700)fn()})}function startShibuya(){$('#stage').value='3';start()}
-function start(){stopTitleMusic();leaveOpening();titleScreen.hidden=true;gameplay.inert=false;clearTouchMove();if($('#stage'))stage=+$('#stage').value;gameplay.classList.toggle('city-screen',stage===3);zones.splice(0,zones.length,...originalZones);walls.splice(0,walls.length,...originalWalls);if($('#density'))density=Number($('#density').value);reset();countdown=3;goTime=0;mode='countdown';$('#overlay').style.display='none'}function pause(){if(mode==='play'){mode='pause';keys.clear();clearTouchMove();cancelAim();$('#overlay').style.display='grid';$('#overlay').innerHTML='<h1>PAUSE</h1>'+(stage===3?'<p>移動　左スティック・方向キー・画面ドラッグ<br>通常斬り　A／×　　遠月突き　X／□<br>大回転　B／○　　招集　Y／△</p>':'')+'<button id="resume">再開</button><button id="menu">タイトルへ</button>';bindTap($('#resume'),pause);bindTap($('#menu'),()=>showTitle())}else if(mode==='pause'){mode='play';$('#overlay').style.display='none'}}bindTap($('#pause'),pause);function end(){clearTouchMove();if(stage===1||stage===2){mode='end';let ok=souls.length===0&&(stage===1?swings===3&&usage.every(v=>v===1):swings===1);$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${ok?'試練クリア！':'もう一度挑戦！'}</h1><p>回収 ${count}/${initial} ・ ${swings}振り</p><button id=retry>再挑戦</button>${ok&&stage===1?'<button id=next>次の試練へ</button>':''}<button id=menu>タイトルへ</button>`;bindTap($('#retry'),start);if($('#next'))bindTap($('#next'),()=>{$('#stage').value='2';start()});bindTap($('#menu'),()=>showTitle());return;}mode='end';$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${stage===3?'スタミナ切れ':'HARVEST COMPLETE'}</h1><h2>${score.toLocaleString()} pt</h2><p>回収 ${count} / 斬撃 ${swings} / 最大 ${best}<br>平均 ${swings?(count/swings).toFixed(1):0} 体 / 振<br>${["通常","遠月","回転"].map((n,i)=>n+"："+usage[i]+"回 / "+gains[i]+"pt").join("<br>")}</p><button id="retry">もう一度</button><button id="menu">タイトルへ</button>`;bindTap($('#retry'),start);bindTap($('#menu'),()=>showTitle())}const techniqueButtons=[...document.querySelectorAll('[data-art]')];
+function start(){leaveOpening();titleScreen.hidden=true;gameplay.inert=false;clearTouchMove();if($('#stage'))stage=+$('#stage').value;gameplay.classList.toggle('city-screen',stage===3);zones.splice(0,zones.length,...originalZones);walls.splice(0,walls.length,...originalWalls);if($('#density'))density=Number($('#density').value);reset();countdown=3;goTime=0;mode='countdown';$('#overlay').style.display='none'}function pause(){if(mode==='play'){mode='pause';keys.clear();clearTouchMove();cancelAim();$('#overlay').style.display='grid';$('#overlay').innerHTML='<h1>PAUSE</h1>'+(stage===3?'<p>移動　左スティック・方向キー・画面ドラッグ<br>通常斬り　A／×　　遠月突き　X／□<br>大回転　B／○　　招集　Y／△</p>':'')+'<button id="resume">再開</button><button id="menu">タイトルへ</button>';bindTap($('#resume'),pause);bindTap($('#menu'),()=>showTitle())}else if(mode==='pause'){mode='play';$('#overlay').style.display='none'}}bindTap($('#pause'),pause);function end(){clearTouchMove();if(stage===1||stage===2){mode='end';let ok=souls.length===0&&(stage===1?swings===3&&usage.every(v=>v===1):swings===1);$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${ok?'試練クリア！':'もう一度挑戦！'}</h1><p>回収 ${count}/${initial} ・ ${swings}振り</p><button id=retry>再挑戦</button>${ok&&stage===1?'<button id=next>次の試練へ</button>':''}<button id=menu>タイトルへ</button>`;bindTap($('#retry'),start);if($('#next'))bindTap($('#next'),()=>{$('#stage').value='2';start()});bindTap($('#menu'),()=>showTitle());return;}mode='end';$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${stage===3?'スタミナ切れ':'HARVEST COMPLETE'}</h1><h2>${score.toLocaleString()} pt</h2><p>回収 ${count} / 斬撃 ${swings} / 最大 ${best}<br>平均 ${swings?(count/swings).toFixed(1):0} 体 / 振<br>${["通常","遠月","回転"].map((n,i)=>n+"："+usage[i]+"回 / "+gains[i]+"pt").join("<br>")}</p><button id="retry">もう一度</button><button id="menu">タイトルへ</button>`;bindTap($('#retry'),start);bindTap($('#menu'),()=>showTitle())}const techniqueButtons=[...document.querySelectorAll('[data-art]')];
 let wasCooling=false;
 function ui(){updateStaminaHud();let s=stage===3?Math.floor(t):Math.max(0,Math.ceil(180-t));$('#stats').innerHTML=[['SCORE',score.toLocaleString()],['TIME',(stage===1||stage===2)?'制限なし':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')],['SOULS',stage===3?count:count+'/'+initial],['SWINGS',stage===1||stage===2?swings+'/'+(stage===1?3:1):swings],...(stage===3?[]:[['成長','OFF']])].map(a=>`<div><small>${a[0]}</small><b>${a[1]}</b></div>`).join('');
   const cooling=!!action;
@@ -1275,142 +1272,6 @@ const titleMenu=$('#title-menu'),titleOptions=$('#title-options'),titleCredit=$(
 const titleSkip=$('#title-skip');
 const menuButtons=[...titleMenu.querySelectorAll('button')];
 const optionControls=[$('#density'),$('#stage'),$('#options-back'),$('#start-selected-map')];
-const SAKURA_BPM=108;
-const SAKURA_BARS=16;
-
-function buildSakuraLoop(sampleRate){
-  const beat=60/SAKURA_BPM;
-  const length=Math.round(SAKURA_BARS*4*beat*sampleRate);
-  const left=new Float32Array(length),right=new Float32Array(length);
-  const tau=2*Math.PI;
-  const midiToHz=midi=>440*2**((midi-69)/12);
-  const tableSize=2048;
-  const pulse=Float32Array.from({length:tableSize},(_,i)=>{
-    const phase=i/tableSize*tau;
-    return (.78*Math.sin(phase)+.24*Math.sin(3*phase)+.105*Math.sin(5*phase)+.045*Math.sin(7*phase))*.84;
-  });
-  let seed=4817;
-  const noise=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*2-1;
-
-  function add(startBeats,seconds,volume,pan,sample){
-    const start=Math.round(startBeats*beat*sampleRate);
-    const samples=Math.ceil(seconds*sampleRate);
-    const l=volume*Math.sqrt((1-pan)/2),r=volume*Math.sqrt((1+pan)/2);
-    for(let i=0;i<samples;i++){
-      const t=i/sampleRate;
-      const edge=Math.min(1,t/.003,Math.max(0,(seconds-t)/.025));
-      const value=sample(t)*edge;
-      const index=(start+i)%length;
-      left[index]+=value*l;right[index]+=value*r;
-    }
-  }
-
-  const melody=[
-    [[69,1],[69,1],[71,2]], [[69,1],[69,1],[71,2]],
-    [[69,1],[71,1],[72,1],[71,1]], [[69,1],[71,1],[69,1],[65,1]],
-    [[64,1],[60,1],[64,1],[65,1]], [[64,1],[64,1],[60,1],[59,1]],
-    [[69,1],[71,1],[72,1],[71,1]], [[69,1],[71,1],[69,1],[65,1]],
-    [[64,1],[60,1],[64,1],[65,1]], [[64,1],[64,1],[60,1],[59,1]],
-    [[69,1],[69,1],[71,2]], [[69,1],[69,1],[71,2]],
-    [[64,1],[65,1],[71,2]], [[69,1],[65,1],[64,2]]
-  ];
-  const roots=[45,45,45,45,41,40,45,45,41,40,45,45,41,40,45,40];
-  melody.forEach((measure,bar)=>{
-    let offset=bar*4;
-    measure.forEach(([note,beats])=>{
-      const frequency=midiToHz(note);
-      const seconds=beats*beat*.85;
-      const lead=t=>{
-        const phase=t*frequency;
-        return pulse[Math.floor(phase*tableSize)%tableSize]*Math.exp(-t*2.2);
-      };
-      add(offset,seconds,.235,-.075,lead);
-      add(offset+.75,seconds*.84,.049,.62,lead);
-      add(offset+1.5,seconds*.6,.026,-.70,lead);
-      add(offset,.27,.06,.28,t=>Math.sin(tau*frequency*t+1.9*Math.sin(tau*frequency*2.01*t)*Math.exp(-t*14))*Math.exp(-t*8));
-      offset+=beats;
-    });
-  });
-  for(let bar=0;bar<SAKURA_BARS;bar++){
-    const root=roots[bar];
-    const pos=4*bar;
-    for(const [offset,octave] of [[0,0],[1.5,0],[2,12],[3.25,0]]){
-      const frequency=midiToHz(root+octave);
-      add(pos+offset,.38,.23,0,t=>(.83*Math.sin(tau*frequency*t)+.17*Math.sin(tau*frequency*2*t))*Math.exp(-t*4.5));
-    }
-    const notes=[root+24,root+31,root+36,root+31];
-    for(let i=0;i<8;i++){
-      const frequency=midiToHz(notes[i%notes.length]);
-      add(pos+i*.5,.22,.032,i%2?.4:-.4,t=>pulse[Math.floor(t*frequency*tableSize)%tableSize]*Math.exp(-t*16));
-    }
-    for(const offset of [0,2,2.75]){
-      add(pos+offset,.20,.22,0,t=>Math.sin(tau*(48*t+1.7*(1-Math.exp(-t*36))))*Math.exp(-t*21));
-    }
-    for(const offset of [1,3]){
-      add(pos+offset,.17,.088,0,t=>(.78*noise()+.22*Math.sin(tau*182*t))*Math.exp(-t*23));
-    }
-    for(let i=0;i<8;i++){
-      add(pos+i*.5+.018,.052,i%2?.049:.027,i%2?.42:-.42,t=>noise()*Math.exp(-t*57));
-    }
-  }
-  return [left,right];
-}
-
-const titleMusicButton=$('#title-bgm');
-let titleMusicEnabled=false,titleMusicBuffer=null,titleMusic=null;
-
-function setTitleMusicEnabled(enabled){
-  titleMusicEnabled=enabled;
-  titleMusicButton.setAttribute('aria-pressed',String(enabled));
-  titleMusicButton.textContent=enabled?'♪ BGM オン':'♪ BGM オフ';
-}
-
-async function playTitleMusic(){
-  if(mode!=='title'||!titleMusicEnabled||titleMusic)return;
-  prepareHarvestAudio();
-  const context=harvestAudio;
-  try{
-    if(!context)throw Error('Web Audio unavailable');
-    if(context.state!=='running')await context.resume();
-    if(mode!=='title'||!titleMusicEnabled||titleMusic)return;
-    if(!titleMusicBuffer){
-      const channels=buildSakuraLoop(44100);
-      titleMusicBuffer=context.createBuffer(2,channels[0].length,44100);
-      channels.forEach((samples,index)=>titleMusicBuffer.copyToChannel(samples,index));
-    }
-    const source=context.createBufferSource();
-    const level=context.createGain();
-    const now=context.currentTime;
-    source.buffer=titleMusicBuffer;
-    source.loop=true;
-    level.gain.setValueAtTime(0,now);
-    level.gain.linearRampToValueAtTime(.68,now+.13);
-    source.connect(level);
-    level.connect(context.destination);
-    source.onended=()=>{source.disconnect();level.disconnect()};
-    source.start();
-    titleMusic={source,level};
-  }catch{
-    setTitleMusicEnabled(false);
-  }
-}
-
-function stopTitleMusic(){
-  if(!titleMusic)return;
-  const {source,level}=titleMusic;
-  const now=harvestAudio.currentTime;
-  level.gain.cancelScheduledValues(now);
-  level.gain.setTargetAtTime(0,now,.022);
-  source.stop(now+.11);
-  titleMusic=null;
-}
-
-titleMusicButton.addEventListener('click',()=>{
-  setTitleMusicEnabled(!titleMusicEnabled);
-  if(titleMusicEnabled)playTitleMusic();
-  else stopTitleMusic();
-});
-
 const reduceTitleMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let titlePage='menu',titleSelection=0,optionSelection=0,titleIntro=false;
 
@@ -1454,7 +1315,6 @@ function showTitle(withIntro=false){
     titleScreen.classList.add('is-intro');
     titleSkip.focus({preventScroll:true});
   }else openTitlePage('menu');
-  if(titleMusicEnabled)playTitleMusic();
 }
 
 function adjustTitleOption(step){
@@ -1491,7 +1351,6 @@ function titlePadInput(press,vertical,horizontal){
 
 function titleKeyDown(event){
   const {code}=event;
-  if(event.target===titleMusicButton)return;
   if(titleIntro){
     if(!['Enter','Space','Escape'].includes(code))return;
     event.preventDefault();
@@ -1559,7 +1418,6 @@ function openingSpeak(speaker,line){
 }
 
 function startOpening(){
-  stopTitleMusic();
   titleScreen.hidden=true;gameplay.inert=false;
   gameplay.classList.remove('city-screen');
   gameplay.classList.add('in-prologue');
