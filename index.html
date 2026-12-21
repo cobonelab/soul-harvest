@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.40</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.44</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
 #touch-move{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;
 border:2px solid #e9eee9aa;border-radius:50%;background:#17262b55;pointer-events:none;z-index:1}
 #touch-move i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;
@@ -29,11 +29,11 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
   position:fixed;inset:0;margin:auto;padding:0;max-width:none;height:max-content;
 }
 #c{aspect-ratio:var(--game-aspect)}
-#city-crt{display:none}
-.city-screen #city-crt:has(+ #c.has-city-crt){
+#background-crt{display:none}
+#background-crt:has(+ #c.has-background-crt){
   display:block;position:absolute;inset:0;pointer-events:none
 }
-.city-screen #c.has-city-crt{position:relative;background:transparent}
+#c.has-background-crt{position:relative;background:transparent}
 #title-screen[hidden],#title-screen [hidden]{display:none}
 .title-plane,.title-cut,.title-intro-actor,.title-studio,.title-veil{position:absolute;inset:0;pointer-events:none}
 .title-plane{background:#dad8da}
@@ -125,13 +125,30 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
 #opening-ui{position:absolute;inset:0;pointer-events:none;color:#f3edf5;font-size:clamp(11px,2.2cqw,18px)}
 #opening-ui [hidden]{display:none}
 #opening-ui button{pointer-events:auto;padding:.32em .65em;background:#251e31;border-color:#a9a0b7;font:inherit}
-#opening-title{position:absolute;top:3%;right:2%}
+#opening-title,#opening-select-toggle{position:absolute;top:3%;right:2%}
+#opening-ui .hub-panel{position:absolute;bottom:5%;left:4%;right:4%;padding:.65em .8em;
+  background:#292332f5;border:1px solid #b4a6bc;border-radius:5px;pointer-events:auto}
+.hub-panel h2{margin:0 0 .3em;font-size:1.15em}
+.hub-panel p{margin:.35em 0}
+.hub-panel menu{display:flex;flex-wrap:wrap;gap:.4em;padding:0;margin:0}
+#opening-save-status{min-height:1.2em;margin-top:.4em}
+#opening-ui button:focus-visible{outline:2px solid #fff0a6;outline-offset:2px}
 #opening-dialogue,#opening-door{position:absolute;bottom:4%;left:4%;right:4%;padding:.5em .8em;
   background:#666;border:1px solid #aaa;border-radius:4px;pointer-events:auto}
 #opening-portrait{position:absolute;bottom:12%;left:6%;width:18%;height:49%;
   background:var(--opening-player-art) center bottom / contain no-repeat;image-rendering:pixelated;
   filter:grayscale(1) brightness(.72)}
 #opening-portrait.is-player{left:auto;right:6%;filter:none}
+#opening-bubble{
+  position:absolute;transform:translate(-50%,-100%);max-width:44%;margin:0;
+  padding:.32em .65em;border-radius:.45em;background:#f7f3fb;color:#221d2a;
+  text-align:center;border:1px solid #4b4057;box-shadow:0 2px 6px #0005;line-height:1.3;
+  font-size:clamp(11px,1.85cqw,18px);
+}
+#opening-bubble::after{
+  content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:.34em solid transparent;border-top-color:#4b4057;
+}
 #opening-dialogue strong{color:#fff}
 #opening-dialogue p{margin:.24em 0 .5em}
 #opening-next{display:block;margin-left:auto}
@@ -215,7 +232,13 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
 .skill-icon--B{--skill-art:url(data:image/webp;base64,UklGRkQJAABXRUJQVlA4WAoAAAAwAAAATwAATwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIHAAAAAEPMP8REYJowGKf+P9DTZI0KaL/E8CgU/VYDAJWUDggMgcAAPAhAJ0BKlAAUAA+VSKORKOiIRcKNtg4BUS2AF+44Gxe9b8J5r1K/on4TyifoW/mec7/AewD8+ewB+nPSA8wH7E+uP6B/8H/efxm+QD+v/7zrAPQA/YD0xv3I+Dn9vf3T9pj//5xH/bO2P+0dEB5t9jcpO+v8rPsA88dqT9OMo++Td8p/Gejf016B/8d4N9AD+Qf1rzkf9/ys/mv+a/8fuF/yH+yf9jr0eh24UiTLZoT+Hj0fSTbuZ/S5A3clvbw9TzpNiHAeSloDOlWSdS5FgQx9STXoh2jVPaqrrYlEEbJOFvWJO80xM5JL1aOo/kM+ijKZeS32kuQtvThuHqkB92lV25ke5Ic0Je3E6mSOSwfXjd+NU3l+WAA/v/JwkSxehfvvGU7/cZ5hIxV9cmP+OJZUfN52ea+FX+Eh2jjCLwp66OntAg7e6dd+icjkPzvuUhTmgJvCCjxQcChkV2CEOLnJ+7wWHEqHF/wtoAyL38SCxtGtze7yNJgyNQYQGDe9E5J7u7Qxwrmn0unbNNF7z6UlQiacY4XF9M8LjGWh5jA6s4NMS48/s5vgrBvqQegd7s/magYyeidfYKbp9QQesruRUjpDVUdn3WfgwWK6QDBib1Bd98ms/yl2oB2s73PDp4WmnBtzTCxPEdm12xICQ53PED5QV6gHqSvk8a8hha0hn/V/ag3phEhCL6d6V6FLfOOVabXtYVZQiZyPDwOG83/8thnUGN0vzR9HxmWSeqmxz4/v9UZ9BTO4ujSLiiBciuNfyeVjEIYcI/RLWlrr+IfNSXA4EsKseoCB1NiszPe5IWwjHSetH2C+jCW0F86n66JaGK3wBL/G1N3e4hiPG21fLu3Yz7wLPanaAycgvs3ifFidKmZ/EeVSla/bGb+AiH7uvQr/A/KTv4iI/XLbrm+urBxVgj/71tWeqN+ii+Llz+rcZ6gMY910jL/q8/72HYIPax7wzuBrk6fV0lLM82xtcLrWE72C/Dt/e72xp5gb7qi4WA/TK+25Lx83NE0vvnFExxGZY/yvtuSstvckrUl0bdP0Fj3NaEnXqNIzv7yqykv3H5uNiUwLOxASNU/2WA73NzMZLLaYz/MfhlHaGwVVVR9N41Lvz25qu2zUU6iP2LaKtE/P4CH87WXeVv5M/SnzD7WdIPgIxnp3gtmvFOWf6g627fksdhKzG07Crs0x218h7Cg2FbjojwZPdqhU0WKxhVjX7jsts1UxnzYx2m124eeS/+Z22ZHU/EvBW2LgrZeY0Nyy1z6jFLF5M/gGTrtXSD2dh3OQIpL7F7HPiZ+SQ6bECPic8uCFKXFUzcE8KNaKJbRk//EBb2Au+N/EDLNPN8ZAGOWHY8m//+xFUUz70T15HGcG5s6KNA89S3AoNhVUzkcjyHFStWc/PTqVYLb94e6zhH/Ncn//YCYDoav/3/5m/dAFIHCZK7KV4MQw1fMpKmSgD/+NAjoWM//BU9xJQB1QnUrCRNAAKQ+1qCW/6S+lzZM6gP/Roz/6RbCR4nVFk7Jr/9hxMzhTxcLTRtGxFi4kM7mGpr0zemFn75Eynzz8PLNyWk1viIH9pM7v+5/r0EqYSLacd873yiNvjBDTeTsXAgs4tsF6XGAfJ2rRdEutxEP8NlA+aCc2GRTwYALKbp3bYj0AREjkllSopaYjl1zDdMK/XGZG90BApaODDw1euFgGm/bYzKCapNS08UIDQ6z15gerQQlHKa7Fqt/4N4AHl6QnWuzjcBlCXbiw9sBtOdIRqud+/t1E54JCGAaUHTwbNEopy7yBf613Sw7EmrPrxxw5RxB9yKNsqzcd25NisJ6FXgwQVSg3vxOZ+318oxy0keOru+PPmaxtvyK2G16+uxqmwzKr1rUnCWYqCucRwHLityTF7WdJRGcRtyb98BroE7+p11tMihiIEnZJjL9cIs0CrF753iAeDpiocbZ14/htHF43Gi1LW16/e3BY0Ef//h4IK/hL3/c7G78xg8Kvf4LoB/wvjaH6tzdvb1EkuusmL9I3Ayvhn0drC3wjmuNJ3o6erFVfcwhfiHG4bu10pHjwxkdszo3Wu9vB21OcxHFYC/lfmMI5T7IQ3tg8py58P8co4jtijroz8LiK8iqVghVfFLOdRuZwV3a+m1cSePvPdowr7xqC1tVNf2EbGPTKm5LX8QXU5PleaEwqcOukmct7joWyxJ1Mj+01D8nAq74W/TqezcnHg42PNVCrX5HRkrZkRaKaX0BToqXI/Pcm9JQf+tq2uhxAPcLeeYq8xSP0M2KV0f0mvWy9TeEfpp++ampCYlzxGvQONSqCa3jLTzE8R6kx3tlW8Tro/7lQWXzv9fyX4Kwwg0CFMZcnZV0K+veBhYtTxMAq12wFRbnyIqj6FslhXEYQDVkHeB+Bzhm7YZEyzo5EZNAgiwUa/c5ifAemrn/7xmc2SbQgkmIr+eUv5J9db8suwAAAA==)}
 .skill-icon--Y{--skill-art:url(data:image/webp;base64,UklGRmgHAABXRUJQVlA4WAoAAAAwAAAATwAATwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIHAAAAAEPMP8REYJowGKf+P9DTZI0KaL/E8C0U/VOTANWUDggVgUAAFAcAJ0BKlAAUAA+VSaORKOiIRUsBhw4BUS2BDgAxgyAfAceVyxJBescy/KB2gPEm6QHmA/YD1//Rt6AH9a/yvWL+gB5rP+q/b74L/24/43/A+AT9Wv//nAHXj/Teiq69exm5N3w/4Dxe/qu6n/qG8Eco/lXdW/pOul/d/AGjC/3fskfuP+l/wf5K+zL5l/3vuCfzT+ef7/1jOo3/YRE28GC7v6QxuMtjhHdqGfusZ55/tXtt/3kP5/FjYh8zYJTi3nTeE5ZvTsMX+MOtSllRemW0NnV42Z0UayD64otsGIr8wa7uLgkN+z2RgAA/uQlt1Sx/Mgika3xVvhYC374lEAN7He2s2oXqVI5jw4ovOuezBPFfJ5Ic4cWjCj44RyRAnULTosuffBzYOSa6FtDczulgJHW9Ntg8yr7y2+R//83EYHFkBi8DDrh/OL0K+4Avyb871VYsv14aWBp/z+KMChYvfx0hEgW8QzQK9wx22DiDJ+2uP9b7jt1Hr2GNjMOK4eG5GM4nWGgUb+O9gSH5Nl4zJCekbwZ5L10ppxN0UGGcyVQIjMfm21M20sIx8SCJvWmdl37ZZMhOl1ncfeOAgQ8lv+WlyDCUlKEf58sl1s1f9WvbVZ9+U/0aU8DxtDlD68Bo3gAE2G/fB55/LyxTOieSP5Rn9QFByj7SzzW53e0IJV7+w8gLrfm2B+/OlUWv6oBQfNVnACm9aH+itTJpMLg/G3CKHvFmWkjP//KCfW1VqmuiyaORzHr9zCMgsGOpW14XUK3REV8RCb6ryxbqc53k5uSH45oPNLFpExuLY9C/4LoXHoXMHQAFyA0JN1GYmIk3HytE/eYf2ur//A1Dd/gnNFxWIwYAUwAxgsLH57dehwoLh+c8fLIVJia5J35fCPw6X8kfsUllTd/EvVElMtjelLhKm4aSOdNe2Az/ur2ns8UqaS/vJWuUIvwH/Xfml2tWG+E2z6cJDfiLNXjuFOzkRzlh4wlFDW0/cvAyXv0vVyH3N9s1cqmvWOKYhDj+kk24MOUs1fG7RMHKKXqrPz/z36JwOhhvb+c5kmp9z4W5bi45cM8X9xYHBW0KcmI4aF8U4efSzckVj/hmRMYY+QuXaZ8/RoefggoHxP5kd0ILYe+PSRM95MsAwoxUxKPwyJmyjJg4mn3rtCe2+pDL4CZmVzMWZ+8hckC8DtE8Rfpb9xTr4GqTKOjl0/yl5CfulA033c2KN3p+eSo8Ue7W/0WfdKNgRpJApVI6JFetcoZCOd9uT/+hJ1YPTlv8a1ECDkRt0VddQ2Knzfv82du0ntrYVHfXZ803BMtf4YRk0cOvCYC7KO/AYAI12iQId6so7fADXK3k0OnKvRyfxaBfhf5qEurk7dPsYBQjfUzVqcM78vhH4dL+SP+UPqiIXhf29/5Lv8DJ4EvenpX4CV0uS7iQtT/uZB4c3c+yBWhr2/kzyW3BRCgm3voiGAdILDC9LzfXl44RuJKX9TsJ4Gl4+XgkdlEtz4eZ57y/rZG6dKeNxi/O8tyohfaODaV3fNbej1oGsrxflBJRXJn/xY9WH4SNH+gsSLlv0OdX84SEWNesMr+iD5lsQxnHkmW64qyqJBwW/CHNVOg0F900ptE9c17tnd2ZLmEsaSFMnUadfrmZnItb5yIVd1OEGq8eEqV3UBLc2Iw9QL3izM2PEx+xqG2JQErh7H3Jmm0N/DF5Xf8NOZNRpWCBOFhmqL8QS5JiBeOMaMc879zh1Vd29pmutqbkZBQmGXP3y/CnYZRi2pZUvZ+b6zyxVuydHIpJ7cBrxnz9UJFIuZLjVBkj98kg4iPy+CwAAA=)}
 .city-screen :is(#pause,.actions button):focus-visible{outline:2px solid #fff;outline-offset:2px}
-#city-fuel{display:none}
+#city-fuel,#city-clock{display:none}
+.city-screen #city-clock{
+  display:block;position:absolute;left:19%;bottom:5.9%;z-index:2;
+  color:#b9c9c5;font:700 1.65cqw/1 ui-monospace,monospace;pointer-events:none;
+  text-shadow:0 1px 2px #120e1d;
+}
+.city-screen #city-clock.is-low{color:#ffc77c}
 .city-screen #city-fuel{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style><section id="title-screen" aria-label="SOUL HARVEST タイトル"><div class="title-frame">
   <div class="title-plane title-plane--upper" aria-hidden="true"></div>
@@ -229,6 +252,7 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
   <h1 id="game-title" aria-label="SOUL Harvest"><span class="title-word-main">SOUL</span><span class="title-word-sub">Harvest</span></h1>
   <nav id="title-menu" aria-label="タイトルメニュー">
     <button id="start-opening" aria-label="ニューゲーム" class="is-selected title-route"><span data-word="ニューゲーム">ニューゲーム</span></button>
+    <button id="continue-game" aria-label="つづきから" class="title-route" hidden><span data-word="つづきから">つづきから</span></button>
     <button id="start" aria-label="渋谷の試作" class="title-route"><span data-word="渋谷の試作">渋谷の試作</span></button>
     <button id="show-options" aria-label="OPTION"><span data-word="OPTION">OPTION</span></button>
     <button id="show-credit" aria-label="CREDIT"><span data-word="CREDIT">CREDIT</span></button>
@@ -243,26 +267,39 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.40</small>
+  <small id="title-version">Ver.0.7.44</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.40</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
-</div><div class="field"><canvas id="city-crt" width="900" height="500" aria-hidden="true"></canvas><canvas id="c" width="900" height="500"></canvas><div id="city-fuel" role="meter" aria-label="スタミナ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.44</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
+</div><div class="field"><canvas id="background-crt" width="900" height="500" aria-hidden="true"></canvas><canvas id="c" width="900" height="500"></canvas><div id="city-fuel" role="meter" aria-label="燃料" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div><div id="city-clock" role="timer" aria-label="残り時間">3:00</div><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
   <button id="opening-title">タイトルへ</button>
+  <button id="opening-select-toggle" hidden>セレクト</button>
   <div id="opening-portrait" aria-hidden="true" hidden></div>
+  <p id="opening-bubble" role="status" hidden></p>
   <div id="opening-dialogue" hidden>
     <div aria-live="polite"><strong id="opening-speaker"></strong><p id="opening-line"></p></div>
     <button id="opening-next">次へ</button>
   </div>
   <div id="opening-practice" hidden><p id="opening-prompt" aria-live="polite"></p><button id="opening-action"></button></div>
-  <div id="opening-walk" hidden>右の扉の前で決定</div>
+  <div id="opening-walk" hidden>扉や死神の近くで決定</div>
   <div id="opening-drive" hidden>
     <div><button data-opening-move="-1" aria-label="左へ移動">◀</button> <button data-opening-move="1" aria-label="右へ移動">▶</button></div>
     <button id="opening-interact" hidden>扉を開く</button>
   </div>
   <div id="opening-door" hidden>
-    <button id="opening-mission">任務に行く</button><button disabled>下界に戻る</button><button id="opening-back">閉じる</button>
+    <button id="opening-mission">渋谷へ行く</button><button id="opening-lower-start">下界へ行く</button><button id="opening-back">閉じる</button>
   </div>
+  <section id="opening-select" class="hub-panel" aria-labelledby="opening-select-heading" hidden>
+    <h2 id="opening-select-heading">セレクト</h2>
+    <p><span id="opening-best"></span>　<span id="opening-lower-status"></span></p>
+    <menu><button id="opening-save">セーブ</button><button id="opening-hub-title">タイトルへ</button><button id="opening-select-close">閉じる</button></menu>
+    <p id="opening-save-status" role="status"></p>
+  </section>
+  <section id="opening-lower" class="hub-panel" aria-labelledby="opening-lower-heading" hidden>
+    <h2 id="opening-lower-heading">下界・エピソード1</h2>
+    <p>エピソード1の仮画面</p>
+    <button id="opening-lower-return">院内へ帰還</button>
+  </section>
 </section><div id="overlay" style="display:none"></div></div><div class="controls"><div class="pad"><span></span><button data-key="ArrowUp">▲</button><span></span><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div class="actions"><button data-art="0" aria-label="A 1 通常斬り 120°"><span class="control-name">1 通常斬り 120°</span><span class="city-symbol skill-face" aria-hidden="true"><span class="skill-icon skill-icon--A"></span><span class="skill-level" data-skill-level="A">01</span><span class="skill-key">A</span></span></button><button data-art="1" aria-label="X 2 遠月突き 30°"><span class="control-name">2 遠月突き 30°</span><span class="city-symbol skill-face" aria-hidden="true"><span class="skill-icon skill-icon--X"></span><span class="skill-level" data-skill-level="X">01</span><span class="skill-key">X</span></span></button><button data-art="2" aria-label="B 3 大回転 360°"><span class="control-name">3 大回転 360°</span><span class="city-symbol skill-face" aria-hidden="true"><span class="skill-icon skill-icon--B"></span><span class="skill-level" data-skill-level="B">01</span><span class="skill-key">B</span></span></button><button data-key="KeyE" aria-label="Y 招集 / E"><span class="control-name" id="gather-label">招集 / E</span><span class="city-symbol skill-face" aria-hidden="true"><span class="skill-icon skill-icon--Y"></span><span class="skill-level" data-skill-level="Y">01</span><span class="skill-key">Y</span></span></button></div></div><p class="hint touch-hint">指を少しずらすと歩き、大きくずらすとダッシュ。技は下のボタンで操作。</p><div class="hint" id="padstatus">ゲームパッド：未接続（接続後にボタンを押してください）</div><div class="hint">パッド：左スティックの倒し具合で速度調整 / 十字キー 移動、A / × 通常、X / □ 遠月、B / ○ 大回転、Y / △ 招集、START 停止・再開<br>WASD / 矢印：移動・向き　1〜3：押して構え、離して斬撃　E：招集　Esc：停止<br>成長停止中。全技・相棒の性能は固定。<span id="soul-hint">紫：強固（3 HIT）／ 水色：逃げる魂。魂は再出現しません。壁や端に追い込もう。</span></div></main><script>
 const c=document.querySelector('#c'),g=c.getContext('2d'),W=c.width,H=c.height,BASE_W=2400,BASE_H=1600,$=s=>document.querySelector(s),keys=new Set(),arts=[{a:120,r:135},{a:30,r:270},{a:360,r:100}],zones=[{x:0,y:0,w:1200,h:800,n:'迷いの草原',col:'#30463d'},{x:1200,y:0,w:1200,h:800,n:'月影の回廊',col:'#354451'},{x:0,y:800,w:1200,h:800,n:'魂花の庭',col:'#3f4b3b'},{x:1200,y:800,w:1200,h:800,n:'忘却の墓地',col:'#403b50'}];let WW=BASE_W,HH=BASE_H;const originalZones=zones.slice(); const totals=[150,110,220,140],walls=[{x:380,y:1030,w:300,h:24},{x:680,y:1030,w:24,h:270},{x:1750,y:390,w:24,h:260}];const originalWalls=walls.slice(); let stage=3; const cityBlocks=[
   // North of Center-gai, with narrow passages between storefronts.
@@ -393,6 +430,94 @@ const CITY_GROUP_CLEARANCE={
   fan:[145,160],line:[242,35],split:[105,150],edges:[158,172],cross:[242,126]
 };
 
+const CITY_ESCAPE_SPACING=530;
+const CITY_DENSITY_RADIUS=1280;
+const CITY_DENSITY_SITE_SPACING=535;
+const CITY_LEVEL_SOULS=[0,24,100];
+let cityEscapeSlots,cityDensitySites;
+let nextCityDensityUpdate=0;
+const retiredCitySlots=new Map();
+const pendingCityGroups=[];
+
+function citySoulSpace(x,y,radius){
+  return x>=radius&&y>=radius&&x<=WW-radius&&y<=HH-radius&&
+    !walls.some(b=>x>b.x-radius&&x<b.x+b.w+radius&&y>b.y-radius&&y<b.y+b.h+radius);
+}
+
+function makeCityEscapeSlots(){
+  const slots=[];
+  // Rails and building edges give a player a short route for cutting off a fleeing pack.
+  for(const wall of [...cityRails,...cityBlocks]){
+    if(wall.x>=BASE_W*CITY_SCALE||wall.y>=BASE_H*CITY_SCALE)continue;
+    const horizontal=wall.w>=wall.h;
+    const length=horizontal?wall.w:wall.h;
+    const lanes=Math.min(4,Math.max(1,Math.ceil(length/230)));
+    for(let i=0;i<lanes;i++){
+      const along=(i+.5)*length/lanes;
+      for(const side of [-1,1]){
+        const x=horizontal?wall.x+along:wall.x+(side<0?-74:wall.w+74);
+        const y=horizontal?wall.y+(side<0?-74:wall.h+74):wall.y+along;
+        if(citySoulSpace(x,y,43))slots.push({x,y,angle:horizontal?0:Math.PI/2,shape:'escape'});
+      }
+    }
+  }
+  return slots.sort((a,b)=>dist(a,CROSSING_CENTER)-dist(b,CROSSING_CENTER));
+}
+
+function cityDensityLayout(site){
+  if(site.packs)return site.packs;
+  let best=[];
+  for(let facing=0;facing<Math.PI*2;facing+=Math.PI/4){
+    const packs=[];
+    for(const radius of [93,154,195,235]){
+      for(const spread of radius===235?[0]:[-.69,0,.69]){
+        const angle=facing+spread;
+        const cos=Math.cos(angle),sin=Math.sin(angle);
+        const x=site.x+radius*cos,y=site.y+radius*sin;
+        const points=[];
+        for(const forward of [-9,9]){
+          for(let side=-24;side<=24;side+=12){
+            const point={x:x+forward*cos-side*sin,y:y+forward*sin+side*cos};
+            points.push(point);
+          }
+        }
+        if(points.every(point=>citySoulSpace(point.x,point.y,14)&&clearLine(site,point))){
+          packs.push({x,y,shape:'dense',points});
+        }
+      }
+    }
+    if(packs.length>best.length)best=packs;
+    if(best.length===10)break;
+  }
+  // Prioritize the central packs; the outer arcs fill in as the player levels up.
+  return site.packs=best.map((pack,i)=>({...pack,site,level:i<2?2:3}));
+}
+
+function advanceCityLevel(){
+  const level=count>=CITY_LEVEL_SOULS[2]?3:count>=CITY_LEVEL_SOULS[1]?2:1;
+  if(level===lv)return;
+  lv=level;
+  refreshCityDensity(true);
+}
+
+function refreshCityDensity(levelUp=false){
+  if(!levelUp&&t<nextCityDensityUpdate)return;
+  nextCityDensityUpdate=t+.35;
+  for(const [slot,group] of activeSoulGroups){
+    if(slot.shape==='dense'&&!spentSoulGroups.has(group)&&dist(slot,p)>CITY_DENSITY_RADIUS+660){
+      removeCitySoulGroup(group);
+    }
+  }
+  for(const site of cityDensitySites){
+    if(lv<2||dist(site,p)>CITY_DENSITY_RADIUS)continue;
+    for(const slot of cityDensityLayout(site)){
+      if(slot.level>lv||activeSoulGroups.has(slot)||retiredCitySlots.has(slot))continue;
+      if(!levelUp&&citySoulVisible(slot,100,cam))continue;
+      spawnCitySoulGroup(slot, true);
+    }
+  }
+}
+
 function makeCitySoulSlots(){
   const width=BASE_W*CITY_SCALE,height=BASE_H*CITY_SCALE;
   let seed=3251;
@@ -417,7 +542,7 @@ function makeCitySoulSlots(){
         for(const angle of angles){
           const cos=Math.abs(Math.cos(angle)),sin=Math.abs(Math.sin(angle));
           if(!fits(x,y,forward*cos+side*sin,forward*sin+side*cos))continue;
-          slot={x,y,shape,angle:angle+(random()<.5?0:Math.PI)};
+          slot={x,y,shape,angle:angle+(random()<.5?0:Math.PI),size:[5,5,6,5,7,8,10][Math.floor(random()*7)]};
           break;
         }
         if(slot)break;
@@ -430,93 +555,150 @@ function makeCitySoulSlots(){
     [slots[i],slots[j]]=[slots[j],slots[i]];
   }
   // One immediately visible group at the crossing, oriented for the opening slash.
-  return [{x:CROSSING_CENTER.x+CITY_FAN_ORIGIN_OFFSET,y:CROSSING_CENTER.y,shape:'fan',angle:0},...slots];
+  return [{x:CROSSING_CENTER.x+CITY_FAN_ORIGIN_OFFSET,y:CROSSING_CENTER.y,shape:'fan',angle:0,opening:true},...slots];
 }
 
-function spawnCitySoulGroup(slot){
-  const count=Math.min(CITY_GROUP_MAX,Math.round(CITY_GROUP_MAX*density));
+function spawnCitySoulGroup(slot,fade=false){
+  const escaping=slot.shape==='escape';
+  const packed=slot.shape==='dense';
+  const baseSize=slot.opening?5:slot.size;
+  const count=escaping?2+Math.floor(Math.random()*4):
+    packed?Math.min(CITY_GROUP_MAX,Math.max(7,Math.round((slot.level===2?7:10)*density))):
+    Math.min(CITY_GROUP_MAX,Math.max(5,Math.round(baseSize*density)));
   const groupPhase=Math.random()*Math.PI*2;
-  const cos=Math.cos(slot.angle),sin=Math.sin(slot.angle);
+  const cos=Math.cos(slot.angle||0),sin=Math.sin(slot.angle||0);
   const group={slot,members:new Set()};
   activeSoulGroups.set(slot,group);
   const {shape}=slot;
   const rowSize=Math.ceil(count/2);
   for(let i=0;i<count;i++){
-    const position=i/(count-1)-.5;
-    const lane=i<rowSize?-1:1;
-    const laneIndex=i<rowSize?i:i-rowSize;
-    const laneCount=i<rowSize?rowSize:count-rowSize;
-    const lanePosition=laneIndex/(laneCount-1)-.5;
-    let forward,side;
-    if(shape==='split'){
-      forward=lanePosition*108+(Math.random()-.5)*12;
-      side=lane*(93+(Math.random()-.5)*24);
-    }else if(shape==='line'||shape==='cross'){
-      forward=(shape==='line'?position:lanePosition)*CITY_LINE_LENGTH+(Math.random()-.5)*8;
-      side=(Math.random()-.5)*5;
-    }else{
-      const outer=shape==='edges'&&(i===0||i===count-1);
-      const angle=outer?Math.sign(position)*Math.PI*.333:
-        (shape==='edges'?(i-1)/(count-3)-.5:position)*2*CITY_FAN_HALF_ANGLE+(Math.random()-.5)*.05;
-      const radius=CITY_FAN_RADIUS+(Math.random()-.5)*14;
-      forward=Math.cos(angle)*radius-CITY_FAN_ORIGIN_OFFSET;
-      side=Math.sin(angle)*radius;
-    }
-    const drift={forward,side,cos,sin,groupPhase,lane,phase:Math.random()*Math.PI*2};
     const soul={
-      x:slot.x,y:slot.y,hp:1,max:1,gold:false,flee:false,phase:Math.random()*7,
-      pull:0,vx:0,vy:0,panic:0,group,drift
+      x:slot.x,y:slot.y,hp:1,max:1,gold:false,flee:escaping,phase:Math.random()*7,
+      pull:0,vx:0,vy:0,panic:0,group
     };
-    const positionOnMap=citySoulPosition(soul);
-    soul.x=positionOnMap.x;soul.y=positionOnMap.y;
+    if(fade)soul.appearsAt=t;
+    if(escaping){
+      const forward=(i-(count-1)/2)*15+(Math.random()-.5)*5;
+      const side=(Math.random()-.5)*20;
+      soul.x+=forward*cos-side*sin;soul.y+=forward*sin+side*cos;
+    }else{
+      const position=i/(count-1)-.5;
+      const lane=i<rowSize?-1:1;
+      const laneIndex=i<rowSize?i:i-rowSize;
+      const laneCount=i<rowSize?rowSize:count-rowSize;
+      const lanePosition=laneCount>1?laneIndex/(laneCount-1)-.5:0;
+      let forward,side;
+      if(packed){
+        const {x,y}=slot.points[Math.round(i*(slot.points.length-1)/(count-1))];
+        forward=x-slot.x;side=y-slot.y;
+      }else if(shape==='split'){
+        forward=lanePosition*108+(Math.random()-.5)*12;
+        side=lane*(93+(Math.random()-.5)*24);
+      }else if(shape==='line'||shape==='cross'){
+        forward=(shape==='line'?position:lanePosition)*CITY_LINE_LENGTH+(Math.random()-.5)*8;
+        side=(Math.random()-.5)*5;
+      }else{
+        const outer=shape==='edges'&&(i===0||i===count-1);
+        const angle=outer?Math.sign(position)*Math.PI*.333:
+          (shape==='edges'?(i-1)/(count-3)-.5:position)*2*CITY_FAN_HALF_ANGLE+(Math.random()-.5)*.05;
+        const radius=CITY_FAN_RADIUS+(Math.random()-.5)*14;
+        forward=Math.cos(angle)*radius-CITY_FAN_ORIGIN_OFFSET;
+        side=Math.sin(angle)*radius;
+      }
+      soul.drift={forward,side,cos,sin,groupPhase,lane,phase:Math.random()*Math.PI*2};
+      const point=citySoulPosition(soul);
+      soul.x=point.x;soul.y=point.y;
+    }
     souls.push(soul);
     group.members.add(soul);
   }
 }
 
-function addBasicSoulGroups(){
+function addCitySoulGroups(){
   activeSoulGroups.clear();
   spentSoulGroups.clear();
+  pendingCityGroups.length=0;
+  retiredCitySlots.clear();
+  nextCityDensityUpdate=0;
   citySoulSlots??=makeCitySoulSlots();
+  cityEscapeSlots??=makeCityEscapeSlots();
+  cityDensitySites??=[{...CROSSING_CENTER},...citySoulSlots].reduce((sites,slot)=>{
+    if(sites.every(other=>dist(slot,other)>=CITY_DENSITY_SITE_SPACING))sites.push({x:slot.x,y:slot.y});
+    return sites;
+  },[]);
   for(const slot of citySoulSlots){
     if([...activeSoulGroups.keys()].every(other=>dist(slot,other)>=CITY_GROUP_SPACING)){
       spawnCitySoulGroup(slot);
     }
   }
+  const runners=[];
+  for(const slot of cityEscapeSlots){
+    if(runners.every(other=>dist(slot,other)>=CITY_ESCAPE_SPACING)&&
+      [...activeSoulGroups.keys()].every(other=>dist(slot,other)>=180)){
+      spawnCitySoulGroup(slot);
+      runners.push(slot);
+    }
+  }
+}
+
+function citySoulVisible(point,margin,camera){
+  return Math.abs(point.x-camera.x)<W/(2*zoom())+margin&&Math.abs(point.y-camera.y)<H/(2*zoom())+margin;
+}
+
+function removeCitySoulGroup(group){
+  activeSoulGroups.delete(group.slot);
+  if(group.members.size)souls=souls.filter(soul=>soul.group!==group);
 }
 
 function recycleCitySoulGroups(){
-  if(!spentSoulGroups.size)return;
-  const reachX=W/(2*zoom()),reachY=H/(2*zoom());
-  const visible=(point,margin,camera)=>Math.abs(point.x-camera.x)<reachX+margin&&
-    Math.abs(point.y-camera.y)<reachY+margin;
   for(const group of spentSoulGroups){
-    if(visible(group.slot,CITY_GROUP_VIEW_MARGIN,cam)||
-      [...group.members].some(soul=>visible(soul,20,cam)))continue;
-    let next=null,bestDistance=Infinity;
-    for(const candidate of citySoulSlots){
-      if(candidate===group.slot||activeSoulGroups.has(candidate)||
-        visible(candidate,CITY_GROUP_VIEW_MARGIN,cam)||
-        visible(candidate,CITY_GROUP_VIEW_MARGIN,p))continue;
-      const distance=dist(candidate,group.slot);
-      if(distance<260||distance>=bestDistance)continue;
-      if([...activeSoulGroups.keys()].some(other=>other!==group.slot&&
-        dist(candidate,other)<CITY_GROUP_SPACING-65))continue;
-      next=candidate;bestDistance=distance;
-    }
-    if(!next)continue;
-    if(group.members.size)souls=souls.filter(soul=>soul.group!==group);
-    activeSoulGroups.delete(group.slot);
+    const slot=group.slot;
+    const margin=slot.shape==='dense'||slot.shape==='escape'?70:CITY_GROUP_VIEW_MARGIN;
+    if(citySoulVisible(slot,margin,cam)||[...group.members].some(soul=>citySoulVisible(soul,24,cam)))continue;
+    removeCitySoulGroup(group);
     spentSoulGroups.delete(group);
-    spawnCitySoulGroup(next);
+    retiredCitySlots.set(slot,t+24);
+    // Dense packs also get replenished by the nearby bank, once the camera has passed.
+    pendingCityGroups.push(slot);
   }
+  if(t>=nextCityDensityUpdate){
+    for(const [slot,until] of retiredCitySlots)if(t>=until)retiredCitySlots.delete(slot);
+    for(let i=pendingCityGroups.length-1;i>=0;i--){
+      const slot=pendingCityGroups[i];
+      const escaping=slot.shape==='escape';
+      const packed=slot.shape==='dense';
+      if(packed&&dist(slot,p)>CITY_DENSITY_RADIUS+660){
+        pendingCityGroups.splice(i,1);
+        continue;
+      }
+      const candidates=escaping?cityEscapeSlots:packed?
+        cityDensitySites.filter(site=>site.packs&&dist(site,p)<CITY_DENSITY_RADIUS)
+          .flatMap(site=>site.packs).filter(pack=>pack.level<=lv):citySoulSlots;
+      const margin=escaping||packed?90:CITY_GROUP_VIEW_MARGIN;
+      let next=null,bestDistance=Infinity;
+      for(const candidate of candidates){
+        if(activeSoulGroups.has(candidate)||retiredCitySlots.has(candidate)||
+          citySoulVisible(candidate,margin,cam)||citySoulVisible(candidate,margin,p))continue;
+        const distance=dist(candidate,slot);
+        if(distance<260||distance>=bestDistance)continue;
+        if(!packed&&[...activeSoulGroups.keys()].some(other=>
+          escaping?other.shape==='escape'&&dist(candidate,other)<CITY_ESCAPE_SPACING-100:
+            other.shape!=='dense'&&other.shape!=='escape'&&dist(candidate,other)<CITY_GROUP_SPACING-70))continue;
+        next=candidate;bestDistance=distance;
+      }
+      if(!next)continue;
+      spawnCitySoulGroup(next);
+      pendingCityGroups.splice(i,1);
+    }
+  }
+  refreshCityDensity();
 }
 
 function citySoulPosition(soul){
   const {slot}=soul.group;
   const {forward,side,cos,sin,groupPhase,phase,lane}=soul.drift;
   const narrow=slot.shape==='line'||slot.shape==='cross';
-  const driftScale=narrow?.3:slot.shape==='edges'?.55:1;
+  const driftScale=slot.shape==='dense'?.2:narrow?.3:slot.shape==='edges'?.55:1;
   const x=forward+(Math.sin(t*.58+groupPhase)*13+Math.sin(t*.87+phase)*9)*(narrow?.65:driftScale);
   let y=side+(Math.sin(t*.43+groupPhase)*12+Math.sin(t*.73+phase)*7)*driftScale;
   if(slot.shape==='cross'){
@@ -536,28 +718,56 @@ function driftBasicSoul(soul,dt){
   }
 }
 
+const CITY_RUN_LIMIT=180;
 const STAMINA_MAX=100;
-const STAMINA_MOVE_PER_SECOND=.52;
-const STAMINA_TECHNIQUE_COST=4.5;
-const STAMINA_SCORE_TARGET=10;
+const STAMINA_IDLE_PER_SECOND=.09;
+const STAMINA_MOVE_PER_SECOND=.55;
+const STAMINA_DASH_PER_SECOND=2.55;
+const STAMINA_TECHNIQUE_COST=2.2;
+const CITY_RECOVERY_HITS=[5,12,50];
 const STAMINA_COMBO_TARGET=3;
-const STAMINA_SMALL_RECOVERY=3;
-const STAMINA_MEDIUM_RECOVERY=6;
-const cityFuel=$('#city-fuel');
-let stamina=STAMINA_MAX,staminaStreak=0;
+const STAMINA_SMALL_RECOVERY=4;
+const STAMINA_MEDIUM_RECOVERY=8;
+const cityFuel=$('#city-fuel'),cityClock=$('#city-clock');
+let stamina=STAMINA_MAX,staminaStreak=0,cityElapsed=0,cityHarvestNotice=null;
 
-function settleCitySwing(gain){
-  staminaStreak=gain>=STAMINA_SCORE_TARGET?staminaStreak+1:0;
+function settleCitySwing(hits){
+  staminaStreak=hits>=CITY_RECOVERY_HITS[lv-1]?staminaStreak+1:0;
   const bonus=staminaStreak===STAMINA_COMBO_TARGET;
-  const recovery=bonus?STAMINA_MEDIUM_RECOVERY:staminaStreak>0?STAMINA_SMALL_RECOVERY:0;
+  const recovery=bonus?STAMINA_MEDIUM_RECOVERY:staminaStreak?STAMINA_SMALL_RECOVERY:0;
   if(bonus)staminaStreak=0;
   stamina=clamp(stamina-STAMINA_TECHNIQUE_COST+recovery,0,STAMINA_MAX);
   return bonus?'3コンボ・中回復':recovery?'小回復':'';
 }
 
-function reset(){resetCityCameraLook();harvestEchoes.length=0;stamina=STAMINA_MAX;staminaStreak=0;WW=stage===3?CITY_MAP_W*CITY_SCALE:BASE_W;HH=stage===3?CITY_MAP_H*CITY_SCALE:BASE_H;shakeTime=shakePower=0;action=null;usage=[0,0,0];gains=[0,0,0];p={x:600,y:400,a:0};cam={x:600,y:400};souls=[];items=[];fx=[];flowers=[];t=score=count=swings=best=art=cd=gcd=spawn=flash=mt=0;lv=blade=sup=1;msg='';for(let z=0;!stage&&z<4;z++)for(let i=0;i<Math.round(totals[z]*density);i++)add(z);if(stage===1||stage===2){souls=[];walls.splice(0,walls.length);zones.splice(0,zones.length,{x:0,y:0,w:2400,h:1600,n:stage===1?'試練01：三つの鎌術':'試練02：追い込み',col:'#30463d'});p={x:1200,y:800,a:0};cam={x:1200,y:800};const put=(x,y,flee=false)=>souls.push({x,y,hp:1,max:1,gold:false,flee,phase:0,pull:0,vx:0,vy:0,panic:0});if(stage===1){for(let i=0;i<7;i++)put(850+Math.cos((i-3)*.25)*115,800+Math.sin((i-3)*.25)*115);for(let i=0;i<7;i++)put(1200+150+i*17,800+(i%2)*8);for(let i=0;i<12;i++)put(1200+Math.cos(i*Math.PI/6)*85,1100+Math.sin(i*Math.PI/6)*85);}else{walls.push({x:1440,y:560,w:24,h:420},{x:1210,y:560,w:230,h:24},{x:1210,y:956,w:230,h:24});for(let i=0;i<12;i++)put(1050+(i%4)*95,650+Math.floor(i/4)*100,true);p.x=920;}}if(stage===3){walls.splice(0,walls.length,...cityBlocks,...cityRails,...cityWaterWalls,plazaStatue);zones.splice(0,zones.length,{x:0,y:0,w:WW,h:HH,n:'旧渋谷封鎖区域',col:'#454b50'});p={...CROSSING_CENTER,a:0};cam={x:p.x,y:p.y};addBasicSoulGroups();}boost=0;initial=souls.length;keys.clear();
+function drawCityHarvestNotice(){
+  if(!cityHarvestNotice)return;
+  const {hits,levelUp,recovery,until}=cityHarvestNotice;
+  const left=until-t;
+  if(left<=0)return;
+  const size=hits>=50?40:hits>=10?31:24;
+  g.save();
+  g.globalAlpha=clamp(left/.22,0,1);
+  g.font='900 '+size+'px system-ui';
+  g.textAlign='center';
+  g.lineJoin='round';
+  g.lineWidth=5;
+  g.strokeStyle='#211628';
+  g.fillStyle=hits>=50?'#ffe08b':hits>=10?'#dcffc5':'#e8fff1';
+  g.strokeText(hits+' SOULS',W/2,85);
+  g.fillText(hits+' SOULS',W/2,85);
+  const detail=[levelUp?'LV '+lv:'',recovery].filter(Boolean).join('　');
+  if(detail){
+    g.font='800 14px system-ui';
+    g.strokeText(detail,W/2,106);
+    g.fillText(detail,W/2,106);
+  }
+  g.restore();
+}
+
+function reset(){resetCityCameraLook();harvestEchoes.length=0;stamina=STAMINA_MAX;staminaStreak=0;cityElapsed=0;cityHarvestNotice=null;WW=stage===3?CITY_MAP_W*CITY_SCALE:BASE_W;HH=stage===3?CITY_MAP_H*CITY_SCALE:BASE_H;shakeTime=shakePower=0;action=null;usage=[0,0,0];gains=[0,0,0];p={x:600,y:400,a:0};cam={x:600,y:400};souls=[];items=[];fx=[];flowers=[];t=score=count=swings=best=art=cd=gcd=spawn=flash=mt=0;lv=blade=sup=1;msg='';for(let z=0;!stage&&z<4;z++)for(let i=0;i<Math.round(totals[z]*density);i++)add(z);if(stage===1||stage===2){souls=[];walls.splice(0,walls.length);zones.splice(0,zones.length,{x:0,y:0,w:2400,h:1600,n:stage===1?'試練01：三つの鎌術':'試練02：追い込み',col:'#30463d'});p={x:1200,y:800,a:0};cam={x:1200,y:800};const put=(x,y,flee=false)=>souls.push({x,y,hp:1,max:1,gold:false,flee,phase:0,pull:0,vx:0,vy:0,panic:0});if(stage===1){for(let i=0;i<7;i++)put(850+Math.cos((i-3)*.25)*115,800+Math.sin((i-3)*.25)*115);for(let i=0;i<7;i++)put(1200+150+i*17,800+(i%2)*8);for(let i=0;i<12;i++)put(1200+Math.cos(i*Math.PI/6)*85,1100+Math.sin(i*Math.PI/6)*85);}else{walls.push({x:1440,y:560,w:24,h:420},{x:1210,y:560,w:230,h:24},{x:1210,y:956,w:230,h:24});for(let i=0;i<12;i++)put(1050+(i%4)*95,650+Math.floor(i/4)*100,true);p.x=920;}}if(stage===3){walls.splice(0,walls.length,...cityBlocks,...cityRails,...cityWaterWalls,plazaStatue);zones.splice(0,zones.length,{x:0,y:0,w:WW,h:HH,n:'旧渋谷封鎖区域',col:'#454b50'});p={...CROSSING_CENTER,a:0};cam={x:p.x,y:p.y};addCitySoulGroups();}boost=0;initial=souls.length;keys.clear();
   $('#soul-hint').textContent=stage===3
-    ?'基本魂は1群れ最大10体。攻撃した群れが画面外に出ると、別の場所に新しい群れが現れます。移動と技でスタミナを消費。一振り10点以上で小回復、3連続で中回復。'
+    ?'基本型と逃走型を一振りで回収しよう。回収するほどレベルと密度が上がります。全速移動は燃料を多く消費。3分経過か燃料切れで終了。'
     :'紫：強固（3 HIT）／ 水色：逃げる魂。魂は再出現しません。壁や端に追い込もう。';
   ui()}function say(s){msg=s;mt=2}function range(){return arts[art].r*(stage===3?CITY_ATTACK_REACH_MULTIPLIER:1)*(1+.13*(lv-1))}let harvestAudio;
 function prepareHarvestAudio(){
@@ -572,7 +782,7 @@ function prepareHarvestAudio(){
 }
 function playHarvestSound(tier){
   if(harvestAudio?.state!=='running')return;
-  const notes=tier===4?[392,523,659,784,1047]:tier===3?[392,523,659]:tier===2?[349,523]:[349];
+  const notes=tier===5?[392,523,659,784,1047,1319]:tier===4?[392,523,659,784,1047]:tier===3?[392,523,659]:tier===2?[349,523]:[349];
   const now=harvestAudio.currentTime;
   notes.forEach((frequency,index)=>{
     const tone=harvestAudio.createOscillator();
@@ -624,7 +834,7 @@ function impact(){
     return false;
   });
   const n=harvest.length;
-  const tier=stage===3&&n>=10?4:n>=6?3:n>=3?2:n>0?1:0;
+  const tier=stage===3&&n>=50?5:stage===3&&n>=10?4:n>=6?3:n>=3?2:n>0?1:0;
   slash.tier=tier;
   action.harvest=n;
   if(tier){
@@ -636,7 +846,7 @@ function impact(){
       const startsAt=t+delay;
       flowers.push({x:soul.x,y:soul.y,startsAt,expiresAt:stage===3?startsAt+12:Infinity});
       if(delay)harvestEchoes.push({soul,until:startsAt});
-      for(let i=0;i<tier+2;i++){
+      for(let i=0;i<(n>=50?3:tier+2);i++){
         const speed=120+35*tier;
         fx.push({x:soul.x,y:soul.y,vx:(Math.random()-.5)*speed,
           vy:(Math.random()-.5)*speed,t:.36+tier*.06,startsAt,color:particleColor,size:2+tier*.55});
@@ -644,7 +854,13 @@ function impact(){
     }
   }
   if(hitCount){shakeTime=.14;shakePower=Math.min(8,2.5+Math.sqrt(hitCount)*.85)}
-  count+=n;best=Math.max(best,n);let gain=Math.round(base*(1+Math.min(3,n/12)));score+=gain;usage[art]++;gains[art]+=gain;action.staminaNotice=stage===3?settleCitySwing(gain):'';say(n?(n+' SOULS!'+(action.staminaNotice?'　'+action.staminaNotice:'')):'—');}function gather(){if((stage===1||stage===2)||mode!=='play'||gcd>0)return;if(stage===3)stamina=Math.max(0,stamina-STAMINA_TECHNIQUE_COST);gcd=Math.max(3,8-sup*.6);for(let s of souls)if(dist(s,p)<190+sup*45)s.pull=1.1; say('魂の招集')}function select(i){if(mode!=='play'||action)return;art=i;strike();ui()}function release(i){if(action&&action.art===i&&!action.released&&mode==='play')action.released=true}function cancelAim(){if(action&&!action.hit)action=null}
+  count+=n;best=Math.max(best,n);let gain=Math.round(base*(1+Math.min(3,n/12)));score+=gain;usage[art]++;gains[art]+=gain;action.staminaNotice=stage===3?settleCitySwing(n):'';
+  if(stage===3&&n){
+    const level=lv;
+    advanceCityLevel();
+    cityHarvestNotice={hits:n,levelUp:lv>level,recovery:action.staminaNotice,until:t+(n>=50?.95:.72)};
+  }
+  say(n?(n+' SOULS!'+(action.staminaNotice?'　'+action.staminaNotice:'')):'—');}function gather(){if((stage===1||stage===2)||mode!=='play'||gcd>0)return;if(stage===3)stamina=Math.max(0,stamina-STAMINA_TECHNIQUE_COST);gcd=Math.max(3,8-sup*.6);for(let s of souls)if(dist(s,p)<190+sup*45)s.pull=1.1; say('魂の招集')}function select(i){if(mode!=='play'||action)return;art=i;strike();ui()}function release(i){if(action&&action.art===i&&!action.released&&mode==='play')action.released=true}function cancelAim(){if(action&&!action.hit)action=null}
 const touchMoveIndicator=$('#touch-move');
 const touchMoveKnob=touchMoveIndicator.firstElementChild;
 let touchMove=null;
@@ -683,15 +899,35 @@ for(const type of ['pointerup','pointercancel','lostpointercapture']){
   });
 }
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)clearTouchMove();
+  if(document.hidden){
+    clearTouchMove();
+    if(stage===3&&mode==='play')pause();
+  }
 });
 
 function input(k){if(k==='KeyE')gather();if(/^Digit[123]$/.test(k))select(+k.slice(-1)-1)}window.addEventListener('keydown',e=>{if(mode==='title'){titleKeyDown(e);return}if(mode==='prologue'){openingKey(e);return}if(['Space','Digit1','Digit2','Digit3','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Escape'&&!e.repeat)pause();if(mode==='play'){keys.add(e.code);if(!e.repeat)input(e.code)}});window.addEventListener('keyup',e=>{keys.delete(e.code);if(/^Digit[123]$/.test(e.code))release(+e.code.slice(-1)-1)});window.addEventListener('blur',()=>{keys.clear();clearTouchMove();cancelAim();if(mode==='play'&&document.hidden)pause()});document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();if(b.setPointerCapture)try{b.setPointerCapture(e.pointerId)}catch(_){};if(mode==='play'){keys.add(b.dataset.key);input(b.dataset.key)}};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.key)});document.querySelectorAll('[data-art]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}select(+b.dataset.art)};b.onpointerup=e=>{e.preventDefault();release(+b.dataset.art)};b.onpointercancel=()=>{if(action&&action.art===+b.dataset.art)cancelAim()};b.onlostpointercapture=()=>{if(action&&action.art===+b.dataset.art&&!action.released)cancelAim()}});function bindTap(b,fn){let lastTouch=-Infinity;b.addEventListener('touchend',e=>{e.preventDefault();lastTouch=performance.now();fn()},{passive:false});b.addEventListener('click',e=>{if(performance.now()-lastTouch>700)fn()})}function startShibuya(){$('#stage').value='3';start()}
-function start(){leaveOpening();titleScreen.hidden=true;gameplay.inert=false;clearTouchMove();if($('#stage'))stage=+$('#stage').value;gameplay.classList.toggle('city-screen',stage===3);zones.splice(0,zones.length,...originalZones);walls.splice(0,walls.length,...originalWalls);if($('#density'))density=Number($('#density').value);reset();countdown=3;goTime=0;mode='countdown';$('#overlay').style.display='none'}function pause(){if(mode==='play'){mode='pause';keys.clear();clearTouchMove();cancelAim();$('#overlay').style.display='grid';$('#overlay').innerHTML='<h1>PAUSE</h1>'+(stage===3?'<p>移動　左スティック・方向キー・画面ドラッグ<br>通常斬り　A／×　　遠月突き　X／□<br>大回転　B／○　　招集　Y／△</p>':'')+'<button id="resume">再開</button><button id="menu">タイトルへ</button>';bindTap($('#resume'),pause);bindTap($('#menu'),()=>showTitle())}else if(mode==='pause'){mode='play';$('#overlay').style.display='none'}}bindTap($('#pause'),pause);function end(){clearTouchMove();if(stage===1||stage===2){mode='end';let ok=souls.length===0&&(stage===1?swings===3&&usage.every(v=>v===1):swings===1);$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${ok?'試練クリア！':'もう一度挑戦！'}</h1><p>回収 ${count}/${initial} ・ ${swings}振り</p><button id=retry>再挑戦</button>${ok&&stage===1?'<button id=next>次の試練へ</button>':''}<button id=menu>タイトルへ</button>`;bindTap($('#retry'),start);if($('#next'))bindTap($('#next'),()=>{$('#stage').value='2';start()});bindTap($('#menu'),()=>showTitle());return;}mode='end';$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${stage===3?'スタミナ切れ':'HARVEST COMPLETE'}</h1><h2>${score.toLocaleString()} pt</h2><p>回収 ${count} / 斬撃 ${swings} / 最大 ${best}<br>平均 ${swings?(count/swings).toFixed(1):0} 体 / 振<br>${["通常","遠月","回転"].map((n,i)=>n+"："+usage[i]+"回 / "+gains[i]+"pt").join("<br>")}</p><button id="retry">もう一度</button><button id="menu">タイトルへ</button>`;bindTap($('#retry'),start);bindTap($('#menu'),()=>showTitle())}const techniqueButtons=[...document.querySelectorAll('[data-art]')];
+function start(){leaveOpening();titleScreen.hidden=true;gameplay.inert=false;clearTouchMove();if($('#stage'))stage=+$('#stage').value;gameplay.classList.toggle('city-screen',stage===3);zones.splice(0,zones.length,...originalZones);walls.splice(0,walls.length,...originalWalls);if($('#density'))density=Number($('#density').value);reset();countdown=3;goTime=0;mode='countdown';$('#overlay').style.display='none'}function pause(){if(mode==='play'){mode='pause';keys.clear();clearTouchMove();cancelAim();$('#overlay').style.display='grid';$('#overlay').innerHTML='<h1>PAUSE</h1>'+(stage===3?'<p>移動　左スティック・方向キー・画面ドラッグ<br>通常斬り　A／×　　遠月突き　X／□<br>大回転　B／○　　招集　Y／△</p>':'')+'<button id="resume">再開</button><button id="menu">タイトルへ</button>';bindTap($('#resume'),pause);bindTap($('#menu'),()=>showTitle())}else if(mode==='pause'){mode='play';$('#overlay').style.display='none'}}bindTap($('#pause'),pause);function end(reason){clearTouchMove();if(stage===1||stage===2){mode='end';let ok=souls.length===0&&(stage===1?swings===3&&usage.every(v=>v===1):swings===1);$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${ok?'試練クリア！':'もう一度挑戦！'}</h1><p>回収 ${count}/${initial} ・ ${swings}振り</p><button id=retry>再挑戦</button>${ok&&stage===1?'<button id=next>次の試練へ</button>':''}<button id=menu>タイトルへ</button>`;bindTap($('#retry'),start);if($('#next'))bindTap($('#next'),()=>{$('#stage').value='2';start()});bindTap($('#menu'),()=>showTitle());return;}
+mode='end';
+const fromHub=stage===3&&hubProgress!==null;
+if(fromHub)hubProgress.bestScore=Math.max(hubProgress.bestScore??0,score);
+$('#overlay').style.display='grid';$('#overlay').innerHTML=`<h1>${stage===3?(reason==='time'?'3分経過':'燃料切れ'):'HARVEST COMPLETE'}</h1><h2>${score.toLocaleString()} pt</h2><p>回収 ${count} / 斬撃 ${swings} / 最大 ${best}<br>平均 ${swings?(count/swings).toFixed(1):0} 体 / 振<br>${["通常","遠月","回転"].map((n,i)=>n+"："+usage[i]+"回 / "+gains[i]+"pt").join("<br>")}</p>${fromHub?'<button id="hub-return">院内へ帰還</button>':''}<button id="retry">もう一度</button><button id="menu">タイトルへ</button>`;
+bindTap($('#retry'),start);bindTap($('#menu'),()=>showTitle());
+if(fromHub){
+  const returnButton=$('#hub-return');
+  bindTap(returnButton,()=>enterHub(OPENING_DOOR_X-36));
+  returnButton.focus({preventScroll:true});
+}
+}const techniqueButtons=[...document.querySelectorAll('[data-art]')];
 const citySkillLevels=[...document.querySelectorAll('[data-skill-level]')];
 let wasCooling=false;
 function ui(){
   if(stage===3){
+    const remaining=Math.max(0,Math.ceil(CITY_RUN_LIMIT-cityElapsed));
+    const clock=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
+    if(cityClock.textContent!==clock){
+      cityClock.textContent=clock;
+      cityClock.classList.toggle('is-low',remaining<=20);
+    }
     const value=String(Math.ceil(stamina));
     if(cityFuel.getAttribute('aria-valuenow')!==value)cityFuel.setAttribute('aria-valuenow',value);
     for(const badge of citySkillLevels){
@@ -744,6 +980,11 @@ const CITY_DASH_TOP_SPEED = 840;
 const CITY_SOUL_DRAW_SCALE = 1.25;
 
 function drawSoul(soul, size, targeted=false){
+  const fading=soul.appearsAt!==undefined&&t-soul.appearsAt<.32;
+  if(fading){
+    g.save();
+    g.globalAlpha*=clamp((t-soul.appearsAt)/.32,0,1);
+  }
   const {x, gold, max, flee, hp, phase}=soul;
   const y=soul.y+Math.sin(t*4+phase)*2;
   g.fillStyle=gold?'#f5d17d':max===3?'#c0a0e8':flee?'#85c9f5':'#b7e9d6';
@@ -768,6 +1009,7 @@ function drawSoul(soul, size, targeted=false){
   if(max===3){
     for(let i=0;i<hp;i++)circle(x+(i-1)*5*size,y+12*size,1.7*size,'#e1c6ff');
   }
+  if(fading)g.restore();
 }
 const CITY_CAMERA_ZOOM = .83;
 function zoom(){return stage===3 ? CITY_CAMERA_ZOOM : 1}
@@ -1378,11 +1620,11 @@ function drawCityHud(){
   g.restore();
 }
 
-const cityCrtLayer=$('#city-crt');
-let cityCrt;
+const backgroundCrtLayer=$('#background-crt');
+let backgroundCrt;
 
-function createCityCrt(){
-  const gl=cityCrtLayer.getContext('webgl',{
+function createBackgroundCrt(){
+  const gl=backgroundCrtLayer.getContext('webgl',{
     alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'
   });
   if(!gl)return null;
@@ -1393,20 +1635,20 @@ function createCityCrt(){
   `;
   const fragment=`
     precision highp float;
-    uniform sampler2D city;
+    uniform sampler2D background;
     uniform vec2 size;
 
-    vec3 sampleCity(vec2 pixel){return texture2D(city,pixel/size).rgb;}
+    vec3 sampleBackground(vec2 pixel){return texture2D(background,pixel/size).rgb;}
 
     void main(){
       vec2 p=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y);
-      vec3 center=sampleCity(p);
+      vec3 center=sampleBackground(p);
       float edge=clamp((abs(p.x-0.5-size.x*0.5)/size.x-0.27)/0.23,0.0,1.0);
       float shift=sign(p.x-0.5-size.x*0.5)*floor(10.0*pow(edge,1.35)+0.5);
       float weight=0.88*pow(edge,0.65);
-      vec3 offsetColor=vec3(sampleCity(p-vec2(shift,0.0)).r,center.g,sampleCity(p+vec2(shift,0.0)).b);
-      vec3 lit=sampleCity(p-vec2(2.0,0.0))+sampleCity(p+vec2(2.0,0.0))
-        +sampleCity(p-vec2(0.0,2.0))+sampleCity(p+vec2(0.0,2.0));
+      vec3 offsetColor=vec3(sampleBackground(p-vec2(shift,0.0)).r,center.g,sampleBackground(p+vec2(shift,0.0)).b);
+      vec3 lit=sampleBackground(p-vec2(2.0,0.0))+sampleBackground(p+vec2(2.0,0.0))
+        +sampleBackground(p-vec2(0.0,2.0))+sampleBackground(p+vec2(0.0,2.0));
       vec3 halo=max(vec3(0.0),lit-4.0*center);
       vec2 centered=2.0*(p-0.5)/size-1.0;
       float vignette=1.0-0.26*min(1.0,pow(dot(centered,centered),1.25)/1.4);
@@ -1441,21 +1683,21 @@ function createCityCrt(){
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-  gl.uniform1i(gl.getUniformLocation(program,'city'),0);
+  gl.uniform1i(gl.getUniformLocation(program,'background'),0);
   gl.uniform2f(gl.getUniformLocation(program,'size'),W,H);
   return gl;
 }
 
-cityCrtLayer.addEventListener('webglcontextlost',event=>{
+backgroundCrtLayer.addEventListener('webglcontextlost',event=>{
   event.preventDefault();
-  c.classList.remove('has-city-crt');
+  c.classList.remove('has-background-crt');
 });
-cityCrtLayer.addEventListener('webglcontextrestored',()=>{
-  cityCrt=undefined;
+backgroundCrtLayer.addEventListener('webglcontextrestored',()=>{
+  backgroundCrt=undefined;
 });
 
-let cityCrtOverlay;
-function drawCityCrtFallback(){
+let backgroundCrtOverlay;
+function drawBackgroundCrtFallback(){
   // Cache the scanlines and vignette and read back just the outside strips for the RGB shift.
   const stripWidth=Math.ceil(W*.23)+10;
   for(const start of [0,W-stripWidth]){
@@ -1478,11 +1720,11 @@ function drawCityCrtFallback(){
     g.putImageData(frame,start,0);
   }
 
-  if(!cityCrtOverlay){
-    cityCrtOverlay=document.createElement('canvas');
-    cityCrtOverlay.width=W;
-    cityCrtOverlay.height=H;
-    const overlay=cityCrtOverlay.getContext('2d');
+  if(!backgroundCrtOverlay){
+    backgroundCrtOverlay=document.createElement('canvas');
+    backgroundCrtOverlay.width=W;
+    backgroundCrtOverlay.height=H;
+    const overlay=backgroundCrtOverlay.getContext('2d');
     overlay.scale(W/2,H/2);
     const shade=overlay.createRadialGradient(1,1,.35,1,1,1.38);
     shade.addColorStop(0,'#0000');
@@ -1496,33 +1738,55 @@ function drawCityCrtFallback(){
       overlay.fillStyle='#00000042';overlay.fillRect(0,y+3,W,1);
     }
   }
-  g.drawImage(cityCrtOverlay,0,0);
+  g.drawImage(backgroundCrtOverlay,0,0);
 }
 
-function drawCityCrt(){
-  if(cityCrt===undefined)cityCrt=createCityCrt();
+// Process the environment before drawing sprites, effects and HUD on the main canvas.
+function drawBackgroundCrt(){
+  if(backgroundCrt===undefined)backgroundCrt=createBackgroundCrt();
   g.save();
   g.resetTransform();
-  if(cityCrt&&!cityCrt.isContextLost()){
-    cityCrt.texSubImage2D(cityCrt.TEXTURE_2D,0,0,0,cityCrt.RGBA,cityCrt.UNSIGNED_BYTE,c);
-    cityCrt.drawArrays(cityCrt.TRIANGLE_STRIP,0,4);
+  if(backgroundCrt&&!backgroundCrt.isContextLost()){
+    backgroundCrt.texSubImage2D(backgroundCrt.TEXTURE_2D,0,0,0,backgroundCrt.RGBA,backgroundCrt.UNSIGNED_BYTE,c);
+    backgroundCrt.drawArrays(backgroundCrt.TRIANGLE_STRIP,0,4);
     g.clearRect(0,0,W,H);
-    c.classList.add('has-city-crt');
+    c.classList.add('has-background-crt');
   }else{
-    c.classList.remove('has-city-crt');
-    drawCityCrtFallback();
+    c.classList.remove('has-background-crt');
+    drawBackgroundCrtFallback();
   }
   g.restore();
 }
 
+function drawStageBackground(){
+  if(stage===3){
+    drawCityGround();
+    return;
+  }
+  for(const area of zones){
+    g.fillStyle=area.col;g.fillRect(area.x,area.y,area.w,area.h);
+    g.strokeStyle='#82928a';g.strokeRect(area.x,area.y,area.w,area.h);
+    g.fillStyle='#b7c5b655';g.font='bold 32px system-ui';g.fillText(area.n,area.x+35,area.y+55);
+    g.fillStyle='#b0c3a51c';
+    for(let i=0;i<180;i++){
+      const x=area.x+(i*173+29)%area.w,y=area.y+(i*97+41)%area.h;
+      g.fillRect(x,y,3,8);
+    }
+  }
+  for(const wall of walls){
+    g.fillStyle='#68766b';g.fillRect(wall.x,wall.y,wall.w,wall.h);
+    g.strokeStyle='#a6b5a0';g.strokeRect(wall.x,wall.y,wall.w,wall.h);
+  }
+}
+
 function draw(){
-g.fillStyle='#17262b';g.fillRect(0,0,W,H);g.save();let k=shakeTime/.14,phase=Math.floor((.14-shakeTime)*55),sx=shakeTime>0?shakePower*k*(phase%2===0?1:-1):0,sy=shakeTime>0?shakePower*k*.45*(phase%3===0?-1:1):0;g.translate(W/2+sx,H/2+sy);g.scale(zoom(),zoom());g.translate(-cam.x,-cam.y);if(stage===3){
-  drawCityGround();
-  drawCityCrt();
-}else for(let z of zones){g.fillStyle=z.col;g.fillRect(z.x,z.y,z.w,z.h);g.strokeStyle='#82928a';g.strokeRect(z.x,z.y,z.w,z.h);g.fillStyle='#b7c5b655';g.font='bold 32px system-ui';g.fillText(z.n,z.x+35,z.y+55);for(let i=0;i<180;i++){let x=z.x+((i*173+29)%z.w),y=z.y+((i*97+41)%z.h);g.fillStyle='#b0c3a51c';if(z===3)g.fillRect(x,y,9,15);else if(z===1)g.fillRect(x,y,22,2);else g.fillRect(x,y,3,8)}}for(let f of flowers)if(t>=f.startsAt&&Math.abs(f.x-cam.x)<W/(2*zoom())+4&&Math.abs(f.y-cam.y)<H/(2*zoom())+4)circle(f.x,f.y,3,'#a5b981');if(stage!==3)for(const b of walls){
-  g.fillStyle='#68766b';g.fillRect(b.x,b.y,b.w,b.h);
-  g.strokeStyle='#a6b5a0';g.strokeRect(b.x,b.y,b.w,b.h);
-}const soulDrawScale=stage===3?CITY_SOUL_DRAW_SCALE:1;
+g.fillStyle='#17262b';g.fillRect(0,0,W,H);g.save();let k=shakeTime/.14,phase=Math.floor((.14-shakeTime)*55),sx=shakeTime>0?shakePower*k*(phase%2===0?1:-1):0,sy=shakeTime>0?shakePower*k*.45*(phase%3===0?-1:1):0;g.translate(W/2+sx,H/2+sy);g.scale(zoom(),zoom());g.translate(-cam.x,-cam.y);drawStageBackground();
+drawBackgroundCrt();
+for(const flower of flowers){
+  if(t>=flower.startsAt&&Math.abs(flower.x-cam.x)<W/(2*zoom())+4&&
+     Math.abs(flower.y-cam.y)<H/(2*zoom())+4)circle(flower.x,flower.y,3,'#a5b981');
+}
+const soulDrawScale=stage===3?CITY_SOUL_DRAW_SCALE:1;
 const targetReach=stage===3&&action&&!action.hit?range():0;
 for(const soul of souls){
   if(Math.abs(soul.x-cam.x)>W/(2*zoom())+20||Math.abs(soul.y-cam.y)>H/(2*zoom())+20)continue;
@@ -1532,6 +1796,7 @@ for(const echo of harvestEchoes)drawSoul(echo.soul,soulDrawScale);
 for(let i of items){g.fillStyle='#ffe7a0';g.save();g.translate(i.x,i.y);g.rotate(Math.PI/4);g.fillRect(-6,-6,12,12);g.restore()}if(action&&!action.hit){g.lineWidth=2;sector('#b6f5d222','#c9f6dfaa');g.lineWidth=1}if(stage===3&&boost>.08){for(let i=1;i<7;i++){let d=18+i*12;circle(p.x-Math.cos(p.a)*d,p.y-Math.sin(p.a)*d,Math.max(2,10-i),`rgba(100,220,255,${boost*(1-i/7)*.7})`)}}drawReaper();g.save();g.translate(p.x,p.y);let pose=0,reach=0;if(action){let q=action,u=q.age;if(!q.hit){pose=-(q.art===1?.35:1.5)*u/q.w;reach=q.art===1?-12*u/q.w:0}else if(u<q.w+q.h){let k=(u-q.w)/q.h;pose=q.art===2?-1.5+Math.PI*2*k:q.art===1?-.35: -1.5+3*k;reach=q.art===1?45*Math.sin(k*Math.PI):0}else{pose=q.art===2?0:q.art===1?0:1.5*Math.max(0,1-(u-q.w-q.h)/q.r)}}const swingAngle=action?.hit && action.age<action.w+action.h ? action.a : p.a;
 g.rotate(swingAngle+pose);g.translate(reach,0);g.strokeStyle='#c7ad87';g.lineWidth=5;g.beginPath();g.moveTo(4,16);g.lineTo(32,-20);g.stroke();g.fillStyle='#e3f7ed';g.beginPath();g.moveTo(32,-20);g.quadraticCurveTo(65,-30,62,-3);g.quadraticCurveTo(48,-19,28,-11);g.fill();g.restore();if(action&&action.hit&&action.art===2&&action.age>=action.w+action.h){for(let i=0;i<3;i++){let a=t*8+i*2.094;g.fillStyle='#ffe38a';g.font='18px system-ui';g.fillText('✦',p.x+Math.cos(a)*23-7,p.y-35+Math.sin(a)*7)}}circle(p.x-28,p.y+23+Math.sin(t*5)*5,10,'#c1a3e6');if(flash>0&&slash){let q=slash,a=arts[q.art].a*Math.PI/360;g.beginPath();if(q.art===2)g.arc(q.x,q.y,q.r,0,Math.PI*2);else{g.moveTo(q.x,q.y);g.arc(q.x,q.y,q.r,q.a-a,q.a+a);g.closePath()}g.globalAlpha=flash/.19;g.fillStyle=q.tier>=3?'#ffe09449':'#c9ffe83b';g.fill();g.strokeStyle=q.tier>=3?'#fff1bc':'#e0fff1';g.lineWidth=7+(q.tier||0);g.stroke();g.lineWidth=1;g.globalAlpha=1}for(const f of fx)if(t>=f.startsAt)circle(f.x,f.y,f.size,f.color);g.restore();if(stage===3){
   drawCityHud();
+  drawCityHarvestNotice();
 }else{
   g.fillStyle='#14232bdc';g.fillRect(10,H-36,190,26);
   g.fillStyle='#dce8d8';g.font='14px system-ui';
@@ -1544,7 +1809,7 @@ g.rotate(swingAngle+pose);g.translate(reach,0);g.strokeStyle='#c7ad87';g.lineWid
   circle(mx+p.x/WW*100,my+p.y/HH*67,3,'#fff0a0');
 }}
 
-function clearLine(a,b){let d=dist(a,b),n=Math.ceil(d/12);for(let i=1;i<n;i++){let x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(walls.some(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h))return false}return true}function move(o,dx,dy,r){let valid=(x,y)=>!walls.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.h+r);let x=clamp(o.x+dx,r,WW-r),y=clamp(o.y+dy,r,HH-r);if(valid(x,o.y))o.x=x;if(valid(o.x,y))o.y=y}function herd(dt){const list=souls.filter(s=>s.flee&&s.pull<=0),out=new Map();for(let s of list){let d=dist(s,p),cx=0,cy=0,ax=0,ay=0,n=0,sx=0,sy=0,alert=0;for(let q of list){if(q===s)continue;let dx=q.x-s.x,dy=q.y-s.y,r=Math.hypot(dx,dy);if(r<125){cx+=q.x;cy+=q.y;ax+=q.vx;ay+=q.vy;n++;alert=Math.max(alert,q.panic*.65);if(r<13&&r>.01){sx-=dx/r*(13-r);sy-=dy/r*(13-r)}}}let panic=d<155?1:Math.max(0,s.panic-dt*1.8,alert-dt*.8);let vx=0,vy=0;if(panic>.08){let dx=s.x-p.x,dy=s.y-p.y;if(n){dx=.18*dx+.82*(cx/n-p.x);dy=.18*dy+.82*(cy/n-p.y)}let len=Math.hypot(dx,dy);if(len<1){dx=Math.cos(p.a);dy=Math.sin(p.a);len=1}let speed=100+35*Math.max(0,1-d/155);vx=dx/len*speed*panic;vy=dy/len*speed*panic;if(n){vx+=(cx/n-s.x)*.65+ax/n*.18;vy+=(cy/n-s.y)*.65+ay/n*.18}vx+=sx*1.4;vy+=sy*1.4;let mag=Math.hypot(vx,vy);if(mag>145){vx*=145/mag;vy*=145/mag}}let k=Math.min(1,dt*7);out.set(s,{x:s.vx+(vx-s.vx)*k,y:s.vy+(vy-s.vy)*k,panic})}return out}const PAD_DEAD_ZONE = .22;
+function clearLine(a,b){let d=dist(a,b),n=Math.ceil(d/12);for(let i=1;i<n;i++){let x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(walls.some(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h))return false}return true}function move(o,dx,dy,r){let valid=(x,y)=>!walls.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.h+r);let x=clamp(o.x+dx,r,WW-r),y=clamp(o.y+dy,r,HH-r);if(valid(x,o.y))o.x=x;if(valid(o.x,y))o.y=y}function herd(dt){const city=stage===3;const list=souls.filter(s=>s.flee&&s.pull<=0&&(!city||dist(s,p)<820)),out=new Map();for(let s of list){let d=dist(s,p),cx=0,cy=0,ax=0,ay=0,n=0,sx=0,sy=0,alert=0;for(let q of list){if(q===s||(city&&q.group!==s.group))continue;let dx=q.x-s.x,dy=q.y-s.y,r=Math.hypot(dx,dy);if(r<125){cx+=q.x;cy+=q.y;ax+=q.vx;ay+=q.vy;n++;alert=Math.max(alert,q.panic*.65);if(r<13&&r>.01){sx-=dx/r*(13-r);sy-=dy/r*(13-r)}}}const alertRange=city?136:155;let panic=d<alertRange&&(!city||clearLine(p,s))?1:Math.max(0,s.panic-dt*1.8,alert-dt*.8);let vx=0,vy=0;if(panic>.08){let dx=s.x-p.x,dy=s.y-p.y;if(n){dx=.18*dx+.82*(cx/n-p.x);dy=.18*dy+.82*(cy/n-p.y)}let len=Math.hypot(dx,dy);if(len<1){dx=Math.cos(p.a);dy=Math.sin(p.a);len=1}let speed=(city?135:100)+(city?54:35)*Math.max(0,1-d/alertRange);vx=dx/len*speed*panic;vy=dy/len*speed*panic;if(n){vx+=(cx/n-s.x)*.65+ax/n*.18;vy+=(cy/n-s.y)*.65+ay/n*.18}vx+=sx*1.4;vy+=sy*1.4;let mag=Math.hypot(vx,vy);const cap=city?195:145;if(mag>cap){vx*=cap/mag;vy*=cap/mag}}let k=Math.min(1,dt*7);out.set(s,{x:s.vx+(vx-s.vx)*k,y:s.vy+(vy-s.vy)*k,panic})}return out}const PAD_DEAD_ZONE = .22;
 const PAD_FULL_SPEED = .95;
 let padTitleX=0,padTitleY=0;
 let padPrev=[],padIndex=-1,padAim=-1,padX=0,padY=0,padThrottle=0;function pollPad(){let gp=null;try{gp=Array.from(navigator.getGamepads?navigator.getGamepads():[]).find(v=>v&&v.connected&&v.mapping==='standard')}catch(_){};padX=padY=padThrottle=0;if(!gp){if(opening)opening.pad=0;if(padAim>=0&&action&&!action.released)cancelAim();padAim=-1;padIndex=-1;padTitleX=padTitleY=0;padPrev=[];$('#padstatus').textContent='ゲームパッド：未接続（接続後にボタンを押してください）';return}let b=gp.buttons.map(v=>v.pressed);$('#padstatus').textContent='ゲームパッド：接続済み';if(padIndex!==gp.index){padIndex=gp.index;padTitleX=padTitleY=0;padPrev=b.slice();return}let press=i=>b[i]&&!padPrev[i],up=i=>!b[i]&&padPrev[i];if(mode==='title'){
@@ -1554,7 +1819,14 @@ let padPrev=[],padIndex=-1,padAim=-1,padX=0,padY=0,padThrottle=0;function pollPa
   const horizontal=press(14)?-1:press(15)?1:axisX!==padTitleX?axisX:0;
   padTitleX=axisX;padTitleY=axisY;
   titlePadInput(press,vertical,horizontal);
-}else if(mode==='prologue'){openingPad(b,gp.axes,press)}else if(mode==='end'){if(press(0)||press(9))start()}else if(mode==='pause'){if(press(9)||press(0))pause()}else if(mode==='play'){if(press(9)){pause();padAim=-1}else{
+}else if(mode==='prologue'){openingPad(b,gp.axes,press)}else if(mode==='end'){
+  const returnButton=$('#hub-return');
+  if(returnButton&&press(1))returnButton.click();
+  else if(press(0)||press(9)){
+    if(returnButton)returnButton.click();
+    else start();
+  }
+}else if(mode==='pause'){if(press(9)||press(0))pause()}else if(mode==='play'){if(press(9)){pause();padAim=-1}else{
 const stickX=gp.axes[0]||0,stickY=gp.axes[1]||0;
 const magnitude=Math.hypot(stickX,stickY);
 if(magnitude>PAD_DEAD_ZONE){
@@ -1570,12 +1842,14 @@ if(b[12]||b[13]||b[14]||b[15]){
 const titleScreen=$('#title-screen'),gameplay=$('#gameplay');
 const titleMenu=$('#title-menu'),titleOptions=$('#title-options'),titleCredit=$('#title-credit');
 const titleSkip=$('#title-skip');
-const menuButtons=[...titleMenu.querySelectorAll('button')];
+const titleButtons=[...titleMenu.querySelectorAll('button')];
+const availableTitleButtons=()=>titleButtons.filter(button=>!button.hidden);
 const optionControls=[$('#density'),$('#stage'),$('#options-back'),$('#start-selected-map')];
 const reduceTitleMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let titlePage='menu',titleSelection=0,optionSelection=0,titleIntro=false;
 
 function selectTitleItem(index,focus=true){
+  const menuButtons=availableTitleButtons();
   titleSelection=(index+menuButtons.length)%menuButtons.length;
   menuButtons.forEach((button,i)=>button.classList.toggle('is-selected',i===titleSelection));
   if(focus)menuButtons[titleSelection].focus({preventScroll:true});
@@ -1586,7 +1860,10 @@ function openTitlePage(page){
   titleMenu.hidden=page!=='menu';
   titleOptions.hidden=page!=='options';
   titleCredit.hidden=page!=='credit';
-  if(page==='menu')selectTitleItem(titleSelection);
+  if(page==='menu'){
+    continueButton.hidden=!readHubSave();
+    selectTitleItem(titleSelection);
+  }
   if(page==='options'){optionSelection=0;optionControls[0].focus({preventScroll:true})}
   if(page==='credit')$('#credit-back').focus({preventScroll:true});
 }
@@ -1601,6 +1878,7 @@ function finishTitleIntro(){
 
 function showTitle(withIntro=false){
   leaveOpening();
+  hubProgress=null;
   gameplay.classList.remove('city-screen');
   mode='title';
   $('#overlay').style.display='none';
@@ -1631,7 +1909,7 @@ function titlePadInput(press,vertical,horizontal){
   }
   if(titlePage==='menu'){
     if(vertical)selectTitleItem(titleSelection+vertical);
-    if(press(0)||press(9))menuButtons[titleSelection].click();
+    if(press(0)||press(9))availableTitleButtons()[titleSelection].click();
   }else if(press(1)){
     openTitlePage('menu');
   }else if(titlePage==='credit'){
@@ -1664,14 +1942,14 @@ function titleKeyDown(event){
   }
 }
 
-menuButtons.forEach((button,index)=>{
-  button.addEventListener('focus',()=>selectTitleItem(index,false));
+titleButtons.forEach(button=>{
+  button.addEventListener('focus',()=>selectTitleItem(availableTitleButtons().indexOf(button),false));
 });
 $('#start').addEventListener('click',startShibuya);
 $('#start-opening').addEventListener('click',startOpening);
 $('#start-selected-map').addEventListener('click',start);
-$('#show-options').addEventListener('click',()=>{selectTitleItem(2,false);openTitlePage('options')});
-$('#show-credit').addEventListener('click',()=>{selectTitleItem(3,false);openTitlePage('credit')});
+$('#show-options').addEventListener('click',()=>{selectTitleItem(availableTitleButtons().indexOf($('#show-options')),false);openTitlePage('options')});
+$('#show-credit').addEventListener('click',()=>{selectTitleItem(availableTitleButtons().indexOf($('#show-credit')),false);openTitlePage('credit')});
 $('#options-back').addEventListener('click',()=>openTitlePage('menu'));
 $('#credit-back').addEventListener('click',()=>openTitlePage('menu'));
 titleSkip.addEventListener('click',finishTitleIntro);
@@ -1685,8 +1963,75 @@ const openingPractice=$('#opening-practice'),openingAction=$('#opening-action');
 const openingWalk=$('#opening-walk'),openingDrive=$('#opening-drive'),openingDoor=$('#opening-door');
 const openingInteract=$('#opening-interact');
 openingUI.style.setProperty('--opening-player-art','url("'+cityReaper.src+'")');
-const OPENING_DOOR_X=748;
-const OPENING_HALL_WIDTH=1640;
+// The source map shows four viewport widths, joined at the left and right seams.
+const OPENING_HALL_WIDTH=W*4;
+const OPENING_REAPER_X=224;
+const OPENING_DOOR_X=680;
+const OPENING_FACILITY_X=[1423,1721,2035,2332];
+const OPENING_REAPER_B_X=2533;
+const OPENING_CHAT=[
+  {x:2948,line:'最近調子どうよ？',duration:2.2},
+  {x:3060,line:'どうもこうも……',duration:2.2},
+  {x:2948,line:'……',duration:1.4}
+];
+const OPENING_CHAT_Y=416;
+const openingBubble=$('#opening-bubble');
+const hallInteractions=[
+  {x:OPENING_DOOR_X},
+  {x:OPENING_REAPER_X,name:'コードネームA',lines:['任務に向かうときは、廊下の扉から行き先を選んでくれ。']},
+  {x:OPENING_REAPER_B_X,name:'コードネームB',lines:[
+    'お！　お前が噂のか。任務ならこの通路を右にまっすぐ行ったところの扉から行けるぞ。',
+    'ま！気楽にいけよ。'
+  ]}
+];
+
+function nearestHallInteraction(){
+  return hallInteractions.find(target=>nearOpeningPoint(target.x));
+}
+
+function advanceHallConversation(){
+  const conversation=opening.conversation;
+  const line=conversation.lines[opening.conversationLine++];
+  if(line===undefined)openingCommand('back');
+  else openingSpeak(conversation.name,line);
+}
+
+function drawHallReapers(offset,state){
+  drawOpeningReaper(offset+OPENING_REAPER_X,280,1,true);
+  if(!state.hub)return;
+  const patrolPhase=state.hallAge*.38;
+  drawOpeningReaper(offset+1582+Math.sin(patrolPhase)*245,408,Math.cos(patrolPhase)>=0?1:-1,true);
+  drawOpeningReaper(offset+OPENING_REAPER_B_X,286,-1,true);
+  drawOpeningReaper(offset+OPENING_CHAT[0].x,OPENING_CHAT_Y,1,true);
+  drawOpeningReaper(offset+OPENING_CHAT[1].x,OPENING_CHAT_Y,-1,true);
+}
+
+function updateOpeningBubble(state){
+  const pairCenter=(OPENING_CHAT[0].x+OPENING_CHAT[1].x)/2;
+  const distance=Math.abs(state.heroX-nearestOpeningPosition(pairCenter,state.heroX));
+  if(distance>210)state.overheardAt=null;
+  if(state.page!=='room'||distance>185){
+    openingBubble.hidden=true;
+    return;
+  }
+  state.overheardAt??=state.hallAge;
+  let elapsed=state.hallAge-state.overheardAt;
+  const spoken=OPENING_CHAT.find(({duration})=>{
+    if(elapsed<duration)return true;
+    elapsed-=duration;
+    return false;
+  });
+  openingBubble.hidden=!spoken;
+  if(!spoken){
+    openingBubble.textContent='';
+    return;
+  }
+  if(openingBubble.textContent!==spoken.line)openingBubble.textContent=spoken.line;
+  const screenX=W/2+(nearestOpeningPosition(spoken.x,state.cameraX)-state.cameraX)*state.zoom;
+  const screenY=H/2+(OPENING_CHAT_Y-60-H/2)*state.zoom;
+  openingBubble.style.left=(clamp(screenX,110,W-110)/W*100)+'%';
+  openingBubble.style.top=(screenY/H*100)+'%';
+}
 const openingLines=[
   ['？？？','パチパチパチ'],
   ['？？？','いやはや、これはたまげた'],
@@ -1697,6 +2042,82 @@ const openingLines=[
 ];
 let opening=null;
 
+const HUB_SAVE_KEY='soul-harvest.alpha.v1';
+const continueButton=$('#continue-game');
+const openingSelect=$('#opening-select');
+const openingLower=$('#opening-lower');
+let hubProgress=null;
+
+function readHubSave(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(HUB_SAVE_KEY));
+    if(saved?.version!==1||
+       !(saved.bestScore===null||Number.isSafeInteger(saved.bestScore)&&saved.bestScore>=0)||
+       typeof saved.lowerVisited!=='boolean')return null;
+    return {bestScore:saved.bestScore,lowerVisited:saved.lowerVisited};
+  }catch{
+    return null;
+  }
+}
+
+function saveHub(){
+  const status=$('#opening-save-status');
+  try{
+    localStorage.setItem(HUB_SAVE_KEY,JSON.stringify({version:1,...hubProgress}));
+    $('#opening-save').textContent='上書きセーブ';
+    status.textContent='セーブしました。';
+  }catch{
+    status.textContent='セーブできませんでした。このブラウザの保存設定を確認してください。';
+  }
+}
+
+function continueHub(){
+  hubProgress=readHubSave();
+  if(hubProgress)enterHub();
+  else openTitlePage('menu');
+}
+
+function enterHub(heroX=450){
+  enterOpeningView();
+  opening={line:openingLines.length,roomLight:1,heroX,cameraX:heroX,zoom:1,facing:1,hub:true,hallAge:0,overheardAt:null};
+  setOpeningPage('room');
+  $('#opening-select-toggle').focus({preventScroll:true});
+}
+
+function showHubSelect(){
+  if(!opening?.hub)return;
+  const best=hubProgress.bestScore;
+  $('#opening-best').textContent='渋谷ベスト '+(best===null?'—':best.toLocaleString()+' pt');
+  $('#opening-lower-status').textContent='下界 '+(hubProgress.lowerVisited?'訪問済み':'未訪問');
+  $('#opening-save').textContent=readHubSave()?'上書きセーブ':'セーブ';
+  $('#opening-save-status').textContent='';
+  setOpeningPage('select');
+  $('#opening-save').focus({preventScroll:true});
+}
+
+function showLowerWorld(){
+  setOpeningPage('lower');
+  $('#opening-lower-return').focus({preventScroll:true});
+}
+
+function returnFromLower(){
+  hubProgress.lowerVisited=true;
+  enterHub(OPENING_DOOR_X-36);
+}
+
+function openingPanelButtons(){
+  const panel={door:openingDoor,select:openingSelect,lower:openingLower}[opening.page];
+  return panel?[...panel.querySelectorAll('button')]:[];
+}
+
+function moveOpeningSelection(direction){
+  const buttons=openingPanelButtons();
+  if(!buttons.length)return false;
+  const current=buttons.indexOf(document.activeElement);
+  buttons[(Math.max(current,0)+direction+buttons.length)%buttons.length].focus({preventScroll:true});
+  return true;
+}
+
 function setOpeningPage(page){
   opening.page=page;opening.age=0;opening.held=false;opening.touch=0;
   openingDialogue.hidden=page!=='dialogue';
@@ -1704,7 +2125,12 @@ function setOpeningPage(page){
   openingPractice.hidden=page!=='practice'&&page!=='harvest';
   openingWalk.hidden=openingDrive.hidden=page!=='room';
   openingDoor.hidden=page!=='door';
-  if(page==='room')openingInteract.hidden=!nearOpeningDoor();
+  openingBubble.hidden=true;
+  openingSelect.hidden=page!=='select';
+  openingLower.hidden=page!=='lower';
+  $('#opening-title').hidden=!!opening.hub;
+  $('#opening-select-toggle').hidden=!opening.hub||page!=='room';
+  if(page==='room')updateOpeningInteraction();
 }
 
 function openingSpeak(speaker,line){
@@ -1717,17 +2143,22 @@ function openingSpeak(speaker,line){
   $('#opening-next').focus({preventScroll:true});
 }
 
-function startOpening(){
+function enterOpeningView(){
   titleScreen.hidden=true;gameplay.inert=false;
   gameplay.classList.remove('city-screen');
   gameplay.classList.add('in-prologue');
   openingUI.hidden=false;$('#overlay').style.display='none';
   keys.clear();clearTouchMove();cancelAim();padAim=-1;
   t=0;
-  opening={page:'fade',age:0,step:0,line:-1,roomLight:0,heroX:450,cameraX:450,zoom:1,souls:[],held:false,touch:0,facing:1};
-  setOpeningPage('fade');
   mode='prologue';
   window.scrollTo(0,0);
+}
+
+function startOpening(){
+  hubProgress={bestScore:null,lowerVisited:false};
+  enterOpeningView();
+  opening={line:-1,step:0,roomLight:0,heroX:450,cameraX:450,zoom:1,souls:[],facing:1};
+  setOpeningPage('fade');
   $('#opening-title').focus({preventScroll:true});
 }
 
@@ -1770,11 +2201,17 @@ function updateOpeningPrompt(){
 function openingCommand(command){
   if(!opening)return;
   if(command==='back'){
-    if(opening.page==='door')setOpeningPage('room');
-    else showTitle();
+    if(opening.page==='lower')returnFromLower();
+    else if(opening.hub&&opening.page==='room')showHubSelect();
+    else if(opening.hub){
+      const control=opening.page==='select'?'#opening-select-toggle':'#opening-interact';
+      setOpeningPage('room');
+      $(control).focus({preventScroll:true});
+    }else showTitle();
   }else if(opening.page==='dialogue'&&command==='confirm'){
-    if(opening.line<0)practiceOpening();
-    else if(++opening.line===openingLines.length)setOpeningPage('room');
+    if(opening.hub)advanceHallConversation();
+    else if(opening.line<0)practiceOpening();
+    else if(++opening.line===openingLines.length)enterHub(opening.heroX);
     else openingSpeak(...openingLines[opening.line]);
   }else if(opening.page==='practice'&&opening.age>=.58){
     if(command==='gather'&&opening.step===2&&!opening.gathered){
@@ -1787,22 +2224,45 @@ function openingCommand(command){
       $('#opening-prompt').textContent='10コンボ！';
       openingAction.hidden=true;
     }
-  }else if(opening.page==='room'&&command==='confirm'&&nearOpeningDoor()){
-    setOpeningPage('door');
-    $('#opening-mission').focus({preventScroll:true});
-  }else if(opening.page==='door'&&command==='confirm')startShibuya();
+  }else if(opening.page==='room'&&command==='confirm'){
+    const target=nearestHallInteraction();
+    if(!target)return;
+    if(target.lines){
+      opening.conversation=target;
+      opening.conversationLine=0;
+      advanceHallConversation();
+    }else{
+      setOpeningPage('door');
+      $('#opening-mission').focus({preventScroll:true});
+    }
+  }else if(command==='confirm'){
+    const buttons=openingPanelButtons();
+    const target=buttons.includes(document.activeElement)?document.activeElement:buttons[0];
+    target?.click();
+  }
 }
 
 function nearestOpeningPosition(x,reference){
   return x+Math.round((reference-x)/OPENING_HALL_WIDTH)*OPENING_HALL_WIDTH;
 }
 
-function nearOpeningDoor(){
-  return Math.abs(opening.heroX-nearestOpeningPosition(OPENING_DOOR_X,opening.heroX))<58;
+function nearOpeningPoint(x){
+  return Math.abs(opening.heroX-nearestOpeningPosition(x,opening.heroX))<58;
+}
+
+function updateOpeningInteraction(){
+  const target=nearestHallInteraction();
+  openingInteract.hidden=!target;
+  const label=target?.lines?'話しかける':'扉を開く';
+  if(openingInteract.textContent!==label)openingInteract.textContent=label;
 }
 
 function openingKey(event){
   const {code}=event;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(code)&&
+     moveOpeningSelection(code==='ArrowLeft'||code==='ArrowUp'?-1:1)){
+    event.preventDefault();return;
+  }
   if(['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code)){
     event.preventDefault();keys.add(code);return;
   }
@@ -1815,7 +2275,14 @@ function openingKey(event){
   }
 }
 
+$('#continue-game').addEventListener('click',continueHub);
 $('#opening-title').addEventListener('click',()=>showTitle());
+$('#opening-select-toggle').addEventListener('click',showHubSelect);
+$('#opening-select-close').addEventListener('click',()=>openingCommand('back'));
+$('#opening-save').addEventListener('click',saveHub);
+$('#opening-hub-title').addEventListener('click',()=>showTitle());
+$('#opening-lower-start').addEventListener('click',showLowerWorld);
+$('#opening-lower-return').addEventListener('click',returnFromLower);
 $('#opening-next').addEventListener('click',()=>openingCommand('confirm'));
 openingAction.addEventListener('click',()=>openingCommand(opening.step===2&&!opening.gathered?'gather':opening.step));
 openingInteract.addEventListener('click',()=>openingCommand('confirm'));
@@ -1833,11 +2300,17 @@ for(const button of document.querySelectorAll('[data-opening-move]')){
 }
 
 function openingPad(buttons,axes,press){
-  if(press(9)){showTitle();return}
+  if(press(9)){
+    if(!opening.hub)showTitle();
+    else if(opening.page==='room'||opening.page==='select')openingCommand('back');
+    return;
+  }
+  const direction=press(12)||press(14)?-1:press(13)||press(15)?1:0;
+  if(direction&&moveOpeningSelection(direction))return;
   if(opening.page==='practice'){
     if(press(3))openingCommand('gather');
     for(const [button,art] of [[0,0],[2,1],[1,2]])if(press(button))openingCommand(art);
-  }else if(press(1)&&opening.page==='door')openingCommand('back');
+  }else if(press(1)&&opening.hub&&opening.page!=='room')openingCommand('back');
   else if(press(0))openingCommand('confirm');
   if(opening)opening.pad=(Number(buttons[15])-Number(buttons[14]))||(Math.abs(axes[0])>.25?axes[0]:0);
 }
@@ -1857,15 +2330,17 @@ function openingFrame(dt){
     else{state.line=0;openingSpeak(...openingLines[0]);}
   }
   if(state.page==='room'){
+    state.hallAge+=dt;
     const keyboard=Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA'));
     const direction=keyboard||state.touch||state.pad||0;
     if(direction){
       state.facing=Math.sign(direction);
       state.heroX+=direction*270*dt;
     }
-    openingInteract.hidden=!nearOpeningDoor();
+    updateOpeningInteraction();
   }
   state.cameraX+=(state.heroX-state.cameraX)*(1-Math.exp(-dt*9));
+  if(state.hub)updateOpeningBubble(state);
   drawOpening(dt);
 }
 
@@ -1876,6 +2351,28 @@ function drawOpeningReaper(x,y,facing,dark=false){
   const width=cityReaper.naturalWidth*1.35,height=cityReaper.naturalHeight*1.35;
   g.drawImage(cityReaper,-width/2,-height/2,width,height);
   g.restore();
+}
+
+function drawOpeningBackground(roomLight,left,span,first,last){
+  if(roomLight<=0){
+    c.classList.remove('has-background-crt');
+    return;
+  }
+  g.save();
+  g.globalAlpha=roomLight*roomLight*(3-2*roomLight);
+  const floorY=275;
+  g.fillStyle='#efefef';g.fillRect(left,0,span,floorY);
+  g.fillStyle='#c5c5c5';g.fillRect(left,floorY,span,H-floorY);
+  for(let lap=first;lap<=last;lap++){
+    const offset=lap*OPENING_HALL_WIDTH;
+    for(const center of [OPENING_DOOR_X,...OPENING_FACILITY_X]){
+      const x=offset+center-69;
+      g.fillStyle='#8c8c8c';g.fillRect(x,121,138,floorY-121);
+      g.fillStyle='#efefef';g.fillRect(x+2,123,134,floorY-123);
+    }
+  }
+  g.restore();
+  drawBackgroundCrt();
 }
 
 function drawOpening(dt){
@@ -1889,26 +2386,16 @@ function drawOpening(dt){
   const viewX=hall?state.cameraX:W/2;
   g.save();g.translate(W/2,H/2);g.scale(state.zoom,state.zoom);g.translate(-viewX,-H/2);
   if(hall){
-    const light=state.roomLight*state.roomLight*(3-2*state.roomLight);
     const span=W/state.zoom;
     const left=viewX-span/2,right=viewX+span/2;
-    g.globalAlpha=light;
-    g.fillStyle='#efefef';g.fillRect(left,0,span,250);
-    g.fillStyle='#d9d9d9';g.fillRect(left,250,span,H-250);
     const first=Math.floor(left/OPENING_HALL_WIDTH);
     const last=Math.floor(right/OPENING_HALL_WIDTH);
+    drawOpeningBackground(state.roomLight,left,span,first,last);
     for(let lap=first;lap<=last;lap++){
-      const offset=lap*OPENING_HALL_WIDTH;
-      const door=offset+OPENING_DOOR_X;
-      g.fillStyle='#666';g.fillRect(door-44,116,88,134);
-      g.fillStyle='#efefef';g.fillRect(door+20,195,6,6);
-      g.fillStyle='#e2e2e2';
-      for(const x of [80,550,995,1370])g.fillRect(offset+x,40,12,210);
-      g.globalAlpha=1;
-      drawOpeningReaper(offset+210,250,1,true);
-      g.globalAlpha=light;
+      drawHallReapers(lap*OPENING_HALL_WIDTH,state);
     }
-    g.globalAlpha=1;
+  }else{
+    c.classList.remove('has-background-crt');
   }
   for(const [i,soul] of (drill?state.souls:[]).entries()){
     const alpha=state.page==='harvest'?clamp(1-(state.age-i*.012)*7,0,1):
@@ -1933,7 +2420,15 @@ function drawOpening(dt){
   g.restore();
 }
 
-function loop(now){let dt=Math.min(.04,(now-last)/1000);last=now;pollPad();if(mode==='title'||mode==='prologue'){if(mode==='prologue')openingFrame(dt);requestAnimationFrame(loop);return}if(mode==='countdown'){keys.clear();countdown=Math.max(0,countdown-dt);if(countdown===0){mode='play';goTime=.65;keys.clear()}}else if(mode==='play'){goTime=Math.max(0,goTime-dt);t+=dt;shakeTime=Math.max(0,shakeTime-dt);cd=Math.max(0,cd-dt);gcd=Math.max(0,gcd-dt);flash=Math.max(0,flash-dt);mt-=dt;let x=+(keys.has('KeyD')||keys.has('ArrowRight'))- +(keys.has('KeyA')||keys.has('ArrowLeft')),y=+(keys.has('KeyS')||keys.has('ArrowDown'))- +(keys.has('KeyW')||keys.has('ArrowUp'));
+function loop(now){
+const elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.04,elapsed);
+const wasPlaying=mode==='play';
+last=now;pollPad();
+if(stage===3&&mode==='play'&&wasPlaying){
+  cityElapsed=Math.min(CITY_RUN_LIMIT,cityElapsed+elapsed);
+  if(cityElapsed>=CITY_RUN_LIMIT){end('time');ui();}
+}
+if(mode==='title'||mode==='prologue'){if(mode==='prologue')openingFrame(dt);requestAnimationFrame(loop);return}if(mode==='countdown'){keys.clear();countdown=Math.max(0,countdown-dt);if(countdown===0){mode='play';goTime=.65;keys.clear()}}else if(mode==='play'){goTime=Math.max(0,goTime-dt);t+=dt;shakeTime=Math.max(0,shakeTime-dt);cd=Math.max(0,cd-dt);gcd=Math.max(0,gcd-dt);flash=Math.max(0,flash-dt);mt-=dt;let x=+(keys.has('KeyD')||keys.has('ArrowRight'))- +(keys.has('KeyA')||keys.has('ArrowLeft')),y=+(keys.has('KeyS')||keys.has('ArrowDown'))- +(keys.has('KeyW')||keys.has('ArrowUp'));
 let moveThrottle=1;
 if(!x&&!y&&touchMove?.throttle){
   x=touchMove.x;y=touchMove.y;
@@ -1952,14 +2447,19 @@ if(moving){
   const directionLength=Math.hypot(x,y);
   const speed=stage===3 ? 75+(CITY_DASH_TOP_SPEED-75)*Math.min(boost,moveThrottle) : 75+235*moveThrottle;
   move(p,x/directionLength*speed*dt,y/directionLength*speed*dt,20);
-  if(stage===3&&(p.x!==beforeX||p.y!==beforeY))stamina=Math.max(0,stamina-STAMINA_MOVE_PER_SECOND*dt);
+}
+if(stage===3){
+  const travelled=p.x!==beforeX||p.y!==beforeY;
+  const throttle=Math.min(boost,moveThrottle);
+  const burn=travelled?STAMINA_MOVE_PER_SECOND+(STAMINA_DASH_PER_SECOND-STAMINA_MOVE_PER_SECOND)*throttle**1.65:STAMINA_IDLE_PER_SECOND;
+  stamina=Math.max(0,stamina-burn*dt);
 }
 updatePlayCamera(dt,x,y,moveThrottle,p.x-beforeX,p.y-beforeY);
-if(action){action.age+=dt;if(!action.hit){action.age=Math.min(action.age,action.w);if(action.released&&action.age>=action.w){action.hit=true;action.a=p.a;swings++;impact()}}if(action.age>=action.w+action.h+action.r)action=null}const steering=herd(dt);for(let s of souls)if(s.pull>0){s.vx=s.vy=s.panic=0;s.pull-=dt;let d=dist(s,p);if(d>14){let v=Math.min(d-14,dt*(260+sup*40));move(s,(p.x-s.x)/d*v,(p.y-s.y)/d*v,9)}}else if(s.flee){let v=steering.get(s);s.vx=v.x;s.vy=v.y;s.panic=v.panic;move(s,s.vx*dt,s.vy*dt,9)}else if(s.drift){driftBasicSoul(s,dt)}
+if(action&&(stage!==3||stamina>0)){action.age+=dt;if(!action.hit){action.age=Math.min(action.age,action.w);if(action.released&&action.age>=action.w){action.hit=true;action.a=p.a;swings++;impact()}}if(action.age>=action.w+action.h+action.r)action=null}const steering=herd(dt);for(let s of souls)if(s.pull>0){s.vx=s.vy=s.panic=0;s.pull-=dt;let d=dist(s,p);if(d>14){let v=Math.min(d-14,dt*(260+sup*40));move(s,(p.x-s.x)/d*v,(p.y-s.y)/d*v,9)}}else if(s.flee){const v=steering.get(s);if(!v){s.vx=s.vy=s.panic=0;continue;}s.vx=v.x;s.vy=v.y;s.panic=v.panic;move(s,s.vx*dt,s.vy*dt,9)}else if(s.drift){driftBasicSoul(s,dt)}
 if(stage===3){
   recycleCitySoulGroups();
   flowers=flowers.filter(flower=>flower.expiresAt>t);
   while(harvestEchoes.length&&harvestEchoes[0].until<=t)harvestEchoes.shift();
 }
-items=items.filter(i=>{if(dist(i,p)<38){sup++;say('相棒 LEVEL '+sup+'!');return false}return true});for(let f of fx){const elapsed=Math.min(dt,Math.max(0,t-f.startsAt));f.x+=f.vx*elapsed;f.y+=f.vy*elapsed;f.t-=elapsed}fx=fx.filter(f=>f.t>0);if(stage===3?stamina<=0:(stage===1||stage===2)?(souls.length===0||swings>=(stage===1?3:1))&&!action:t>=180||souls.length===0)end();ui()}draw();if(mode==='countdown'||(mode==='play'&&goTime>0)){g.save();g.textAlign='center';g.textBaseline='middle';g.font='bold 100px system-ui';g.lineWidth=8;g.strokeStyle='#14232b';g.fillStyle='#ffe5a3';let label=mode==='countdown'?String(Math.ceil(countdown)):'START!';g.strokeText(label,W/2,H/2);g.fillText(label,W/2,H/2);g.restore()}requestAnimationFrame(loop)}reset();showTitle(true);requestAnimationFrame(loop);
+items=items.filter(i=>{if(dist(i,p)<38){sup++;say('相棒 LEVEL '+sup+'!');return false}return true});for(let f of fx){const elapsed=Math.min(dt,Math.max(0,t-f.startsAt));f.x+=f.vx*elapsed;f.y+=f.vy*elapsed;f.t-=elapsed}fx=fx.filter(f=>f.t>0);if(stage===3?stamina<=0:(stage===1||stage===2)?(souls.length===0||swings>=(stage===1?3:1))&&!action:t>=180||souls.length===0)end(stage===3?'fuel':undefined);ui()}draw();if(mode==='countdown'||(mode==='play'&&goTime>0)){g.save();g.textAlign='center';g.textBaseline='middle';g.font='bold 100px system-ui';g.lineWidth=8;g.strokeStyle='#14232b';g.fillStyle='#ffe5a3';let label=mode==='countdown'?String(Math.ceil(countdown)):'START!';g.strokeText(label,W/2,H/2);g.fillText(label,W/2,H/2);g.restore()}requestAnimationFrame(loop)}reset();showTitle(true);requestAnimationFrame(loop);
 </script></html>
