@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.51</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.52</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
 #touch-move{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;
 border:2px solid #e9eee9aa;border-radius:50%;background:#17262b55;pointer-events:none;z-index:1}
 #touch-move i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;
@@ -281,10 +281,10 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.51</small>
+  <small id="title-version">Ver.0.7.52</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.51</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.52</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
 </div><div class="field"><canvas id="background-crt" width="900" height="500" aria-hidden="true"></canvas><canvas id="c" width="900" height="500"></canvas><div id="city-fuel" role="meter" aria-label="燃料" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div><div id="city-clock" role="timer" aria-label="残り時間">3:00</div><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
   <button id="opening-title">タイトルへ</button>
   <button id="opening-select-toggle" hidden>セレクト</button>
@@ -2399,15 +2399,12 @@ function drawLowerWorld(state){
   if(!state.coffeeBar.portraitAlpha||!lowerBarPortrait.naturalWidth)return;
   g.save();
   g.globalAlpha=state.coffeeBar.portraitAlpha;
-  const height=620;
-  const width=lowerBarPortrait.naturalWidth/lowerBarPortrait.naturalHeight*height;
-  const depth=state.coffeeBar.counterDepth;
-  if(depth>0){
-    g.beginPath();
-    g.rect(0,0,W,H-(H-336)*depth);
-    g.clip();
-  }
-  g.drawImage(lowerBarPortrait,W*.16-width/2,48-14*depth,width,height);
+  // Dialogue busts use the approved head-to-inseam crop of the 460 × 760 portrait.
+  const cropHeight=390;
+  const width=lowerBarPortrait.naturalWidth*H/cropHeight;
+  const center=W*.19+(1-state.coffeeBar.counterDepth)*14;
+  g.drawImage(lowerBarPortrait,0,0,lowerBarPortrait.naturalWidth,cropHeight,
+    center-width/2,0,width,H);
   g.restore();
 }
 
