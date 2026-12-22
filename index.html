@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.50</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.51</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
 #touch-move{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;
 border:2px solid #e9eee9aa;border-radius:50%;background:#17262b55;pointer-events:none;z-index:1}
 #touch-move i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;
@@ -127,10 +127,12 @@ body:has(#title-screen:not([hidden])){overflow:hidden}
 #gameplay.in-prologue .field{container-type:inline-size}
 #opening-ui{position:absolute;inset:0;pointer-events:none;color:#f3edf5;font-size:clamp(11px,2.2cqw,18px)}
 #opening-ui [hidden]{display:none}
-#opening-lower{display:flex;align-items:center;justify-content:space-between;gap:1em;
-  bottom:5%;min-height:16%;background:#252231ef}
-#opening-lower p{padding-left:.6em}
-#opening-lower button{flex:none;min-height:36px}
+#opening-lower{bottom:5%;min-height:17%;background:#252231ef}
+#opening-lower-speaker{font-size:.78em;color:#d4c8e0}
+#opening-lower p{margin:.15em 0 .35em}
+#opening-lower button{min-height:30px}
+#opening-lower-next{display:block;margin-left:auto}
+#opening-lower-choices{gap:.3em}
 #opening-blackout{position:fixed;inset:0;background:#000;z-index:20;pointer-events:auto}
 #opening-blackout[hidden]{display:none}
 #opening-ui button{pointer-events:auto;padding:.32em .65em;background:#251e31;border-color:#a9a0b7;font:inherit}
@@ -279,10 +281,10 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.50</small>
+  <small id="title-version">Ver.0.7.51</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.50</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.51</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
 </div><div class="field"><canvas id="background-crt" width="900" height="500" aria-hidden="true"></canvas><canvas id="c" width="900" height="500"></canvas><div id="city-fuel" role="meter" aria-label="燃料" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div><div id="city-clock" role="timer" aria-label="残り時間">3:00</div><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
   <button id="opening-title">タイトルへ</button>
   <button id="opening-select-toggle" hidden>セレクト</button>
@@ -308,8 +310,16 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
     <p id="opening-save-status" role="status"></p>
   </section>
   <section id="opening-lower" class="hub-panel" aria-labelledby="opening-lower-line" hidden>
-    <p id="opening-lower-line">今日は何しよう？</p>
-    <button id="opening-lower-return">死神院に戻る</button>
+    <div aria-live="polite">
+      <strong id="opening-lower-speaker" hidden></strong>
+      <p id="opening-lower-line"></p>
+    </div>
+    <button type="button" id="opening-lower-next" hidden>次へ</button>
+    <menu id="opening-lower-choices" aria-label="何をしよう？" hidden>
+      <button type="button" data-coffee-action="wait">お客さんが来るまで待つ</button>
+      <button type="button" data-coffee-action="talk">マシロと話す</button>
+      <button type="button" data-coffee-action="leave">死神院に行く</button>
+    </menu>
   </section>
 </section><div id="overlay" style="display:none"></div></div><div class="controls"><div class="pad"><span></span><button data-key="ArrowUp">▲</button><span></span><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><div class="actions"><button data-art="0" aria-label="A 1 通常斬り 120°"><span class="control-name">1 通常斬り 120°</span><span class="city-symbol skill-face" aria-hidden="true"><span class="skill-icon skill-icon--A"></span><span class="skill-level" data-skill-level="A">01</span><span class="skill-key">A</span></span></button><button data-art="1" aria-label="X 2 遠月突き 30°"><span class="control-name">2 遠月突き 30°</span><span class="city-symbol skill-face" aria-hidden="true"><span class="skill-icon skill-icon--X"></span><span class="skill-level" data-skill-level="X">01</span><span class="skill-key">X</span></span></button><button data-art="2" aria-label="B 3 大回転 360°"><span class="control-name">3 大回転 360°</span><span class="city-symbol skill-face" aria-hidden="true"><span class="skill-icon skill-icon--B"></span><span class="skill-level" data-skill-level="B">01</span><span class="skill-key">B</span></span></button><button data-key="KeyE" aria-label="Y 招集 / E"><span class="control-name" id="gather-label">招集 / E</span><span class="city-symbol skill-face" aria-hidden="true"><span class="skill-icon skill-icon--Y"></span><span class="skill-level" data-skill-level="Y">01</span><span class="skill-key">Y</span></span></button></div></div><p class="hint touch-hint">指を少しずらすと歩き、大きくずらすとダッシュ。技は下のボタンで操作。</p><div class="hint" id="padstatus">ゲームパッド：未接続（接続後にボタンを押してください）</div><div class="hint">パッド：左スティックの倒し具合で速度調整 / 十字キー 移動、A / × 通常、X / □ 遠月、B / ○ 大回転、Y / △ 招集、START 停止・再開<br>WASD / 矢印：移動・向き　1〜3：押して構え、離して斬撃　E：招集　Esc：停止<br>成長停止中。全技・相棒の性能は固定。<span id="soul-hint">紫：強固（3 HIT）／ 水色：逃げる魂。魂は再出現しません。壁や端に追い込もう。</span></div></main><div id="opening-blackout" aria-hidden="true" hidden></div><script>
 const c=document.querySelector('#c'),g=c.getContext('2d'),W=c.width,H=c.height,BASE_W=2400,BASE_H=1600,$=s=>document.querySelector(s),keys=new Set(),arts=[{a:120,r:135},{a:30,r:270},{a:360,r:100}],zones=[{x:0,y:0,w:1200,h:800,n:'迷いの草原',col:'#30463d'},{x:1200,y:0,w:1200,h:800,n:'月影の回廊',col:'#354451'},{x:0,y:800,w:1200,h:800,n:'魂花の庭',col:'#3f4b3b'},{x:1200,y:800,w:1200,h:800,n:'忘却の墓地',col:'#403b50'}];let WW=BASE_W,HH=BASE_H;const originalZones=zones.slice(); const totals=[150,110,220,140],walls=[{x:380,y:1030,w:300,h:24},{x:680,y:1030,w:24,h:270},{x:1750,y:390,w:24,h:260}];const originalWalls=walls.slice(); let stage=3; const cityBlocks=[
@@ -2144,7 +2154,13 @@ function readHubSave(){
     if(saved?.version!==1||
        !(saved.bestScore===null||Number.isSafeInteger(saved.bestScore)&&saved.bestScore>=0)||
        typeof saved.lowerVisited!=='boolean')return null;
-    return {bestScore:saved.bestScore,lowerVisited:saved.lowerVisited};
+    return {
+      bestScore:saved.bestScore,
+      lowerVisited:saved.lowerVisited,
+      firstCoffeeComplete:saved.firstCoffeeComplete===true,
+      yuuKnown:saved.yuuKnown===true||saved.firstCoffeeComplete===true,
+      mashiroKnown:saved.mashiroKnown===true
+    };
   }catch{
     return null;
   }
@@ -2215,59 +2231,159 @@ function playCoffeeDoorBell(){
   }
 }
 
+const coffeeSpeaker=$('#opening-lower-speaker');
+const coffeeLine=$('#opening-lower-line');
+const coffeeNext=$('#opening-lower-next');
+const coffeeChoices=$('#opening-lower-choices');
+
 function showLowerWorld(){
   setOpeningPage('lower');
   opening.coffeeBar={
+    phase:'reveal',
+    phaseAge:0,
     fadeIn:reduceTitleMotion.matches?.2:.42,
     portraitFade:reduceTitleMotion.matches?.22:.52,
     fadeOut:reduceTitleMotion.matches?.22:.46,
-    bellPlayed:false,
     portraitAlpha:0,
-    ready:false,
-    leaving:false
+    counterDepth:hubProgress.firstCoffeeComplete?1:0,
+    next:null
   };
   hallBlackout.style.opacity='1';
   hallBlackout.hidden=false;
 }
 
+function displayCoffeeLine(speaker,line,next){
+  const scene=opening.coffeeBar;
+  scene.phase='line';
+  scene.phaseAge=0;
+  scene.next=next;
+  coffeeSpeaker.hidden=false;
+  coffeeSpeaker.textContent=speaker;
+  coffeeLine.textContent=line;
+  coffeeChoices.hidden=true;
+  coffeeNext.hidden=false;
+  openingLower.hidden=false;
+  coffeeNext.focus({preventScroll:true});
+}
+
+function coffeeClerkName(){
+  return hubProgress.mashiroKnown?'マシロ':'店員さん';
+}
+
+function showCoffeeChoices(){
+  const scene=opening.coffeeBar;
+  scene.phase='choices';
+  coffeeSpeaker.hidden=true;
+  coffeeLine.textContent='何をしよう？';
+  coffeeNext.hidden=true;
+  coffeeChoices.hidden=false;
+  openingLower.hidden=false;
+  coffeeChoices.querySelector('button').focus({preventScroll:true});
+}
+
+function beginCoffeeEntrance(){
+  const scene=opening.coffeeBar;
+  scene.phase='portrait';
+  scene.phaseAge=0;
+  openingLower.hidden=true;
+  playCoffeeDoorBell();
+}
+
+function showFirstCoffeeDialogue(){
+  displayCoffeeLine('？？？','……。',()=>{
+    displayCoffeeLine(coffeeClerkName(),'ユウ！おかえりなさい。',()=>{
+      hubProgress.yuuKnown=true;
+      displayCoffeeLine('ユウ','……。',()=>{
+        opening.coffeeBar.movingBehind=true;
+        displayCoffeeLine(coffeeClerkName(),'今日はまだお客さん来てないよ。',()=>{
+          opening.coffeeBar.movingBehind=false;
+          opening.coffeeBar.counterDepth=1;
+          hubProgress.firstCoffeeComplete=true;
+          showCoffeeChoices();
+        });
+      });
+    });
+  });
+}
+
+function chooseCoffeeAction(action){
+  if(opening?.page!=='lower'||opening.coffeeBar.phase!=='choices')return;
+  if(action==='wait'){
+    displayCoffeeLine(coffeeClerkName(),'今日はお客さんこなさそうだね。',()=>{
+      displayCoffeeLine('ユウ','……。',showCoffeeChoices);
+    });
+  }else if(action==='talk'){
+    hubProgress.mashiroKnown=true;
+    displayCoffeeLine('マシロ','私！？　いいよ！お話しよ',()=>{
+      displayCoffeeLine('マシロ','ユウが私を雇ってくれたおかげで、毎日楽しいよ。',()=>{
+        displayCoffeeLine('マシロ','ありがとう！',()=>{
+          displayCoffeeLine('ユウ','……。',showCoffeeChoices);
+        });
+      });
+    });
+  }else if(action==='leave'){
+    displayCoffeeLine(coffeeClerkName(),'いってらっしゃい。留守は任せてね！',returnFromLower);
+  }
+}
+
 function returnFromLower(){
-  const scene=opening?.coffeeBar;
-  if(opening?.page!=='lower'||!scene?.ready||scene.leaving)return;
+  const scene=opening.coffeeBar;
   prepareHarvestAudio();
   playCoffeeDoorBell();
-  scene.leaving=true;
-  scene.exitAge=opening.age;
+  scene.phase='leaving';
+  scene.phaseAge=0;
   openingLower.hidden=true;
   hallBlackout.style.opacity='0';
   hallBlackout.hidden=false;
 }
 
-function updateLowerWorld(state){
+function advanceCoffeeDialogue(){
+  const scene=opening.coffeeBar;
+  if(scene.phase!=='line')return;
+  const next=scene.next;
+  scene.next=null;
+  next();
+}
+
+function updateLowerWorld(state,dt){
   const scene=state.coffeeBar;
-  if(scene.leaving){
-    const elapsed=state.age-scene.exitAge;
-    hallBlackout.style.opacity=String(clamp(elapsed/scene.fadeOut,0,1));
-    if(elapsed<Math.max(.55,scene.fadeOut+.1))return;
+  scene.phaseAge+=dt;
+  if(scene.phase==='leaving'){
+    hallBlackout.style.opacity=String(clamp(scene.phaseAge/scene.fadeOut,0,1));
+    if(scene.phaseAge<Math.max(.55,scene.fadeOut+.1))return;
     hubProgress.lowerVisited=true;
     enterHub(OPENING_DOOR_X-36);
     opening.coffeeReveal=scene.fadeIn;
     return;
   }
-  if(scene.ready)return;
-  const sinceReveal=state.age-scene.fadeIn;
-  hallBlackout.style.opacity=String(clamp(-sinceReveal/scene.fadeIn,0,1));
-  if(sinceReveal<0)return;
-  hallBlackout.hidden=true;
-  if(!scene.bellPlayed){
-    scene.bellPlayed=true;
-    playCoffeeDoorBell();
+  if(scene.phase==='reveal'){
+    hallBlackout.style.opacity=String(1-clamp(scene.phaseAge/scene.fadeIn,0,1));
+    if(scene.phaseAge<scene.fadeIn)return;
+    hallBlackout.hidden=true;
+    if(hubProgress.firstCoffeeComplete)beginCoffeeEntrance();
+    else displayCoffeeLine(coffeeClerkName(),'ふん♪ふん♪ふ～ん♪',beginCoffeeEntrance);
+    return;
   }
-  scene.portraitAlpha=clamp((sinceReveal-.16)/scene.portraitFade,0,1);
-  if(scene.portraitAlpha<1)return;
-  scene.ready=true;
-  openingLower.hidden=false;
-  $('#opening-lower-return').focus({preventScroll:true});
+  if(scene.phase==='portrait'){
+    scene.portraitAlpha=clamp((scene.phaseAge-.16)/scene.portraitFade,0,1);
+    if(scene.portraitAlpha<1)return;
+    if(hubProgress.firstCoffeeComplete){
+      hubProgress.mashiroKnown=true;
+      displayCoffeeLine('マシロ','おかえり。お客さんまだ来てないよ。',showCoffeeChoices);
+    }else showFirstCoffeeDialogue();
+    return;
+  }
+  // Ease the portrait behind the counter while the clerk says there are no customers.
+  if(scene.movingBehind){
+    scene.counterDepth=clamp(scene.phaseAge/.45,0,1);
+  }
 }
+
+coffeeNext.addEventListener('click',advanceCoffeeDialogue);
+coffeeChoices.addEventListener('click',event=>{
+  const {coffeeAction}=event.target.dataset;
+  if(coffeeAction)chooseCoffeeAction(coffeeAction);
+});
 
 function drawLowerWorld(state){
   g.save();
@@ -2285,13 +2401,19 @@ function drawLowerWorld(state){
   g.globalAlpha=state.coffeeBar.portraitAlpha;
   const height=620;
   const width=lowerBarPortrait.naturalWidth/lowerBarPortrait.naturalHeight*height;
-  g.drawImage(lowerBarPortrait,W*.16-width/2,48,width,height);
+  const depth=state.coffeeBar.counterDepth;
+  if(depth>0){
+    g.beginPath();
+    g.rect(0,0,W,H-(H-336)*depth);
+    g.clip();
+  }
+  g.drawImage(lowerBarPortrait,W*.16-width/2,48-14*depth,width,height);
   g.restore();
 }
 
 function openingPanelButtons(){
   const panel={door:openingDoor,select:openingSelect,lower:openingLower,dialogue:openingChoices}[opening.page];
-  return panel&&!panel.hidden?[...panel.querySelectorAll('button')]:[];
+  return panel&&!panel.hidden?[...panel.querySelectorAll('button')].filter(b=>!b.closest('[hidden]')):[];
 }
 
 function moveOpeningSelection(direction){
@@ -2322,7 +2444,7 @@ function setOpeningPage(page){
 
 function openingSpeak(speaker,line){
   setOpeningPage('dialogue');
-  $('#opening-speaker').textContent=speaker;
+  $('#opening-speaker').textContent=speaker==='主人公'?(hubProgress?.yuuKnown?'ユウ':'？？？'):speaker;
   $('#opening-line').textContent=line;
   const portrait=$('#opening-portrait');
   portrait.hidden=opening.line<2;
@@ -2342,7 +2464,7 @@ function enterOpeningView(){
 }
 
 function startOpening(){
-  hubProgress={bestScore:null,lowerVisited:false};
+  hubProgress={bestScore:null,lowerVisited:false,firstCoffeeComplete:false,yuuKnown:false,mashiroKnown:false};
   enterOpeningView();
   opening={line:-1,step:0,roomLight:0,heroX:450,cameraX:450,zoom:1,souls:[],facing:1};
   setOpeningPage('fade');
@@ -2389,7 +2511,7 @@ function updateOpeningPrompt(){
 function openingCommand(command){
   if(!opening||opening.page==='departure'||opening.coffeeReveal)return;
   if(command==='back'){
-    if(opening.page==='lower')returnFromLower();
+    if(opening.page==='lower')chooseCoffeeAction('leave');
     else if(opening.hub&&opening.page==='room')showHubSelect();
     else if(opening.hub){
       const control=opening.page==='select'?'#opening-select-toggle':'#opening-interact';
@@ -2479,7 +2601,6 @@ $('#opening-select-close').addEventListener('click',()=>openingCommand('back'));
 $('#opening-save').addEventListener('click',saveHub);
 $('#opening-hub-title').addEventListener('click',()=>showTitle());
 $('#opening-lower-start').addEventListener('click',()=>beginHallDeparture('lower'));
-$('#opening-lower-return').addEventListener('click',returnFromLower);
 $('#opening-next').addEventListener('click',()=>openingCommand('confirm'));
 openingAction.addEventListener('click',()=>openingCommand(opening.step===2&&!opening.gathered?'gather':opening.step));
 openingInteract.addEventListener('click',()=>openingCommand('confirm'));
@@ -2504,7 +2625,7 @@ function openingFrame(dt){
   const state=opening;
   state.age+=dt;t+=dt;
   if(state.page==='lower'){
-    updateLowerWorld(state);
+    updateLowerWorld(state,dt);
     drawOpening(dt);
     return;
   }
