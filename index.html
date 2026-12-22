@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.54</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOUL HARVEST 0.7.55</title><style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#e9e9dc;font:14px system-ui;touch-action:none}:root{--game-width:1000px;--game-padding:10px;--game-aspect:1.8}main{max-width:var(--game-width);margin:auto;padding:var(--game-padding)}header,.stats,.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}h1{font: bold 22px Georgia;letter-spacing:3px;margin:6px 0;color:#eed8a4}.stats{background:#202c39;padding:9px;border-radius:8px;margin:8px 0}.stats b{display:block;font-size:20px;color:#f3dfa5}.stats small{color:#aebdc8}canvas{width:100%;display:block;background:#263b38;border-radius:8px;touch-action:none}.field{position:relative}#overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#101a25e8;padding:12px}button{background:#344b50;color:white;border:1px solid #77958e;border-radius:8px;padding:12px;min-width:45px;font:inherit;touch-action:manipulation}button.active{background:#638b78;border-color:#d7ffe5}.controls{margin-top:10px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px}.pad button{height:44px;padding:0}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:480px}.attack{grid-column:span 2;background:#526f60;font-weight:bold}.hint{color:#b5c6c7;font-size:12px;margin:8px 0}#notice{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffe5a3;font-weight:bold;pointer-events:none;text-shadow:0 2px 4px black}@media(max-width:550px){:root{--game-padding:5px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}.actions button{font-size:11px;padding:8px 3px}.stats b{font-size:16px}}
 #touch-move{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;
 border:2px solid #e9eee9aa;border-radius:50%;background:#17262b55;pointer-events:none;z-index:1}
 #touch-move i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;
@@ -284,10 +284,10 @@ body:has(#gameplay:is(.city-screen,.in-prologue)){overflow:hidden}
     <h2 id="credit-heading">CREDIT</h2><p>制作　cobone.Lab</p>
     <button id="credit-back">戻る</button>
   </section>
-  <small id="title-version">Ver.0.7.54</small>
+  <small id="title-version">Ver.0.7.55</small>
   <button id="title-skip" hidden>スキップ</button>
 </div></section>
-<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.54</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
+<main id="gameplay"><header><h1>SOUL HARVEST <small style="font-size:12px">0.7.55</small></h1><button id="pause" aria-label="ポーズ"><span class="control-name">PAUSE</span><span class="city-symbol pause-icon" aria-hidden="true"></span></button></header><div class="game-stats"><div class="stats" id="stats"></div>
 </div><div class="field"><canvas id="background-crt" width="900" height="500" aria-hidden="true"></canvas><canvas id="c" width="900" height="500"></canvas><div id="city-fuel" role="meter" aria-label="燃料" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div><div id="city-clock" role="timer" aria-label="残り時間"></div><div id="notice"></div><div id="touch-move" hidden aria-hidden="true"><i></i></div><section id="opening-ui" aria-label="ニューゲーム" hidden>
   <button id="opening-title">タイトルへ</button>
   <button id="opening-select-toggle" hidden>セレクト</button>
@@ -459,6 +459,9 @@ let cityEscapeSlots,nextCityGroupRespawn=0;
 const retiredCitySlots=new Map();
 const CITY_LUCKY_GROUP_MAX=20;
 const CITY_GROUP_MERGE_DISTANCE=115;
+const CITY_MERGE_PACK_TIME=3.5;
+const CITY_MERGE_RELEASE_TIME=1.2;
+const CITY_MERGE_PACK_SPEED=32;
 const CITY_GROUP_SCAN_RADIUS=1150;
 let nextCityGroupUpdate=0;
 
@@ -468,11 +471,16 @@ function updateCityGroups(dt){
     if(!group.anchor||!group.members.size||dist(group.anchor,p)>CITY_GROUP_SCAN_RADIUS)continue;
     const {slot,anchor,phase}=group;
     const roamScale=slot.roamScale??1;
-    const targetX=slot.x+Math.sin(t*.12+phase)*330*roamScale;
-    const targetY=slot.y+Math.sin(t*.09+phase*1.7)*205*roamScale;
+    const merge=group.merge;
+    const gathered=merge&&t-merge.startedAt<CITY_MERGE_PACK_TIME;
+    if(merge&&t-merge.startedAt>=CITY_MERGE_PACK_TIME+CITY_MERGE_RELEASE_TIME)group.merge=null;
+    const approach=clamp((t-.5)/3,0,1)*(slot.approach??0);
+    const travel=gathered?(t-merge.startedAt)*CITY_MERGE_PACK_SPEED:0;
+    const targetX=gathered?merge.x+merge.dx*travel:slot.x+approach+Math.sin(t*.12+phase)*330*roamScale;
+    const targetY=gathered?merge.y+merge.dy*travel:slot.y+Math.sin(t*.09+phase*1.7)*205*roamScale;
     const d=Math.hypot(targetX-anchor.x,targetY-anchor.y);
     if(d>0){
-      const step=Math.min(1,48*dt/d);
+      const step=Math.min(1,(gathered?CITY_MERGE_PACK_SPEED:48)*dt/d);
       move(anchor,(targetX-anchor.x)*step,(targetY-anchor.y)*step,14);
     }
     const sideways=slot.angle+Math.PI/2;
@@ -480,7 +488,7 @@ function updateCityGroups(dt){
     const room=citySoulSpace(anchor.x+sideX,anchor.y+sideY,12)&&
       citySoulSpace(anchor.x-sideX,anchor.y-sideY,12);
     group.width+=((room?1:.25)-group.width)*Math.min(1,dt*2);
-    if(!spentSoulGroups.has(group))nearby.push(group);
+    if(!gathered&&!spentSoulGroups.has(group))nearby.push(group);
   }
   if(t<nextCityGroupUpdate)return;
   nextCityGroupUpdate=t+.3;
@@ -491,19 +499,37 @@ function updateCityGroups(dt){
       const other=nearby[j];
       if(!activeSoulGroups.has(other.slot)||group.members.size+other.members.size>CITY_LUCKY_GROUP_MAX||
          dist(group.anchor,other.anchor)>CITY_GROUP_MERGE_DISTANCE||!clearLine(group.anchor,other.anchor))continue;
-      for(const soul of other.members){
-        soul.group=group;
-        const angle=soul.drift.phase+i;
-        const radius=27+(soul.drift.phase%1)*70;
-        soul.drift={...soul.drift,cos:Math.cos(group.slot.angle),sin:Math.sin(group.slot.angle),
-          forward:Math.cos(angle)*radius,side:Math.sin(angle)*radius};
-        group.members.add(soul);
-      }
-      other.members.clear();
-      activeSoulGroups.delete(other.slot);
-      retiredCitySlots.set(other.slot,t+24);
+      mergeCityGroups(group,other);
+      break;
     }
   }
+}
+
+function mergeCityGroups(group,other){
+  const {anchor,slot}=group;
+  const dx=anchor.x-other.anchor.x,dy=anchor.y-other.anchor.y;
+  const distance=Math.hypot(dx,dy);
+  group.merge={x:anchor.x,y:anchor.y,dx:distance?dx/distance:Math.cos(slot.angle),
+    dy:distance?dy/distance:Math.sin(slot.angle),startedAt:t};
+  const cos=Math.cos(slot.angle),sin=Math.sin(slot.angle);
+  for(const soul of other.members){
+    soul.group=group;
+    const radius=27+(soul.drift.phase%1)*70;
+    soul.drift={...soul.drift,cos,sin,forward:Math.cos(soul.drift.phase)*radius,
+      side:Math.sin(soul.drift.phase)*radius};
+    group.members.add(soul);
+  }
+  let index=0;
+  for(const soul of group.members){
+    if(soul===group.leader)continue;
+    const angle=++index*2.39996;
+    const radius=11*Math.sqrt(index);
+    soul.drift.packX=Math.cos(angle)*radius;
+    soul.drift.packY=Math.sin(angle)*radius;
+  }
+  other.members.clear();
+  activeSoulGroups.delete(other.slot);
+  retiredCitySlots.set(other.slot,t+24);
 }
 
 const pendingCityGroups=[];
@@ -570,20 +596,22 @@ function makeCitySoulSlots(){
     [slots[i],slots[j]]=[slots[j],slots[i]];
   }
   const {x,y}=CROSSING_CENTER;
-  // The first swing is a fan, followed by a row for the thrust on the same street.
+  // Two ten-soul formations to the east, and a pair converging on the west side.
   const startingGroups=[
-    {x:x+CITY_FAN_ORIGIN_OFFSET,y,shape:'fan',angle:0,roamScale:.12},
-    {x:x+CITY_FAN_ORIGIN_OFFSET+CITY_GROUP_SPACING,y,shape:'line',angle:0,roamScale:.12}
+    {x:x+CITY_FAN_ORIGIN_OFFSET,y,shape:'fan',angle:0,roamScale:.03,openingCount:10},
+    {x:x+CITY_FAN_ORIGIN_OFFSET+CITY_GROUP_SPACING,y,shape:'line',angle:0,roamScale:.03,openingCount:10},
+    {x:x-300,y,shape:'pack',angle:Math.PI,roamScale:0,openingCount:6,approach:-112},
+    {x:x-600,y,shape:'pack',angle:0,roamScale:0,openingCount:7,approach:112}
   ];
   return [...startingGroups,...slots];
 }
 
 function spawnCitySoulGroup(slot,fade=false){
   const escaping=slot.shape==='escape';
-  const lucky=!escaping&&Math.random()<.07;
-  const count=escaping?2+Math.floor(Math.random()*4):lucky?
+  const lucky=!escaping&&!slot.openingCount&&Math.random()<.07;
+  const count=slot.openingCount??(escaping?2+Math.floor(Math.random()*4):lucky?
     CITY_GROUP_MAX+1+Math.floor(Math.random()*(CITY_LUCKY_GROUP_MAX-CITY_GROUP_MAX)):
-    5+Math.floor(Math.random()*(CITY_GROUP_MAX-4));
+    5+Math.floor(Math.random()*(CITY_GROUP_MAX-4)));
   const groupPhase=Math.random()*Math.PI*2;
   const cos=Math.cos(slot.angle||0),sin=Math.sin(slot.angle||0);
   const group={slot,members:new Set(),anchor:escaping?null:{x:slot.x,y:slot.y},
@@ -608,7 +636,12 @@ function spawnCitySoulGroup(slot,fade=false){
       const laneCount=i<rowSize?rowSize:count-rowSize;
       const lanePosition=laneCount>1?laneIndex/(laneCount-1)-.5:0;
       let forward,side;
-      if(shape==='split'){
+      if(shape==='pack'){
+        const angle=i*2.39996;
+        const radius=20*Math.sqrt(i+1);
+        forward=Math.cos(angle)*radius;
+        side=Math.sin(angle)*radius;
+      }else if(shape==='split'){
         forward=lanePosition*108+(Math.random()-.5)*12;
         side=lane*(93+(Math.random()-.5)*24);
       }else if(shape==='line'||shape==='cross'){
@@ -642,7 +675,7 @@ function addCitySoulGroups(){
   citySoulSlots??=makeCitySoulSlots();
   cityEscapeSlots??=makeCityEscapeSlots();
   for(const slot of citySoulSlots){
-    if([...activeSoulGroups.keys()].every(other=>dist(slot,other)>=CITY_GROUP_SPACING)){
+    if(slot.openingCount||[...activeSoulGroups.keys()].every(other=>dist(slot,other)>=CITY_GROUP_SPACING)){
       spawnCitySoulGroup(slot);
     }
   }
@@ -685,7 +718,7 @@ function recycleCitySoulGroups(){
       const margin=escaping?90:CITY_GROUP_VIEW_MARGIN;
       let next=null,bestDistance=Infinity;
       for(const candidate of candidates){
-        if(activeSoulGroups.has(candidate)||retiredCitySlots.has(candidate)||
+        if(candidate.approach!==undefined||activeSoulGroups.has(candidate)||retiredCitySlots.has(candidate)||
           citySoulVisible(candidate,margin,cam)||citySoulVisible(candidate,margin,p))continue;
         const distance=dist(candidate,slot);
         if(distance<260||distance>=bestDistance)continue;
@@ -702,7 +735,7 @@ function recycleCitySoulGroups(){
 }
 
 function citySoulPosition(soul){
-  const {slot,anchor,width,leader}=soul.group;
+  const {slot,anchor,width,leader,merge}=soul.group;
   if(soul===leader)return anchor;
   const {forward,side,cos,sin,groupPhase,phase,lane}=soul.drift;
   const narrow=slot.shape==='line'||slot.shape==='cross';
@@ -715,6 +748,12 @@ function citySoulPosition(soul){
   }
   y*=width;
   const target={x:anchor.x+x*cos-y*sin,y:anchor.y+x*sin+y*cos};
+  if(merge){
+    const spread=clamp((t-merge.startedAt-CITY_MERGE_PACK_TIME)/CITY_MERGE_RELEASE_TIME,0,1);
+    const packX=anchor.x+soul.drift.packX,packY=anchor.y+soul.drift.packY;
+    target.x=packX+(target.x-packX)*spread;
+    target.y=packY+(target.y-packY)*spread;
+  }
   return citySoulSpace(target.x,target.y,9)?target:anchor;
 }
 
@@ -723,13 +762,15 @@ function driftBasicSoul(soul,dt){
   const dx=target.x-soul.x,dy=target.y-soul.y;
   const distance=Math.hypot(dx,dy);
   if(distance>0){
-    const step=Math.min(1,64*dt/distance);
+    const merge=soul.group.merge;
+    const gathering=merge&&t-merge.startedAt<CITY_MERGE_PACK_TIME;
+    const step=Math.min(1,(gathering?136:64)*dt/distance);
     move(soul,dx*step,dy*step,9);
   }
 }
 
 const CITY_RUN_LIMIT=5*60;
-const CITY_THRUST_WIDTH=40;
+const CITY_THRUST_WIDTH=48;
 const CITY_ULTIMATE_MAX_HOLD=3;
 const CITY_ULTIMATE_SUCTION_SCALE=2;
 const CITY_ULTIMATE_HIT_TARGET=10;
